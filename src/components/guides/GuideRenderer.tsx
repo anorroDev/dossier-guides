@@ -1,8 +1,14 @@
+import { lazy, Suspense } from 'react'
 import type { Guide } from '../../types/guide'
 import { ChecklistView } from './ChecklistView'
 import { RecipeWorkbench } from './RecipeWorkbench'
 import { ReferenceGridView } from './ReferenceGridView'
 import { TacticalTableView } from './TacticalTableView'
+
+// Lazy-load Leaflet map chunk so main bundle stays snappy and small!
+const ChernarusMapView = lazy(() =>
+  import('./ChernarusMapView').then((m) => ({ default: m.ChernarusMapView }))
+)
 
 interface GuideRendererProps {
   guide: Guide
@@ -11,6 +17,10 @@ interface GuideRendererProps {
   onToggleStar: (id: string) => void
   notes: Record<string, string>
   onSaveNote: (id: string, text: string) => void
+  compareIds: string[]
+  onToggleCompare: (id: string) => void
+  onClearCompare: () => void
+  onOpenEntity?: (entityId: string) => void
   checkedIds: string[]
   onToggleCheck: (id: string) => void
   onResetChecks: (ids: string[]) => void
@@ -25,6 +35,10 @@ export function GuideRenderer({
   onToggleStar,
   notes,
   onSaveNote,
+  compareIds,
+  onToggleCompare,
+  onClearCompare,
+  onOpenEntity,
   checkedIds,
   onToggleCheck,
   onResetChecks,
@@ -42,6 +56,10 @@ export function GuideRenderer({
           onToggleStar={onToggleStar}
           notes={notes}
           onSaveNote={onSaveNote}
+          compareIds={compareIds}
+          onToggleCompare={onToggleCompare}
+          onClearCompare={onClearCompare}
+          onOpenEntity={onOpenEntity}
           initialFocusRowId={focusRowId}
           onClearFocusRow={onClearFocusRow}
         />
@@ -60,6 +78,18 @@ export function GuideRenderer({
           onToggleItem={onToggleCheck}
           onResetGuide={onResetChecks}
         />
+      )
+    case 'map':
+      return (
+        <Suspense
+          fallback={
+            <div className="flex h-full items-center justify-center text-xs text-[var(--text-muted)]">
+              Загрузка интерактивной карты...
+            </div>
+          }
+        >
+          <ChernarusMapView key={guide.id} guide={guide} compactMode={compactMode} />
+        </Suspense>
       )
   }
 }

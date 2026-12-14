@@ -1,0 +1,231 @@
+{
+  "$schema": "../../../../schemas/entities.schema.json",
+  "entities": [
+    {
+      "id": "claymore",
+      "type": "explosive",
+      "name": "Claymore",
+      "aliases": ["клеймор", "мина направленного действия"],
+      "code": "CLAY",
+      "image": "media/claymore.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Заряд: подрыв с детонатора. Убивает человека без брони в 25 м перед собой.",
+      "fields": {
+        "kind": "trap",
+        "trigger": ["remote"],
+        "effect": "Убивает человека без брони в 25 м перед собой",
+        "weight": 3,
+        "size": "4x3"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Claymore" }]
+    },
+    {
+      "id": "plastic-explosive",
+      "type": "explosive",
+      "name": "Plastic Explosive",
+      "aliases": ["пластит", "C4", "пластиковая взрывчатка"],
+      "code": "C4",
+      "image": "media/plastic-explosive.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Заряд: подрыв с детонатора. Мощный взрыв.",
+      "fields": {
+        "kind": "trap",
+        "trigger": ["remote"],
+        "effect": "Мощный взрыв",
+        "weight": 0.4,
+        "size": "3x2"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Plastic_Explosive" }
+      ]
+    },
+    {
+      "id": "improvised-explosive",
+      "type": "explosive",
+      "name": "Improvised Explosive",
+      "aliases": ["самодельная взрывчатка", "СВУ"],
+      "code": "IED",
+      "image": "media/improvised-explosive.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Заряд: подрыв с детонатора.",
+      "fields": {
+        "kind": "trap",
+        "trigger": ["remote"],
+        "weight": 0.012,
+        "size": "4x3"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Improvised_Explosive" }
+      ]
+    },
+    {
+      "id": "land-mine",
+      "type": "explosive",
+      "name": "Land Mine",
+      "aliases": ["противопехотная мина", "мина"],
+      "code": "MINE",
+      "image": "media/land-mine.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Заряд: срабатывает, если наступить. Почти смертельный урон или потеря сознания.",
+      "fields": {
+        "kind": "trap",
+        "trigger": ["step"],
+        "fuse": 10,
+        "effect": "Почти смертельный урон или потеря сознания",
+        "weight": 2,
+        "size": "2x2"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Land_Mine" }]
+    },
+    {
+      "id": "m18-smoke-grenade",
+      "type": "explosive",
+      "name": "1-M8 Smoke Grenade",
+      "aliases": ["дымовая граната M18", "дымовуха"],
+      "code": "M18",
+      "image": "media/m18-smoke-grenade.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Граната: бросок, можно поставить растяжкой. Дымовая завеса или метка.",
+      "fields": {
+        "kind": "grenade",
+        "trigger": ["throw", "tripwire"],
+        "fuse": 2,
+        "effect": "Дымовая завеса или метка",
+        "weight": 1,
+        "size": "1x2"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/1-M8_Smoke_Grenade" }
+      ]
+    },
+    {
+      "id": "rdg-2-smoke-grenade",
+      "type": "explosive",
+      "name": "EGD-2 Smoke Grenade",
+      "aliases": ["РДГ-2", "дымовая граната"],
+      "code": "RDG2",
+      "image": "media/rdg-2-smoke-grenade.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Граната: бросок, можно поставить растяжкой. Дымовая завеса или метка.",
+      "fields": {
+        "kind": "grenade",
+        "trigger": ["throw", "tripwire"],
+        "fuse": 2,
+        "effect": "Дымовая завеса или метка",
+        "weight": 1
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/EGD-2_Smoke_Grenade" }
+      ]
+    },
+    {
+      "id": "m67-frag-grenade",
+      "type": "explosive",
+      "name": "6-M7 Frag Grenade",
+      "aliases": ["M67", "осколочная граната"],
+      "code": "M67",
+      "image": "media/m67-frag-grenade.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Граната: бросок, можно поставить растяжкой. Смертельна в радиусе 5 м.",
+      "fields": {
+        "kind": "grenade",
+        "trigger": ["throw", "tripwire"],
+        "fuse": 5,
+        "effect": "Смертельна в радиусе 5 м",
+        "weight": 0.397,
+        "size": "1x2"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/6-M7_Frag_Grenade" }
+      ]
+    },
+    {
+      "id": "rgd-5-frag-grenade",
+      "type": "explosive",
+      "name": "EGD-5 Frag Grenade",
+      "aliases": ["РГД-5", "граната"],
+      "code": "RGD5",
+      "image": "media/rgd-5-frag-grenade.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Граната: бросок, можно поставить растяжкой. Смертельна в радиусе около 3 м.",
+      "fields": {
+        "kind": "grenade",
+        "trigger": ["throw", "tripwire"],
+        "fuse": 4,
+        "effect": "Смертельна в радиусе около 3 м",
+        "weight": 0.31,
+        "size": "1x2"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/EGD-5_Frag_Grenade" }
+      ]
+    },
+    {
+      "id": "m84-flashbang",
+      "type": "explosive",
+      "name": "8-M4 Flashbang",
+      "aliases": ["светошумовая граната", "флешка"],
+      "code": "M84",
+      "image": "media/m84-flashbang.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Граната: бросок. Ослепляет и оглушает.",
+      "fields": {
+        "kind": "grenade",
+        "trigger": ["throw"],
+        "fuse": 2,
+        "effect": "Ослепляет и оглушает",
+        "weight": 0.236,
+        "size": "2x2"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/8-M4_Flashbang" }]
+    },
+    {
+      "id": "po-x-vial",
+      "type": "explosive",
+      "name": "PO-X Vial",
+      "aliases": ["ампула PO-X", "газ"],
+      "code": "POX",
+      "image": "media/po-x-vial.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Граната: бросок. Создаёт заражённую зону.",
+      "fields": {
+        "kind": "grenade",
+        "trigger": ["throw"],
+        "effect": "Создаёт заражённую зону",
+        "weight": 0.5,
+        "size": "1x1"
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/PO-X_Vial" }]
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "$schema": "../../../../schemas/entities.schema.json",
+  "entities": [
+    {
+      "id": "ammo-762x39",
+      "type": "ammo",
+      "name": "7.62x39mm Rounds",
+      "aliases": ["7.62x39", "762x39", "7,62х39", "патроны 7.62"],
+      "code": "7.62",
+      "image": "media/ammo-762x39.webp",
+"packImage": "media/pack-762x39.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Промежуточный патрон 7.62x39mm. Подходит к KA-M, CR-527, BK-18, Sawed-off BK-18, SK 59/66.",
+      "fields": {
+        "caliber": "7.62x39mm",
+        "damageHealth": 110,
+        "damageBlood": 100,
+        "damageShock": 110,
+        "velocity": 640,
+        "stack": 20
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-07-29",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/7.62x39mm_Rounds" }
+      ]
+    },
+    {
+      "id": "ammo-556x45",
+      "type": "ammo",
+      "name": "5.56x45mm Rounds",
+      "aliases": ["5.56x45", "556x45", "5,56х45", "патроны 5.56"],
+      "code": "5.56",
+      "image": "media/ammo-556x45.webp",
+"packImage": "media/pack-556x45.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 5.56x45mm. Подходит к AUR A1, AUR AX, KA-101, LE-MAS, M16-A2, M4-A1, Pioneer.",
+      "fields": {
+        "caliber": "5.56x45mm",
+        "damageHealth": 110,
+        "damageBlood": 100,
+        "damageShock": 110,
+        "velocity": 850,
+        "stack": 20
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/5.56x45mm_Rounds" }
+      ]
+    },
+    {
+      "id": "ammo-762x54r",
+      "type": "ammo",
+      "name": "7.62x54mmR Rounds",
+      "aliases": ["7.62x54R", "762x54", "7,62х54", "винтовочный патрон"],
+      "code": "7.62R",
+      "image": "media/ammo-762x54r.webp",
+"packImage": "media/pack-762x54r.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Винтовочный патрон с закраиной. Подходит к Mosin 91/30, Sawed-off Mosin 91/30, VS-89, VSD.",
+      "fields": {
+        "caliber": "7.62x54mmR",
+        "damageHealth": 150,
+        "damageBlood": 100,
+        "damageShock": 150,
+        "velocity": 785,
+        "stack": 20
+      },
+      "fieldNotes": {
+        "velocity": "В источнике указана и «оптимальная» скорость — 865 м/с."
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-07-29",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/7.62x54mmR_Rounds" }
+      ]
+    },
+    {
+      "id": "ammo-12ga-buckshot",
+      "type": "ammo",
+      "name": "12ga 00 Buckshots",
+      "aliases": ["картечь", "дробь", "00 buckshot", "12 калибр"],
+      "code": "12ga",
+      "image": "media/ammo-12ga-buckshot.webp",
+"packImage": "media/pack-12ga-buckshot.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Картечь 12 калибра: 8 дробин за выстрел. Подходит к BK-12, Sawed-off BK-12, BK-133, BK-43, Sawed-off BK-43, R12, Vaiga.",
+      "fields": {
+        "caliber": "12ga",
+        "damageHealth": 35,
+        "pellets": 8,
+        "damageBlood": 100,
+        "damageShock": 35,
+        "velocity": 340,
+        "stack": 10
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/12ga_00_Buckshots" }
+      ]
+    },
+    {
+      "id": "ammo-bolt",
+      "type": "ammo",
+      "name": "Bolt",
+      "aliases": ["арбалетный болт", "болт"],
+      "code": "BOLT",
+      "image": "media/ammo-bolt.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Арбалетный болт: урон 125, 105 м/с, 5 шт. в ячейке. Подходит к Crossbow.",
+      "fields": {
+        "caliber": "болт",
+        "damageHealth": 125,
+        "damageBlood": 100,
+        "damageShock": 95,
+        "velocity": 105,
+        "stack": 5,
+        "weight": 0.035
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Bolt" }]
+    },
+    {
+      "id": "ammo-bolt-improvised",
+      "type": "ammo",
+      "name": "Improvised Bolt",
+      "aliases": ["самодельный болт"],
+      "code": "IBOLT",
+      "image": "media/ammo-bolt-improvised.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Арбалетный болт: урон 125, 85 м/с, 5 шт. в ячейке. Подходит к Crossbow.",
+      "fields": {
+        "caliber": "болт",
+        "damageHealth": 125,
+        "damageBlood": 100,
+        "damageShock": 85,
+        "velocity": 85,
+        "stack": 5,
+        "weight": 0.035
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Improvised_Bolt" }]
+    },
+    {
+      "id": "ammo-bolt-feathered",
+      "type": "ammo",
+      "name": "Improvised Bolt (feathered)",
+      "aliases": ["болт с оперением"],
+      "code": "FBOLT",
+      "image": "media/ammo-bolt-feathered.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Арбалетный болт: урон 125, 90 м/с, 5 шт. в ячейке. Подходит к Crossbow.",
+      "fields": {
+        "caliber": "болт",
+        "damageHealth": 125,
+        "damageBlood": 100,
+        "damageShock": 85,
+        "velocity": 90,
+        "stack": 5,
+        "weight": 0.045
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Improvised_Bolt_(feathered)"
+        }
+      ]
+    },
+    {
+      "id": "ammo-bolt-cupid",
+      "type": "ammo",
+      "name": "Cupid's Bolt",
+      "aliases": ["болт Купидона"],
+      "code": "CUPID",
+      "image": "media/ammo-bolt-cupid.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Арбалетный болт: урон не указан, 105 м/с, 5 шт. в ячейке. Подходит к Crossbow.",
+      "fields": {
+        "caliber": "болт",
+        "velocity": 105,
+        "stack": 5,
+        "weight": 0.035
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Cupid's_Bolt" }]
+    },
+    {
+      "id": "ammo-22lr",
+      "type": "ammo",
+      "name": ".22 LR Rounds",
+      "aliases": [".22", "22lr", "мелкашка"],
+      "code": ".22",
+      "image": "media/ammo-22lr.webp",
+"packImage": "media/pack-22lr.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон .22 LR: урон 20, 370 м/с, 50 шт. в ячейке. Подходит к MK II, Sporter 22.",
+      "fields": {
+        "caliber": ".22 LR",
+        "damageHealth": 20,
+        "damageBlood": 100,
+        "damageShock": 20,
+        "velocity": 370,
+        "stack": 50,
+        "weight": 0.002
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/.22_LR_Rounds" }]
+    },
+    {
+      "id": "ammo-380acp",
+      "type": "ammo",
+      "name": ".380 ACP Rounds",
+      "aliases": [".380", "380"],
+      "code": ".380",
+      "image": "media/ammo-380acp.webp",
+"packImage": "media/pack-380acp.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон .380 ACP: урон 35, 300 м/с, 35 шт. в ячейке. Подходит к IJ-70, Bizon, RAK-37, CR-61 Skorpion.",
+      "fields": {
+        "caliber": ".380 ACP",
+        "damageHealth": 35,
+        "damageBlood": 100,
+        "damageShock": 35,
+        "velocity": 300,
+        "stack": 35,
+        "weight": 0.006
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/.380_ACP_Rounds" }]
+    },
+    {
+      "id": "ammo-9x19",
+      "type": "ammo",
+      "name": "9x19mm Rounds",
+      "aliases": ["9x19", "9х19", "парабеллум"],
+      "code": "9x19",
+      "image": "media/ammo-9x19.webp",
+"packImage": "media/pack-9x19.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 9x19mm: урон 40, 350 м/с, 25 шт. в ячейке. Подходит к CR-75, Mlock-91, P1, SG5-K.",
+      "fields": {
+        "caliber": "9x19mm",
+        "damageHealth": 40,
+        "damageBlood": 100,
+        "damageShock": 40,
+        "velocity": 350,
+        "stack": 25,
+        "weight": 0.006
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/9x19mm_Rounds" }]
+    },
+    {
+      "id": "ammo-45acp",
+      "type": "ammo",
+      "name": ".45 ACP Rounds",
+      "aliases": [".45", "45 acp"],
+      "code": ".45",
+      "image": "media/ammo-45acp.webp",
+"packImage": "media/pack-45acp.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон .45 ACP: урон 40, 260 м/с, 25 шт. в ячейке. Подходит к FX-45, Kolt 1911, Engraved Kolt 1911, USG-45.",
+      "fields": {
+        "caliber": ".45 ACP",
+        "damageHealth": 40,
+        "damageBlood": 100,
+        "damageShock": 40,
+        "velocity": 260,
+        "stack": 25,
+        "weight": 0.012
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/.45_ACP_Rounds" }]
+    },
+    {
+      "id": "ammo-357",
+      "type": "ammo",
+      "name": ".357 Rounds",
+      "aliases": [".357", "357", "магнум"],
+      "code": ".357",
+      "image": "media/ammo-357.webp",
+"packImage": "media/pack-357.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон .357: урон 65, 440 м/с, 20 шт. в ячейке. Подходит к Deagle, Derringer, Magnum, Sawed-off Revolver, Repeater Carbine.",
+      "fields": {
+        "caliber": ".357",
+        "damageHealth": 65,
+        "damageBlood": 100,
+        "damageShock": 90,
+        "velocity": 440,
+        "stack": 20,
+        "weight": 0.008
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/.357_Rounds" }]
+    },
+    {
+      "id": "ammo-9x39",
+      "type": "ammo",
+      "name": "9x39mm Rounds",
+      "aliases": ["9x39", "9х39"],
+      "code": "9x39",
+      "image": "media/ammo-9x39.webp",
+"packImage": "media/pack-9x39.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 9x39mm: урон 95, 320 м/с, 20 шт. в ячейке. Подходит к SVAL, Vikhr, VSS.",
+      "fields": {
+        "caliber": "9x39mm",
+        "damageHealth": 95,
+        "damageBlood": 100,
+        "damageShock": 66,
+        "velocity": 320,
+        "stack": 20,
+        "weight": 0.01
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/9x39mm_Rounds" }]
+    },
+    {
+      "id": "ammo-9x39-ap",
+      "type": "ammo",
+      "name": "9x39mm Armor-Piercing Rounds",
+      "aliases": ["9x39 AP", "бронебойные 9x39"],
+      "code": "9x39AP",
+      "image": "media/ammo-9x39-ap.webp",
+"packImage": "media/pack-9x39-ap.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 9x39mm: урон 95, 320 м/с, 20 шт. в ячейке. Подходит к SVAL, Vikhr, VSS.",
+      "fields": {
+        "caliber": "9x39mm",
+        "damageHealth": 95,
+        "damageBlood": 100,
+        "damageShock": 66,
+        "velocity": 320,
+        "stack": 20,
+        "weight": 0.01
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/9x39mm_Armor-Piercing_Rounds"
+        }
+      ]
+    },
+    {
+      "id": "ammo-545x39",
+      "type": "ammo",
+      "name": "5.45x39mm Rounds",
+      "aliases": ["5.45x39", "5,45х39", "545"],
+      "code": "5.45",
+      "image": "media/ammo-545x39.webp",
+"packImage": "media/pack-545x39.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 5.45x39mm: урон 115, 880 м/с, 20 шт. в ячейке. Подходит к KA-74, KAS-74U, SSG 82.",
+      "fields": {
+        "caliber": "5.45x39mm",
+        "damageHealth": 115,
+        "damageBlood": 100,
+        "damageShock": 115,
+        "velocity": 880,
+        "stack": 20,
+        "weight": 0.004
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/5.45x39mm_Rounds" }
+      ]
+    },
+    {
+      "id": "ammo-308win",
+      "type": "ammo",
+      "name": ".308 WIN Rounds",
+      "aliases": [".308", "308", "7.62x51"],
+      "code": ".308",
+      "image": "media/ammo-308win.webp",
+"packImage": "media/pack-308win.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон .308 WIN: урон 150, 770 м/с, 20 шт. в ячейке. Подходит к Longhorn, LAR, SCR 17, CR-550 Savanna, M70 Tundra, Blaze и ещё 2.",
+      "fields": {
+        "caliber": ".308 WIN",
+        "damageHealth": 150,
+        "damageBlood": 100,
+        "damageShock": 150,
+        "velocity": 770,
+        "stack": 20,
+        "weight": 0.01
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/.308_WIN_Rounds" }]
+    },
+    {
+      "id": "ammo-12ga-slug",
+      "type": "ammo",
+      "name": "12ga Rifled Slugs",
+      "aliases": ["пуля 12 калибра", "жакан"],
+      "code": "12S",
+      "image": "media/ammo-12ga-slug.webp",
+"packImage": "media/pack-12ga-slug.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 12ga: урон 110, 380 м/с, 10 шт. в ячейке. Подходит к BK-12, Sawed-off BK-12, BK-133, BK-43, Sawed-off BK-43, R12 и ещё 1.",
+      "fields": {
+        "caliber": "12ga",
+        "damageHealth": 110,
+        "damageBlood": 100,
+        "damageShock": 110,
+        "velocity": 380,
+        "stack": 10,
+        "weight": 0.028
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/12ga_Rifled_Slugs" }
+      ]
+    },
+    {
+      "id": "ammo-12ga-rubber",
+      "type": "ammo",
+      "name": "12ga Rubber Slugs",
+      "aliases": ["резиновая пуля 12 калибра"],
+      "code": "12R",
+      "image": "media/ammo-12ga-rubber.webp",
+"packImage": "media/pack-12ga-rubber.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 12ga: урон 0, 60 м/с, 10 шт. в ячейке. Подходит к BK-12, Sawed-off BK-12, BK-133, BK-43, Sawed-off BK-43, R12 и ещё 1.",
+      "fields": {
+        "caliber": "12ga",
+        "damageHealth": 0,
+        "damageBlood": 0,
+        "damageShock": 150,
+        "velocity": 60,
+        "stack": 10,
+        "weight": 0.025
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/12ga_Rubber_Slugs" }
+      ]
+    },
+    {
+      "id": "ammo-flare",
+      "type": "ammo",
+      "name": "Flare",
+      "aliases": ["сигнальная ракета", "ракета для ракетницы"],
+      "code": "FLR",
+      "image": "media/ammo-flare.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Сигнальная ракета: урон 10, 80 м/с, 5 шт. в ячейке. Подходит к Flare Gun.",
+      "fields": {
+        "caliber": "ракета",
+        "damageHealth": 10,
+        "damageBlood": 100,
+        "damageShock": 0,
+        "velocity": 80,
+        "stack": 5,
+        "weight": 0.08
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Flare" }]
+    },
+    {
+      "id": "ammo-40mm-he",
+      "type": "ammo",
+      "name": "40mm Explosive Grenade",
+      "aliases": ["40 мм граната", "выстрел ВОГ"],
+      "code": "40HE",
+      "image": "media/ammo-40mm-he.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 40mm: урон 110, 76 м/с. Подходит к M79.",
+      "fields": {
+        "caliber": "40mm",
+        "damageHealth": 110,
+        "damageBlood": 100,
+        "damageShock": 110,
+        "velocity": 76,
+        "weight": 0.23
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/40mm_Explosive_Grenade" }
+      ]
+    },
+    {
+      "id": "ammo-40mm-pox",
+      "type": "ammo",
+      "name": "40mm PO-X Grenade",
+      "aliases": ["40 мм газовая граната"],
+      "code": "40PX",
+      "image": "media/ammo-40mm-pox.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 40mm: урон не указан, 76 м/с. Подходит к M79.",
+      "fields": {
+        "caliber": "40mm",
+        "velocity": 76,
+        "weight": 0.23
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/40mm_PO-X_Grenade" }
+      ]
+    },
+    {
+      "id": "ammo-40mm-smoke",
+      "type": "ammo",
+      "name": "40mm Smoke Grenade",
+      "aliases": ["40 мм дымовая граната"],
+      "code": "40SM",
+      "image": "media/ammo-40mm-smoke.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Патрон 40mm: урон не указан, 76 м/с. Подходит к M79.",
+      "fields": {
+        "caliber": "40mm",
+        "velocity": 76,
+        "weight": 0.23
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/40mm_Smoke_Grenade" }
+      ]
+    }
+  ]
+}

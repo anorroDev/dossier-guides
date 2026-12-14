@@ -7,12 +7,15 @@ import {
   Sun,
 } from '@phosphor-icons/react'
 import { useEffect, useMemo, useState } from 'react'
+import { EntityDetailView } from './components/guides/EntityDetailView'
 import { GuideRenderer } from './components/guides/GuideRenderer'
 import { CommandPalette, type SearchHit } from './components/layout/CommandPalette'
 import { Sidebar } from './components/layout/Sidebar'
 import { GamePackModal } from './components/modals/GamePackModal'
+import { HotkeysModal } from './components/modals/HotkeysModal'
 import { BUILTIN_GAME_PACKS } from './data/games'
 import { cn } from './lib/cn'
+import { buildEntityGraph } from './lib/entityGraph'
 import { useLocalStorage } from './lib/storage'
 import type { GamePack } from './types/guide'
 
@@ -36,23 +39,22 @@ export function App() {
 
   const [activeGameId, setActiveGameId] = useLocalStorage<string>('dossier:active-game', 'dayz')
   const [activeGuideId, setActiveGuideId] = useLocalStorage<string>('dossier:active-guide', 'dayz-weapons')
+  const [activeEntityId, setActiveEntityId] = useState<string | null>(null)
   const [sidebarOpen, setSidebarOpen] = useLocalStorage<boolean>('dossier:sidebar-open', true)
   const [compactMode, setCompactMode] = useLocalStorage<boolean>('dossier:compact-mode', false)
   const [theme, setTheme] = useLocalStorage<'dark' | 'light'>('dossier:theme', 'dark')
-  const [pinnedGuides, setPinnedGuides] = useLocalStorage<string[]>('dossier:pinned-guides', [
-    'dayz::dayz-weapons',
-    'dayz::dayz-medical',
-  ])
-  const [starredRows, setStarredRows] = useLocalStorage<string[]>('dossier:starred-rows', [
-    'ar-aur-ax',
-    'rif-mosin',
-    'pis-mk2',
+  const [starredIds, setStarredIds] = useLocalStorage<string[]>('dossier:starred-items-v2', [
+    'sval',
+    'aur-ax',
+    'm4-a1',
   ])
   const [notes, setNotes] = useLocalStorage<Record<string, string>>('dossier:item-notes', {})
   const [checkedItems, setCheckedItems] = useLocalStorage<string[]>('dossier:checked-items', [])
+  const [compareIds, setCompareIds] = useState<string[]>([])
 
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [packModalOpen, setPackModalOpen] = useState(false)
+  const [hotkeysOpen, setHotkeysOpen] = useState(false)
   const [focusRowId, setFocusRowId] = useState<string | null>(null)
 
   const activeGame = useMemo(
@@ -63,6 +65,17 @@ export function App() {
   const activeGuide = useMemo(
     () => activeGame.guides.find((gu) => gu.id === activeGuideId) ?? activeGame.guides[0],
     [activeGame, activeGuideId]
+  )
+
+  // Bi-directional Entity Graph for active game
+  const entityGraph = useMemo(
+    () => buildEntityGraph(activeGame.entities, activeGame.entityTypes),
+    [activeGame.entities, activeGame.entityTypes]
+  )
+
+  const activeEntity = useMemo(
+    () => (activeEntityId ? entityGraph.byId.get(activeEntityId) ?? null : null),
+    [activeEntityId, entityGraph]
   )
 
   // Apply theme class
@@ -86,15 +99,23 @@ export function App() {
     root.style.setProperty('--accent-border', hexToRgba(accent, theme === 'dark' ? 0.38 : 0.42))
   }, [activeGame.accent, theme])
 
-  // Global keyboard shortcuts (Ctrl+K search, Ctrl+B toggle sidebar)
+  // Global keyboard shortcuts (Ctrl+K search, Ctrl+B toggle sidebar, ? hotkeys)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'k' || e.key.toLowerCase() === 'л')) {
         e.preventDefault()
         setPaletteOpen((v) => !v)
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+      } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'и')) {
         e.preventDefault()
         setSidebarOpen((v) => !v)
+      } else if (e.key === '?') {
+        const target = e.target as HTMLElement | null
+        const isInput =
+          target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+        if (!isInput) {
+          e.preventDefault()
+          setHotkeysOpen((v) => !v)
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -105,28 +126,51 @@ export function App() {
     const target = games.find((g) => g.id === gameId)
     if (!target) return
     setActiveGameId(target.id)
-    setActiveGuideId(target.guides[0].id)
+    const firstNonMap = target.guides.find((g) => g.kind !== 'map') ?? target.guides[0]
+    setActiveGuideId(firstNonMap.id)
+    setActiveEntityId(null)
     setFocusRowId(null)
+    setCompareIds([])
   }
 
   const handleSelectGuide = (gameId: string, guideId: string) => {
     setActiveGameId(gameId)
     setActiveGuideId(guideId)
+    setActiveEntityId(null)
+    setFocusRowId(null)
+  }
+
+  const handleOpenEntity = (entityId: string) => {
+    const ent = entityGraph.byId.get(entityId)
+    if (ent?.primaryGuideId) {
+      setActiveGuideId(ent.primaryGuideId)
+    }
+    setActiveEntityId(entityId)
     setFocusRowId(null)
   }
 
   const handleSearchHit = (hit: SearchHit) => {
     setActiveGameId(hit.gameId)
     setActiveGuideId(hit.guideId)
-    setFocusRowId(hit.rowId ?? null)
+    if (hit.entityId) {
+      setActiveEntityId(hit.entityId)
+      setFocusRowId(null)
+    } else {
+      setActiveEntityId(null)
+      setFocusRowId(hit.rowId ?? null)
+    }
   }
 
-  const handleTogglePinGuide = (key: string) => {
-    setPinnedGuides((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))
+  const handleToggleStar = (id: string) => {
+    setStarredIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
   }
 
-  const handleToggleStarRow = (id: string) => {
-    setStarredRows((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+  const handleToggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id)
+      if (prev.length >= 4) return prev
+      return [...prev, id]
+    })
   }
 
   const handleSaveNote = (id: string, text: string) => {
@@ -146,21 +190,23 @@ export function App() {
     setCustomGames((prev) => [...prev.filter((g) => g.id !== pack.id), pack])
     setActiveGameId(pack.id)
     setActiveGuideId(pack.guides[0].id)
+    setActiveEntityId(null)
   }
 
   const handleDeleteCustomGame = (id: string) => {
     setCustomGames((prev) => prev.filter((g) => g.id !== id))
     if (activeGameId === id) {
       setActiveGameId(BUILTIN_GAME_PACKS[0].id)
-      setActiveGuideId(BUILTIN_GAME_PACKS[0].guides[0].id)
+      setActiveGuideId('dayz-weapons')
+      setActiveEntityId(null)
     }
   }
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Top Desktop / Electron-Ready Utility Titlebar */}
+      {/* Top Desktop / Electron-Ready Titlebar */}
       <header className="app-drag-region flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-rail)] px-3">
-        {/* Left: Sidebar Toggle + Brand + Breadcrumb */}
+        {/* Left: Sidebar Toggle + Brand + Interactive Breadcrumbs */}
         <div className="app-no-drag flex min-w-0 items-center gap-2">
           <button
             type="button"
@@ -173,7 +219,11 @@ export function App() {
             <SidebarSimple size={16} aria-hidden="true" />
           </button>
 
-          <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveEntityId(null)}
+            className="flex cursor-pointer items-center gap-2"
+          >
             <span
               className="flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold tracking-tighter"
               style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
@@ -184,19 +234,40 @@ export function App() {
             <span className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)]">
               DOSSIER
             </span>
-          </div>
+          </button>
 
           <span className="hidden sm:inline text-[var(--border-strong)]">/</span>
-          <span className="hidden sm:inline truncate text-xs font-medium text-[var(--text-secondary)]">
+          <button
+            type="button"
+            onClick={() => setActiveEntityId(null)}
+            className="hidden sm:inline cursor-pointer truncate text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
             {activeGame.name}
-          </span>
+          </button>
           <span className="hidden md:inline text-[var(--border-strong)]">/</span>
-          <span className="hidden md:inline truncate text-xs text-[var(--text-muted)]">
+          <button
+            type="button"
+            onClick={() => setActiveEntityId(null)}
+            className={cn(
+              'hidden md:inline cursor-pointer truncate text-xs transition-colors',
+              activeEntity
+                ? 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                : 'text-[var(--text-muted)]'
+            )}
+          >
             {activeGuide.shortTitle ?? activeGuide.title}
-          </span>
+          </button>
+          {activeEntity && (
+            <>
+              <span className="hidden md:inline text-[var(--border-strong)]">/</span>
+              <span className="hidden md:inline truncate text-xs font-semibold text-[var(--accent)]">
+                {activeEntity.name}
+              </span>
+            </>
+          )}
         </div>
 
-        {/* Center: Command Palette Trigger */}
+        {/* Center: Smart Command Palette Trigger */}
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
@@ -204,14 +275,14 @@ export function App() {
         >
           <span className="flex items-center gap-2 truncate">
             <MagnifyingGlass size={13} aria-hidden="true" />
-            <span className="truncate">Быстрый поиск по всем играм...</span>
+            <span className="truncate">Поиск: SVAL, калаш, ATOG, карта...</span>
           </span>
           <kbd className="hidden sm:inline rounded border border-[var(--border-default)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
             Ctrl K
           </kbd>
         </button>
 
-        {/* Right: Compact Overlay Mode + Theme Toggle */}
+        {/* Right: Overlay Mode + Theme */}
         <div className="app-no-drag flex items-center gap-1">
           <button
             type="button"
@@ -221,7 +292,7 @@ export function App() {
               if (next) setSidebarOpen(false)
             }}
             aria-pressed={compactMode}
-            title="Компактный режим (удобно для второго монитора / Electron оверлея)"
+            title="Компактный режим (для второго монитора / Electron оверлея)"
             className={cn(
               'inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors',
               compactMode
@@ -252,28 +323,51 @@ export function App() {
             games={games}
             activeGameId={activeGame.id}
             activeGuideId={activeGuide.id}
-            pinnedGuideKeys={pinnedGuides}
+            activeEntityId={activeEntityId}
+            starredIds={starredIds}
             onSelectGame={handleSelectGame}
             onSelectGuide={handleSelectGuide}
-            onTogglePinGuide={handleTogglePinGuide}
+            onSelectEntity={handleOpenEntity}
             onOpenPackManager={() => setPackModalOpen(true)}
+            onOpenHotkeys={() => setHotkeysOpen(true)}
           />
         )}
 
         <main className="min-w-0 flex-1 overflow-hidden bg-[var(--bg-canvas)]">
-          <GuideRenderer
-            guide={activeGuide}
-            compactMode={compactMode}
-            starredIds={starredRows}
-            onToggleStar={handleToggleStarRow}
-            notes={notes}
-            onSaveNote={handleSaveNote}
-            checkedIds={checkedItems}
-            onToggleCheck={handleToggleCheck}
-            onResetChecks={handleResetChecks}
-            focusRowId={focusRowId}
-            onClearFocusRow={() => setFocusRowId(null)}
-          />
+          {activeEntity ? (
+            <EntityDetailView
+              key={activeEntity.id}
+              entity={activeEntity}
+              graph={entityGraph}
+              isStarred={starredIds.includes(activeEntity.id)}
+              isCompared={compareIds.includes(activeEntity.id)}
+              canCompare={activeEntity.type !== 'item'}
+              note={notes[activeEntity.id] ?? ''}
+              onSaveNote={(text) => handleSaveNote(activeEntity.id, text)}
+              onToggleStar={() => handleToggleStar(activeEntity.id)}
+              onToggleCompare={() => handleToggleCompare(activeEntity.id)}
+              onOpenEntity={handleOpenEntity}
+              onBack={() => setActiveEntityId(null)}
+            />
+          ) : (
+            <GuideRenderer
+              guide={activeGuide}
+              compactMode={compactMode}
+              starredIds={starredIds}
+              onToggleStar={handleToggleStar}
+              notes={notes}
+              onSaveNote={handleSaveNote}
+              compareIds={compareIds}
+              onToggleCompare={handleToggleCompare}
+              onClearCompare={() => setCompareIds([])}
+              onOpenEntity={activeGame.entities?.length ? handleOpenEntity : undefined}
+              checkedIds={checkedItems}
+              onToggleCheck={handleToggleCheck}
+              onResetChecks={handleResetChecks}
+              focusRowId={focusRowId}
+              onClearFocusRow={() => setFocusRowId(null)}
+            />
+          )}
         </main>
       </div>
 
@@ -293,6 +387,8 @@ export function App() {
         onDeleteCustomGame={handleDeleteCustomGame}
         onClose={() => setPackModalOpen(false)}
       />
+
+      <HotkeysModal open={hotkeysOpen} onClose={() => setHotkeysOpen(false)} />
     </div>
   )
 }

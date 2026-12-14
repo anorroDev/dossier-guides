@@ -1,0 +1,473 @@
+{
+  "$schema": "../../../schemas/entity-types.schema.json",
+  "types": [
+    {
+      "id": "weapon",
+      "label": "Оружие",
+      "groups": [
+        { "id": "ammo", "label": "Боеприпасы" },
+        { "id": "shooting", "label": "Стрельба" },
+        { "id": "handling", "label": "Отдача и износ" },
+        { "id": "carry", "label": "Носимость" }
+      ],
+      "fields": [
+        {
+          "id": "class",
+          "label": "Класс",
+          "kind": "enum",
+          "required": true,
+          "options": [
+            { "id": "assault-rifle", "label": "Автомат" },
+            { "id": "semi-auto-rifle", "label": "Самозарядная винтовка" },
+            { "id": "bolt-action-rifle", "label": "Винтовка с ручным затвором" },
+            { "id": "lever-action-rifle", "label": "Винтовка с рычажным затвором" },
+            { "id": "break-action-rifle", "label": "Переломная винтовка" },
+            { "id": "shotgun", "label": "Дробовик" },
+            { "id": "smg", "label": "Пистолет-пулемёт" },
+            { "id": "pistol", "label": "Пистолет" },
+            { "id": "crossbow", "label": "Арбалет" },
+            { "id": "launcher", "label": "Гранатомёт" }
+          ]
+        },
+        {
+          "id": "ammo",
+          "label": "Патроны",
+          "kind": "refList",
+          "group": "ammo",
+          "to": ["ammo"],
+          "reverseLabel": "Оружие под этот патрон",
+          "description": "Какими патронами стреляет. Трассирующие варианты отдельно не внесены"
+        },
+        {
+          "id": "magazines",
+          "label": "Магазины",
+          "kind": "refList",
+          "group": "ammo",
+          "to": ["magazine"],
+          "reverseLabel": "Подходит к оружию"
+        },
+        {
+          "id": "internalCapacity",
+          "label": "Встроенный магазин",
+          "kind": "number",
+          "group": "ammo",
+          "unit": "патр.",
+          "better": "higher",
+          "min": 1,
+          "max": 100,
+          "description": "Сколько патронов вмещает встроенный магазин, если отдельного нет"
+        },
+        {
+          "id": "fireModes",
+          "label": "Режимы огня",
+          "kind": "enumList",
+          "group": "shooting",
+          "options": [
+            { "id": "auto", "label": "Автоматический", "short": "Авт" },
+            { "id": "semi", "label": "Полуавтомат", "short": "Полуавт" },
+            { "id": "burst", "label": "Очередь", "short": "Очередь" },
+            { "id": "single", "label": "Одиночный", "short": "Одиноч" },
+            { "id": "double", "label": "Двойной", "short": "Двойной" },
+            { "id": "bolt", "label": "Ручной затвор", "short": "Затвор" },
+            { "id": "pump", "label": "Помпа", "short": "Помпа" }
+          ]
+        },
+        {
+          "id": "slots",
+          "label": "Обвес",
+          "kind": "enumList",
+          "group": "ammo",
+          "description": "Что можно поставить на оружие",
+          "options": [
+            { "id": "optic", "label": "Прицел" },
+            { "id": "light", "label": "Фонарь" },
+            { "id": "muzzle", "label": "Дульное устройство", "short": "Дуло" },
+            { "id": "buttstock", "label": "Приклад" },
+            { "id": "handguard", "label": "Цевьё" },
+            { "id": "bayonet", "label": "Штык" },
+            { "id": "wrap", "label": "Обмотка" }
+          ]
+        },
+        {
+          "id": "rpm",
+          "label": "Скорострельность",
+          "kind": "number",
+          "group": "shooting",
+          "unit": "выстр./мин",
+          "better": "higher",
+          "min": 1,
+          "max": 2000
+        },
+        {
+          "id": "damage",
+          "label": "Урон",
+          "kind": "number",
+          "group": "shooting",
+          "better": "higher",
+          "min": 0,
+          "max": 500,
+          "description": "Урон здоровью за выстрел, из 100. У дробовиков — за весь выстрел"
+        },
+        {
+          "id": "muzzleVelocity",
+          "label": "Скорость пули",
+          "kind": "number",
+          "group": "shooting",
+          "unit": "м/с",
+          "better": "higher",
+          "min": 1,
+          "max": 2000
+        },
+        {
+          "id": "audibility",
+          "label": "Слышимость",
+          "kind": "number",
+          "group": "shooting",
+          "unit": "м",
+          "better": "lower",
+          "min": 1,
+          "max": 10000,
+          "description": "На каком расстоянии слышен выстрел"
+        },
+        {
+          "id": "recoilVertical",
+          "label": "Вертикальная отдача",
+          "kind": "number",
+          "group": "handling",
+          "better": "lower",
+          "min": 0,
+          "max": 2000
+        },
+        {
+          "id": "recoilHorizontal",
+          "label": "Горизонтальная отдача",
+          "kind": "number",
+          "group": "handling",
+          "better": "lower",
+          "min": 0,
+          "max": 2000
+        },
+        {
+          "id": "sway",
+          "label": "Раскачивание",
+          "kind": "number",
+          "group": "handling",
+          "better": "lower",
+          "min": 0,
+          "max": 1000,
+          "description": "Насколько гуляет прицел"
+        },
+        {
+          "id": "durability",
+          "label": "Долговечность",
+          "kind": "range",
+          "group": "handling",
+          "better": "higher",
+          "description": "Чем больше, тем дольше служит. У дробовиков — разброс"
+        },
+        {
+          "id": "zeroingIron",
+          "label": "Пристрелка без прицела",
+          "kind": "range",
+          "group": "shooting",
+          "unit": "м",
+          "description": "Дальности пристрелки на открытом прицеле"
+        },
+        {
+          "id": "zeroingOpticMax",
+          "label": "Пристрелка с прицелом, до",
+          "kind": "number",
+          "group": "shooting",
+          "unit": "м",
+          "better": "higher",
+          "description": "Наибольшая дальность пристрелки с лучшим из подходящих прицелов"
+        },
+        {
+          "id": "weight",
+          "label": "Вес",
+          "kind": "number",
+          "group": "carry",
+          "unit": "кг",
+          "better": "lower",
+          "min": 0,
+          "max": 50
+        }
+      ],
+      "summaryFields": ["class", "damage", "rpm", "ammo"]
+    },
+    {
+      "id": "ammo",
+      "label": "Патроны",
+      "groups": [
+        { "id": "damage", "label": "Урон" },
+        { "id": "ballistics", "label": "Баллистика" },
+        { "id": "carry", "label": "Носимость" }
+      ],
+      "fields": [
+        { "id": "caliber", "label": "Калибр", "kind": "text", "required": true },
+        {
+          "id": "damageHealth",
+          "label": "Урон здоровью",
+          "kind": "number",
+          "group": "damage",
+          "better": "higher",
+          "multiplierField": "pellets",
+          "description": "За одну пулю; у дроби — за одну дробину"
+        },
+        {
+          "id": "pellets",
+          "label": "Дробин в выстреле",
+          "kind": "number",
+          "group": "damage",
+          "min": 1,
+          "max": 30,
+          "description": "Только у дроби и картечи"
+        },
+        {
+          "id": "damageBlood",
+          "label": "Урон крови",
+          "kind": "number",
+          "group": "damage",
+          "better": "higher"
+        },
+        {
+          "id": "damageShock",
+          "label": "Урон шоком",
+          "kind": "number",
+          "group": "damage",
+          "better": "higher"
+        },
+        {
+          "id": "velocity",
+          "label": "Начальная скорость",
+          "kind": "number",
+          "group": "ballistics",
+          "unit": "м/с",
+          "better": "higher"
+        },
+        {
+          "id": "stack",
+          "label": "В одной ячейке",
+          "kind": "number",
+          "group": "carry",
+          "unit": "шт.",
+          "better": "higher",
+          "description": "Сколько патронов помещается в одну ячейку инвентаря"
+        },
+        {
+          "id": "weight",
+          "label": "Вес патрона",
+          "kind": "number",
+          "group": "carry",
+          "unit": "кг",
+          "precision": 3,
+          "better": "lower",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "summaryFields": ["caliber", "damageHealth", "velocity", "stack"]
+    },
+    {
+      "id": "magazine",
+      "label": "Магазины",
+      "fields": [
+        {
+          "id": "capacity",
+          "label": "Ёмкость",
+          "kind": "number",
+          "required": true,
+          "unit": "патр.",
+          "better": "higher",
+          "min": 1,
+          "max": 200
+        },
+        {
+          "id": "ammo",
+          "label": "Патроны",
+          "kind": "refList",
+          "required": true,
+          "to": ["ammo"],
+          "reverseLabel": "Магазины под этот патрон"
+        }
+      ],
+      "summaryFields": ["capacity", "ammo"]
+    },
+    {
+      "id": "item",
+      "label": "Предметы",
+      "groups": [{ "id": "craft", "label": "Как сделать" }, { "id": "use", "label": "Применение" }],
+      "fields": [
+        {
+          "id": "category",
+          "label": "Категория",
+          "kind": "enumList",
+          "options": [
+            { "id": "kindling", "label": "Растопка" },
+            { "id": "fuel", "label": "Топливо" },
+            { "id": "ignition", "label": "Розжиг" },
+            { "id": "material", "label": "Материал" },
+            { "id": "tool", "label": "Инструмент" },
+            { "id": "structure", "label": "Постройка" },
+            { "id": "medical", "label": "Медицина" }
+          ]
+        },
+        {
+          "id": "craftInputs",
+          "label": "Из чего",
+          "kind": "ingredients",
+          "group": "craft",
+          "to": ["item"],
+          "reverseLabel": "Нужен для"
+        },
+        { "id": "craftSteps", "label": "Как сделать", "kind": "markdown", "group": "craft" },
+        {
+          "id": "ignitedBy",
+          "label": "Чем разжечь",
+          "kind": "refList",
+          "group": "use",
+          "to": ["item"],
+          "reverseLabel": "Разжигает"
+        },
+        { "id": "usedFor", "label": "Для чего", "kind": "text", "group": "use" }
+      ],
+      "summaryFields": ["category", "craftInputs", "usedFor"]
+    },
+    {
+      "id": "attachment",
+      "label": "Обвес",
+      "fields": [
+        {
+          "id": "slot",
+          "label": "Куда ставится",
+          "kind": "enum",
+          "required": true,
+          "options": [
+            { "id": "optic", "label": "Прицел" },
+            { "id": "light", "label": "Фонарь" },
+            { "id": "muzzle", "label": "Дульное устройство", "short": "Дуло" },
+            { "id": "buttstock", "label": "Приклад" },
+            { "id": "handguard", "label": "Цевьё" },
+            { "id": "bayonet", "label": "Штык" },
+            { "id": "wrap", "label": "Обмотка" }
+          ]
+        },
+        {
+          "id": "fits",
+          "label": "Подходит к",
+          "kind": "refList",
+          "to": ["weapon"],
+          "reverseLabel": "Обвес для этого оружия"
+        },
+        {
+          "id": "zoom",
+          "label": "Кратность",
+          "kind": "text",
+          "description": "1x — коллиматор без увеличения"
+        },
+        { "id": "batteries", "label": "Нужна батарейка", "kind": "boolean" },
+        { "id": "nightVision", "label": "Ночное видение", "kind": "boolean" },
+        {
+          "id": "weight",
+          "label": "Вес",
+          "kind": "number",
+          "unit": "кг",
+          "precision": 3,
+          "better": "lower",
+          "min": 0,
+          "max": 20
+        },
+        { "id": "size", "label": "Место в инвентаре", "kind": "text" }
+      ],
+      "summaryFields": ["slot", "zoom", "weight", "fits"]
+    },
+    {
+      "id": "melee",
+      "label": "Холодное оружие",
+      "fields": [
+        {
+          "id": "kind",
+          "label": "Вид",
+          "kind": "enum",
+          "required": true,
+          "options": [
+            { "id": "blade", "label": "Режущее" },
+            { "id": "blunt", "label": "Дробящее" }
+          ]
+        },
+        {
+          "id": "damageLight",
+          "label": "Удар",
+          "kind": "number",
+          "better": "higher",
+          "min": 0,
+          "max": 200,
+          "description": "Урон обычного удара"
+        },
+        {
+          "id": "damageHeavy",
+          "label": "Сильный удар",
+          "kind": "number",
+          "better": "higher",
+          "min": 0,
+          "max": 200,
+          "description": "Урон удара с замаха"
+        },
+        {
+          "id": "weight",
+          "label": "Вес",
+          "kind": "number",
+          "unit": "кг",
+          "precision": 3,
+          "better": "lower",
+          "min": 0,
+          "max": 20
+        },
+        { "id": "size", "label": "Место в инвентаре", "kind": "text" },
+        { "id": "uses", "label": "Ещё умеет", "kind": "text" }
+      ],
+      "summaryFields": ["kind", "damageHeavy", "weight"]
+    },
+    {
+      "id": "explosive",
+      "label": "Взрывчатка",
+      "fields": [
+        {
+          "id": "kind",
+          "label": "Вид",
+          "kind": "enum",
+          "required": true,
+          "options": [
+            { "id": "trap", "label": "Заряд или мина" },
+            { "id": "grenade", "label": "Граната" }
+          ]
+        },
+        {
+          "id": "trigger",
+          "label": "Как срабатывает",
+          "kind": "enumList",
+          "options": [
+            { "id": "throw", "label": "Бросок" },
+            { "id": "tripwire", "label": "Растяжка" },
+            { "id": "remote", "label": "Детонатор" },
+            { "id": "step", "label": "Наступить", "short": "Нажим" }
+          ]
+        },
+        { "id": "fuse", "label": "Запал", "kind": "number", "unit": "с", "min": 0, "max": 60 },
+        { "id": "effect", "label": "Действие", "kind": "text" },
+        {
+          "id": "weight",
+          "label": "Вес",
+          "kind": "number",
+          "unit": "кг",
+          "precision": 3,
+          "better": "lower",
+          "min": 0,
+          "max": 20
+        },
+        { "id": "size", "label": "Место в инвентаре", "kind": "text" }
+      ],
+      "summaryFields": ["kind", "trigger", "effect"]
+    }
+  ]
+}

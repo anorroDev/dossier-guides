@@ -10,13 +10,14 @@ export type GameIconId =
   | 'book'
   | 'sword'
   | 'wrench'
+  | 'map'
 
-export type GuideKind = 'table' | 'cards' | 'recipes' | 'checklist'
+export type GuideKind = 'table' | 'cards' | 'recipes' | 'checklist' | 'map'
 
 export type ColumnFormat =
   | 'text'
   | 'number'
-  | 'damage' // Crimson badge (e.g. -107)
+  | 'damage' // Crimson badge (e.g. -107 or 107)
   | 'durability' // Cobalt badge (e.g. 828 or 186-225)
   | 'capacity' // Slate-indigo badge (e.g. 7 пат)
   | 'tags' // Multi-pill tags (e.g. Авт, Полуавт)
@@ -25,6 +26,8 @@ export type ColumnFormat =
   | 'rpm' // rounds/min
   | 'tier' // Tier badge
   | 'cost' // Resource cost badge (e.g. Sulfur)
+  | 'weight' // kg
+  | 'boolean' // Да / —
 
 export interface TableColumn {
   key: string
@@ -33,39 +36,40 @@ export interface TableColumn {
   format: ColumnFormat
   align?: 'left' | 'center' | 'right'
   sortable?: boolean
-  /** Whether higher number is better (green bar) or lower is better (e.g. recoil, sway, noise, raid cost) */
   better?: 'higher' | 'lower' | 'neutral'
-  /** Suffix to display next to numeric value (e.g. "м/с", "в/м", "м.") */
   unit?: string
-  /** Optional description shown on column header tooltip */
   hint?: string
-  /** Whether shown by default (user can toggle hidden columns on) */
   defaultVisible?: boolean
-  /** Include in side-by-side comparison modal */
   comparable?: boolean
 }
 
 export interface TableFilterPreset {
   id: string
   label: string
-  /** Matches row if predicate matches */
   field: string
-  operator: 'includes' | 'lte' | 'gte' | 'eq'
-  value: string | number
+  operator: 'includes' | 'lte' | 'gte' | 'eq' | 'truthy'
+  value?: string | number
 }
 
 export interface TableRowItem {
   id: string
+  /** Optional link to full EntityDetailView */
+  entityId?: string
   name: string
+  aliases?: string[]
   subtitle?: string
   category: string
-  /** Visual icon/silhouette hint (e.g. ar, shotgun, smg, pistol, rifle, wall, door) */
+  /** Real WebP render path (e.g. "./media/dayz/m4-a1.webp") */
+  image?: string
+  /** Optional corner mini-badge image (e.g. ammo box render) */
+  packImage?: string
+  /** Fallback vector silhouette */
   silhouette?: string
   /** Raw values keyed by TableColumn.key */
-  values: Record<string, string | number | string[] | undefined>
-  /** Optional numeric sort overrides when display value is a range like "186-225" */
+  values: Record<string, string | number | boolean | string[] | null | undefined>
+  /** Optional numeric sort overrides (e.g. range "186-225") */
   sortValues?: Record<string, number>
-  /** Extra tactical details shown in Row Detail Drawer */
+  /** Extra details for non-entity rows (e.g. Rust) */
   details?: {
     summary?: string
     pros?: string[]
@@ -79,13 +83,18 @@ export interface TableRowItem {
 export interface TableGuide {
   id: string
   kind: 'table'
+  section?: string
   title: string
   shortTitle?: string
   description: string
   icon: GameIconId
+  /** Optional item thumbnail used in sidebar instead of generic icon */
+  iconImage?: string
   patch?: string
   sourceLabel?: string
   sourceUrl?: string
+  /** Whether damage numbers are prefixed with "-" (classic DayZ style) */
+  negativeDamagePrefix?: boolean
   categories: { id: string; label: string }[]
   columns: TableColumn[]
   quickFilters?: TableFilterPreset[]
@@ -106,10 +115,12 @@ export interface ReferenceCardItem {
 export interface CardsGuide {
   id: string
   kind: 'cards'
+  section?: string
   title: string
   shortTitle?: string
   description: string
   icon: GameIconId
+  iconImage?: string
   patch?: string
   categories: { id: string; label: string }[]
   items: ReferenceCardItem[]
@@ -129,10 +140,12 @@ export interface RecipeItem {
 export interface RecipesGuide {
   id: string
   kind: 'recipes'
+  section?: string
   title: string
   shortTitle?: string
   description: string
   icon: GameIconId
+  iconImage?: string
   patch?: string
   categories: { id: string; label: string }[]
   recipes: RecipeItem[]
@@ -152,10 +165,12 @@ export interface ChecklistGroup {
 export interface ChecklistGuide {
   id: string
   kind: 'checklist'
+  section?: string
   title: string
   shortTitle?: string
   description: string
   icon: GameIconId
+  iconImage?: string
   patch?: string
   callouts?: {
     title: string
@@ -165,7 +180,83 @@ export interface ChecklistGuide {
   groups: ChecklistGroup[]
 }
 
-export type Guide = TableGuide | CardsGuide | RecipesGuide | ChecklistGuide
+export interface MapGuide {
+  id: string
+  kind: 'map'
+  section?: string
+  title: string
+  shortTitle?: string
+  description: string
+  icon: GameIconId
+  iconImage?: string
+  patch?: string
+  worldSize: number
+  zonesUrl: string
+  basemaps: {
+    id: string
+    label: string
+    url: string
+  }[]
+}
+
+export type Guide = TableGuide | CardsGuide | RecipesGuide | ChecklistGuide | MapGuide
+
+// ==================== Bi-directional Entity Graph Schemas ====================
+
+export interface EntityFieldOption {
+  id: string
+  label: string
+  short?: string
+}
+
+export interface EntityFieldSchema {
+  id: string
+  label: string
+  kind: 'text' | 'number' | 'range' | 'enum' | 'enumList' | 'refList' | 'ingredients' | 'boolean' | 'markdown'
+  group?: string
+  required?: boolean
+  unit?: string
+  precision?: number
+  better?: 'higher' | 'lower'
+  multiplierField?: string
+  to?: string[]
+  reverseLabel?: string
+  description?: string
+  options?: EntityFieldOption[]
+}
+
+export interface EntityTypeSchema {
+  id: string
+  label: string
+  groups?: { id: string; label: string }[]
+  fields: EntityFieldSchema[]
+  summaryFields?: string[]
+}
+
+export interface GameEntity {
+  id: string
+  type: string
+  name: string
+  aliases?: string[]
+  code?: string
+  image?: string
+  packImage?: string
+  imageSource?: string
+  summary?: string
+  fields: Record<string, unknown>
+  fieldNotes?: Record<string, string>
+  status?: string
+  gameVersion?: string
+  checkedAt?: string
+  sources?: { source: string; url?: string; note?: string }[]
+  /** Primary table guide id this entity belongs to */
+  primaryGuideId?: string
+}
+
+export interface GameSection {
+  id: string
+  title: string
+}
 
 export interface GamePack {
   id: string
@@ -174,8 +265,11 @@ export interface GamePack {
   genre: string
   version: string
   description: string
-  /** Accent hex color tailored to the game's identity */
   accent: string
   icon: GameIconId
+  sections?: GameSection[]
   guides: Guide[]
+  /** Full entity catalog for rich item pages & bi-directional relations */
+  entities?: GameEntity[]
+  entityTypes?: EntityTypeSchema[]
 }

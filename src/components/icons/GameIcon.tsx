@@ -6,6 +6,7 @@ import {
   Crosshair,
   Cube,
   Hammer,
+  MapTrifold,
   ShieldCheck,
   Skull,
   Sword,
@@ -45,5 +46,7 @@ export function GameIcon({ id, size = 16, className, weight = 'regular' }: GameI
       return <Sword {...props} />
     case 'wrench':
       return <Wrench {...props} />
+    case 'map':
+      return <MapTrifold {...props} />
   }
 }

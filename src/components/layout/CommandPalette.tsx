@@ -1,7 +1,9 @@
 import { ArrowElbowDownLeft, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
+import { getQueryVariants, smartMatch } from '../../lib/search'
 import type { GamePack } from '../../types/guide'
+import { ItemThumb } from '../guides/ItemThumb'
 import { GameIcon } from '../icons/GameIcon'
 
 export interface SearchHit {
@@ -13,8 +15,12 @@ export interface SearchHit {
   guideId: string
   guideTitle: string
   rowId?: string
+  entityId?: string
   title: string
+  aliases?: string[]
   subtitle?: string
+  image?: string
+  packImage?: string
   kindLabel: string
   icon: GamePack['icon']
 }
@@ -26,15 +32,25 @@ interface CommandPaletteProps {
   onClose: () => void
 }
 
+const ENTITY_TYPE_LABELS: Record<string, string> = {
+  weapon: 'Оружие',
+  ammo: 'Патрон',
+  magazine: 'Магазин',
+  attachment: 'Обвес',
+  melee: 'Ближний бой',
+  explosive: 'Взрывчатка',
+  item: 'Предмет',
+}
+
 export function CommandPalette({ open, games, onSelect, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  // Flatten all searchable entries across all games
   const index = useMemo<SearchHit[]>(() => {
     const list: SearchHit[] = []
     for (const game of games) {
+      // 1. Guides & Maps
       for (const guide of game.guides) {
         list.push({
           id: `g:${game.id}:${guide.id}`,
@@ -46,14 +62,42 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
           guideTitle: guide.shortTitle ?? guide.title,
           title: guide.title,
           subtitle: guide.description,
-          kindLabel: 'Гайд',
+          image: guide.iconImage,
+          kindLabel: guide.kind === 'map' ? 'Карта' : 'Раздел',
           icon: guide.icon,
         })
+      }
 
+      // 2. Full Entity Catalog (249 DayZ items with aliases & renders)
+      const indexedEntityIds = new Set<string>()
+      if (game.entities) {
+        for (const ent of game.entities) {
+          indexedEntityIds.add(ent.id)
+          list.push({
+            id: `e:${game.id}:${ent.id}`,
+            gameId: game.id,
+            gameName: game.name,
+            gameShortCode: game.shortCode,
+            gameAccent: game.accent,
+            guideId: ent.primaryGuideId ?? game.guides[0].id,
+            guideTitle: ENTITY_TYPE_LABELS[ent.type] ?? ent.type,
+            entityId: ent.id,
+            title: ent.name,
+            aliases: ent.aliases,
+            subtitle: ent.aliases?.length ? `${ent.aliases.slice(0, 3).join(', ')} · ${ent.summary ?? ''}` : ent.summary,
+            image: ent.image,
+            packImage: ent.packImage,
+            kindLabel: ENTITY_TYPE_LABELS[ent.type] ?? 'Предмет',
+            icon: game.icon,
+          })
+        }
+      }
+
+      // 3. Non-entity guide rows (Rust tables, DayZ medical cards, recipes)
+      for (const guide of game.guides) {
         if (guide.kind === 'table') {
           for (const row of guide.rows) {
-            const cal = row.values.caliber ? ` · ${row.values.caliber}` : ''
-            const dmg = row.values.damage ? ` · Урон ${row.values.damage}` : ''
+            if (row.entityId && indexedEntityIds.has(row.entityId)) continue
             list.push({
               id: `r:${game.id}:${guide.id}:${row.id}`,
               gameId: game.id,
@@ -64,7 +108,9 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
               guideTitle: guide.shortTitle ?? guide.title,
               rowId: row.id,
               title: row.name,
-              subtitle: `${row.subtitle ?? ''}${cal}${dmg}`.trim(),
+              aliases: row.aliases,
+              subtitle: row.subtitle,
+              image: row.image,
               kindLabel: 'Таблица',
               icon: guide.icon,
             })
@@ -81,7 +127,7 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
               guideTitle: guide.shortTitle ?? guide.title,
               title: item.title,
               subtitle: item.badges?.join(', '),
-              kindLabel: 'Справка',
+              kindLabel: 'Медицина',
               icon: guide.icon,
             })
           }
@@ -107,19 +153,16 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
     return list
   }, [games])
 
+  const queryVariants = useMemo(() => getQueryVariants(query), [query])
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return index.slice(0, 14)
+    if (queryVariants.length === 0) return index.slice(0, 14)
     return index
-      .filter(
-        (hit) =>
-          hit.title.toLowerCase().includes(q) ||
-          hit.subtitle?.toLowerCase().includes(q) ||
-          hit.gameName.toLowerCase().includes(q) ||
-          hit.guideTitle.toLowerCase().includes(q)
+      .filter((hit) =>
+        smartMatch(queryVariants, hit.title, hit.aliases, hit.subtitle, hit.gameName, hit.guideTitle)
       )
-      .slice(0, 20)
-  }, [index, query])
+      .slice(0, 24)
+  }, [index, queryVariants])
 
   useEffect(() => {
     if (open) {
@@ -154,10 +197,10 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 pt-[12vh] backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 pt-[11vh] backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
-      aria-label="Быстрый поиск по всем играм и гайдам"
+      aria-label="Быстрый поиск по всем играм и предметам"
       onClick={onClose}
     >
       <div
@@ -165,7 +208,6 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        {/* Search Input */}
         <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 py-3">
           <MagnifyingGlass size={16} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
           <input
@@ -173,7 +215,7 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Искать оружие, болезнь, рецепт, стену, игру..."
+            placeholder="SVAL, калаш, лф-ь, ATOG, холера, карта, МВК стена..."
             className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           {query && (
@@ -191,7 +233,6 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
           </kbd>
         </div>
 
-        {/* Results */}
         <div className="max-h-[55vh] overflow-y-auto p-1.5">
           {results.length === 0 ? (
             <div className="py-10 text-center text-xs text-[var(--text-muted)]">
@@ -214,12 +255,17 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
                     active ? 'bg-[var(--bg-active)]' : 'hover:bg-[var(--bg-hover)]'
                   )}
                 >
-                  <span
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-                    style={{ borderColor: active ? hit.gameAccent : undefined, color: active ? hit.gameAccent : undefined }}
-                  >
-                    <GameIcon id={hit.icon} size={15} />
-                  </span>
+                  {hit.image ? (
+                    <ItemThumb src={hit.image} packSrc={hit.packImage} alt={hit.title} size="xs" />
+                  ) : (
+                    <span
+                      className="flex h-6 w-8 shrink-0 items-center justify-center rounded border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                      style={{ borderColor: active ? hit.gameAccent : undefined, color: active ? hit.gameAccent : undefined }}
+                    >
+                      <GameIcon id={hit.icon} size={14} />
+                    </span>
+                  )}
+
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
@@ -242,10 +288,9 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
           )}
         </div>
 
-        {/* Footer hints */}
         <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-rail)] px-4 py-2 text-[10px] text-[var(--text-muted)]">
-          <span>↑↓ навигация · Enter открыть</span>
-          <span className="font-mono">{index.length} записей в базе</span>
+          <span>↑↓ навигация · Enter открыть · исправляет раскладку RU↔EN</span>
+          <span className="font-mono">{index.length} записей</span>
         </div>
       </div>
     </div>

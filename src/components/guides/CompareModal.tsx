@@ -1,8 +1,8 @@
 import { Crown, Scales, X } from '@phosphor-icons/react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { cn } from '../../lib/cn'
 import type { TableGuide, TableRowItem } from '../../types/guide'
-import { ItemSilhouette } from './ItemSilhouette'
+import { ItemThumb } from './ItemThumb'
 
 interface CompareModalProps {
   guide: TableGuide
@@ -11,18 +11,27 @@ interface CompareModalProps {
   onClose: () => void
 }
 
-function getNum(row: TableRowItem, key: string): number {
+function getNum(row: TableRowItem, key: string): number | null {
   if (row.sortValues && typeof row.sortValues[key] === 'number') return row.sortValues[key]
   const raw = row.values[key]
+  if (raw === null || raw === undefined) return null
   if (typeof raw === 'number') return raw
   if (typeof raw === 'string') {
     const m = raw.match(/-?\d+(\.\d+)?/)
     if (m) return parseFloat(m[0])
   }
-  return 0
+  return null
+}
+
+function serializeCell(raw: unknown): string {
+  if (raw === null || raw === undefined) return '—'
+  if (Array.isArray(raw)) return raw.join('/')
+  return String(raw)
 }
 
 export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalProps) {
+  const [onlyDiff, setOnlyDiff] = useState(false)
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -31,7 +40,12 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const comparableCols = guide.columns.filter((c) => c.comparable !== false)
+  const comparableCols = guide.columns.filter((c) => {
+    if (c.comparable === false) return false
+    if (!onlyDiff) return true
+    const uniqueVals = new Set(rows.map((r) => serializeCell(r.values[c.key])))
+    return uniqueVals.size > 1
+  })
 
   return (
     <div
@@ -46,24 +60,39 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
           <div className="flex items-center gap-2">
             <Scales size={18} className="text-[var(--accent)]" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">
               Сравнение позиций ({rows.length})
             </h2>
-            <span className="hidden sm:inline text-xs text-[var(--text-muted)]">
-              — лучшие показатели в строке подсвечены зелёным
-            </span>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Закрыть сравнение"
-            className="cursor-pointer rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-          >
-            <X size={16} />
-          </button>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={onlyDiff}
+              onClick={() => setOnlyDiff((v) => !v)}
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors',
+                onlyDiff
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border-default)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              )}
+            >
+              <span>Только различия</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Закрыть сравнение"
+              className="cursor-pointer rounded-md p-1.5 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            >
+              <X size={16} />
+            </button>
+          </div>
         </div>
 
         {/* Comparison Grid */}
@@ -75,16 +104,20 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
                   Параметр
                 </th>
                 {rows.map((row) => (
-                  <th key={row.id} className="min-w-[160px] px-3 py-3 align-top">
+                  <th key={row.id} className="min-w-[165px] px-3 py-3 align-top">
                     <div className="flex items-start justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5">
                       <div className="min-w-0">
-                        <ItemSilhouette kind={row.silhouette} className="mb-1.5" />
+                        <ItemThumb
+                          src={row.image}
+                          packSrc={row.packImage}
+                          alt={row.name}
+                          silhouette={row.silhouette}
+                          size="md"
+                          className="mb-2"
+                        />
                         <div className="truncate text-sm font-semibold text-[var(--text-primary)]">
                           {row.name}
                         </div>
-                        {row.subtitle && (
-                          <div className="truncate text-[11px] text-[var(--text-muted)]">{row.subtitle}</div>
-                        )}
                       </div>
                       <button
                         type="button"
@@ -103,11 +136,15 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
             <tbody className="divide-y divide-[var(--border-subtle)]">
               {comparableCols.map((col) => {
                 const isNumeric =
-                  col.format !== 'text' && col.format !== 'tags' && col.format !== 'tier'
+                  col.format !== 'text' &&
+                  col.format !== 'tags' &&
+                  col.format !== 'tier' &&
+                  col.format !== 'boolean'
                 const nums = isNumeric ? rows.map((r) => getNum(r, col.key)) : []
-                const maxVal = nums.length ? Math.max(...nums) : 0
-                const minVal = nums.length ? Math.min(...nums) : 0
-                const hasSpread = isNumeric && maxVal !== minVal
+                const validNums = nums.filter((n): n is number => n !== null)
+                const maxVal = validNums.length ? Math.max(...validNums) : 0
+                const minVal = validNums.length ? Math.min(...validNums) : 0
+                const hasSpread = isNumeric && validNums.length >= 2 && maxVal !== minVal
 
                 return (
                   <tr key={col.key} className="hover:bg-[var(--bg-elevated)]/40">
@@ -122,16 +159,32 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
 
                     {rows.map((row, idx) => {
                       const raw = row.values[col.key]
-                      const n = nums[idx] ?? 0
+                      const n = nums[idx]
                       const isWinner =
                         hasSpread &&
+                        n !== null &&
                         col.better &&
                         col.better !== 'neutral' &&
                         ((col.better === 'higher' && n === maxVal) ||
                           (col.better === 'lower' && n === minVal))
 
                       const barPct =
-                        isNumeric && maxVal > 0 ? Math.max(8, Math.round((n / maxVal) * 100)) : 0
+                        isNumeric && n !== null && maxVal > 0 ? Math.max(8, Math.round((n / maxVal) * 100)) : 0
+
+                      const displayText =
+                        raw === null || raw === undefined
+                          ? '—'
+                          : typeof raw === 'boolean'
+                            ? raw
+                              ? 'Да'
+                              : 'Нет'
+                            : Array.isArray(raw)
+                              ? raw.join(' / ')
+                              : col.format === 'damage' && guide.negativeDamagePrefix && typeof raw === 'number'
+                                ? `-${raw}`
+                                : typeof raw === 'number'
+                                  ? raw.toLocaleString('ru-RU')
+                                  : String(raw)
 
                       return (
                         <td key={row.id} className="px-3 py-2.5">
@@ -152,14 +205,8 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
                                     : 'text-[var(--text-primary)]'
                                 )}
                               >
-                                {Array.isArray(raw)
-                                  ? raw.join(' / ')
-                                  : col.format === 'damage' && guide.id === 'dayz-weapons'
-                                    ? `-${raw}`
-                                    : typeof raw === 'number'
-                                      ? raw.toLocaleString('ru-RU')
-                                      : (raw ?? '—')}{' '}
-                                {col.unit && !Array.isArray(raw) ? col.unit : ''}
+                                {displayText}
+                                {col.unit && raw !== null && raw !== undefined && !Array.isArray(raw) ? ` ${col.unit}` : ''}
                               </span>
                               {isWinner && (
                                 <Crown
@@ -171,7 +218,7 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
                               )}
                             </div>
 
-                            {isNumeric && hasSpread && (
+                            {isNumeric && hasSpread && n !== null && (
                               <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                                 <div
                                   className={cn(

@@ -2,6 +2,7 @@ import {
   ArrowSquareOut,
   Check,
   Columns,
+  Copy,
   Funnel,
   MagnifyingGlass,
   Scales,
@@ -11,11 +12,12 @@ import {
   Star,
   X,
 } from '@phosphor-icons/react'
-import { useDeferredValue, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
+import { getQueryVariants, smartMatch } from '../../lib/search'
 import type { TableColumn, TableGuide, TableRowItem } from '../../types/guide'
 import { CompareModal } from './CompareModal'
-import { ItemSilhouette } from './ItemSilhouette'
+import { ItemThumb } from './ItemThumb'
 import { RowDetailDrawer } from './RowDetailDrawer'
 
 interface TacticalTableViewProps {
@@ -25,21 +27,27 @@ interface TacticalTableViewProps {
   onToggleStar: (rowId: string) => void
   notes: Record<string, string>
   onSaveNote: (rowId: string, text: string) => void
+  compareIds: string[]
+  onToggleCompare: (rowId: string) => void
+  onClearCompare: () => void
+  onOpenEntity?: (entityId: string) => void
   initialFocusRowId?: string | null
   onClearFocusRow?: () => void
 }
 
-function getNumericSortValue(row: TableRowItem, colKey: string): number {
+function getNumericSortValue(row: TableRowItem, colKey: string): number | null {
   if (row.sortValues && typeof row.sortValues[colKey] === 'number') {
     return row.sortValues[colKey]
   }
   const raw = row.values[colKey]
+  if (raw === null || raw === undefined) return null
   if (typeof raw === 'number') return raw
+  if (typeof raw === 'boolean') return raw ? 1 : 0
   if (typeof raw === 'string') {
     const match = raw.match(/-?\d+(\.\d+)?/)
     if (match) return parseFloat(match[0])
   }
-  return 0
+  return null
 }
 
 function formatNumberRu(n: number): string {
@@ -53,15 +61,20 @@ export function TacticalTableView({
   onToggleStar,
   notes,
   onSaveNote,
+  compareIds,
+  onToggleCompare,
+  onClearCompare,
+  onOpenEntity,
   initialFocusRowId,
   onClearFocusRow,
 }: TacticalTableViewProps) {
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState('')
-  const deferredSearch = useDeferredValue(searchQuery.trim().toLowerCase())
+  const deferredSearch = useDeferredValue(searchQuery.trim())
   const [activeFilters, setActiveFilters] = useState<string[]>([])
   const [onlyStarred, setOnlyStarred] = useState(false)
   const [showBars, setShowBars] = useState(true)
+  const [copiedTable, setCopiedTable] = useState(false)
   const [sortState, setSortState] = useState<{ key: string; direction: 'asc' | 'desc' }>(
     guide.defaultSort ?? { key: guide.columns[0]?.key ?? 'name', direction: 'desc' }
   )
@@ -69,14 +82,28 @@ export function TacticalTableView({
     guide.columns.filter((c) => c.defaultVisible === false).map((c) => c.key)
   )
   const [colMenuOpen, setColMenuOpen] = useState(false)
-  const [compareIds, setCompareIds] = useState<string[]>([])
   const [compareOpen, setCompareOpen] = useState(false)
   const [selectedRowId, setSelectedRowId] = useState<string | null>(initialFocusRowId ?? null)
+  const searchInputRef = useRef<HTMLInputElement>(null)
 
-  // If command palette jumped straight to a row in this table
+  // "/" hotkey focuses the table filter search input
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      const isInput =
+        target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+      if (!isInput && e.key === '/' && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault()
+        searchInputRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   const effectiveSelectedId = initialFocusRowId ?? selectedRowId
   const selectedRow = useMemo(
-    () => guide.rows.find((r) => r.id === effectiveSelectedId) ?? null,
+    () => guide.rows.find((r) => r.id === effectiveSelectedId && !r.entityId) ?? null,
     [guide.rows, effectiveSelectedId]
   )
 
@@ -92,6 +119,8 @@ export function TacticalTableView({
     }
     return counts
   }, [guide.rows])
+
+  const queryVariants = useMemo(() => getQueryVariants(deferredSearch), [deferredSearch])
 
   const filteredRows = useMemo(() => {
     let rows = guide.rows
@@ -110,11 +139,13 @@ export function TacticalTableView({
         if (!preset) continue
         rows = rows.filter((row) => {
           const val = row.values[preset.field]
+          if (preset.operator === 'truthy') return Boolean(val)
           if (preset.operator === 'includes') {
             if (Array.isArray(val)) return val.includes(String(preset.value))
             return String(val ?? '').toLowerCase().includes(String(preset.value).toLowerCase())
           }
           const num = getNumericSortValue(row, preset.field)
+          if (num === null) return false
           if (preset.operator === 'gte') return num >= Number(preset.value)
           if (preset.operator === 'lte') return num <= Number(preset.value)
           if (preset.operator === 'eq') return String(val) === String(preset.value)
@@ -123,15 +154,14 @@ export function TacticalTableView({
       }
     }
 
-    if (deferredSearch) {
+    if (queryVariants.length > 0) {
       rows = rows.filter((row) => {
-        if (row.name.toLowerCase().includes(deferredSearch)) return true
-        if (row.subtitle?.toLowerCase().includes(deferredSearch)) return true
+        const valStrings: string[] = []
         for (const v of Object.values(row.values)) {
-          if (Array.isArray(v) && v.some((t) => t.toLowerCase().includes(deferredSearch))) return true
-          if (typeof v === 'string' && v.toLowerCase().includes(deferredSearch)) return true
+          if (Array.isArray(v)) valStrings.push(...v)
+          else if (typeof v === 'string') valStrings.push(v)
         }
-        return false
+        return smartMatch(queryVariants, row.name, row.aliases, row.subtitle, valStrings)
       })
     }
 
@@ -149,23 +179,34 @@ export function TacticalTableView({
       }
       const na = getNumericSortValue(a, sortState.key)
       const nb = getNumericSortValue(b, sortState.key)
+      // Always sink nulls to bottom regardless of asc/desc
+      if (na === null && nb === null) return 0
+      if (na === null) return 1
+      if (nb === null) return -1
       return sortState.direction === 'asc' ? na - nb : nb - na
     })
 
     return sorted
-  }, [guide.rows, guide.columns, guide.quickFilters, activeCategory, onlyStarred, starredIds, activeFilters, deferredSearch, sortState])
+  }, [guide.rows, guide.columns, guide.quickFilters, activeCategory, onlyStarred, starredIds, activeFilters, queryVariants, sortState])
 
-  // Compute min/max per column for visual bar normalization within the current view
+  // Min/max bounds for visual stat bars (ignoring nulls)
   const colBounds = useMemo(() => {
     const bounds: Record<string, { min: number; max: number }> = {}
     for (const col of guide.columns) {
-      if (col.better === 'neutral' || col.format === 'text' || col.format === 'tags' || col.format === 'tier') {
+      if (
+        col.better === 'neutral' ||
+        col.format === 'text' ||
+        col.format === 'tags' ||
+        col.format === 'tier' ||
+        col.format === 'boolean'
+      ) {
         continue
       }
       let min = Infinity
       let max = -Infinity
       for (const row of filteredRows) {
         const n = getNumericSortValue(row, col.key)
+        if (n === null) continue
         if (n < min) min = n
         if (n > max) max = n
       }
@@ -173,6 +214,12 @@ export function TacticalTableView({
     }
     return bounds
   }, [guide.columns, filteredRows])
+
+  // Compare rows belonging to this table
+  const tableCompareRows = useMemo(
+    () => compareIds.map((id) => guide.rows.find((r) => r.id === id)).filter(Boolean) as TableRowItem[],
+    [compareIds, guide.rows]
+  )
 
   const handleSort = (key: string) => {
     setSortState((prev) =>
@@ -186,35 +233,44 @@ export function TacticalTableView({
     setActiveFilters((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
   }
 
-  const toggleCompare = (id: string) => {
-    setCompareIds((prev) => {
-      if (prev.includes(id)) return prev.filter((x) => x !== id)
-      if (prev.length >= 4) return prev
-      return [...prev, id]
-    })
-  }
-
   const toggleColumnVisibility = (key: string) => {
     setHiddenCols((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]))
   }
 
-  const compareRows = useMemo(
-    () => compareIds.map((id) => guide.rows.find((r) => r.id === id)).filter(Boolean) as TableRowItem[],
-    [compareIds, guide.rows]
-  )
+  const handleCopyTsv = () => {
+    const header = ['Название', ...visibleColumns.map((c) => c.label)].join('\t')
+    const body = filteredRows.map((row) =>
+      [
+        row.name,
+        ...visibleColumns.map((col) => {
+          const v = row.values[col.key]
+          if (v === null || v === undefined) return '—'
+          if (Array.isArray(v)) return v.join(', ')
+          if (typeof v === 'boolean') return v ? 'Да' : 'Нет'
+          return String(v)
+        }),
+      ].join('\t')
+    )
+    navigator.clipboard?.writeText([header, ...body].join('\n'))
+    setCopiedTable(true)
+    setTimeout(() => setCopiedTable(false), 1800)
+  }
 
   const renderCell = (row: TableRowItem, col: TableColumn) => {
     const raw = row.values[col.key]
+    if (raw === null || raw === undefined || raw === '') {
+      return <span className="font-mono text-xs text-[var(--text-muted)]/60">—</span>
+    }
+
     const numVal = getNumericSortValue(row, col.key)
     const bound = colBounds[col.key]
 
-    // Normalized 0..1 ratio for optional inline stat bars
     let ratio = 0
     let isBest = false
-    if (bound && bound.max > bound.min) {
+    if (bound && numVal !== null && bound.max > bound.min) {
       ratio = (numVal - bound.min) / (bound.max - bound.min)
       isBest = col.better === 'higher' ? numVal === bound.max : numVal === bound.min
-    } else if (bound && filteredRows.length > 1) {
+    } else if (bound && numVal !== null && filteredRows.length > 1) {
       ratio = 1
     }
 
@@ -222,10 +278,10 @@ export function TacticalTableView({
       case 'damage':
         return (
           <div className="flex flex-col items-center gap-1">
-            <span className="inline-flex min-w-[50px] items-center justify-center rounded px-2 py-0.5 font-mono text-xs font-semibold tabular-nums bg-[var(--badge-damage-bg)] text-[var(--badge-damage-fg)]">
-              {guide.id === 'dayz-weapons' ? `-${raw}` : raw}
+            <span className="inline-flex min-w-[50px] items-center justify-center whitespace-nowrap rounded px-2 py-0.5 font-mono text-xs font-semibold tabular-nums bg-[var(--badge-damage-bg)] text-[var(--badge-damage-fg)]">
+              {guide.negativeDamagePrefix && typeof raw === 'number' ? `-${raw}` : String(raw)}
             </span>
-            {showBars && bound && (
+            {showBars && bound && numVal !== null && (
               <div className="h-1 w-12 overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                 <div
                   className="h-full rounded-full bg-[var(--badge-damage-bg)] transition-all duration-200"
@@ -240,9 +296,9 @@ export function TacticalTableView({
         return (
           <div className="flex flex-col items-center gap-1">
             <span className="inline-flex min-w-[54px] items-center justify-center whitespace-nowrap rounded px-2 py-0.5 font-mono text-xs font-semibold tabular-nums bg-[var(--badge-durability-bg)] text-[var(--badge-durability-fg)]">
-              {typeof raw === 'number' ? formatNumberRu(raw) : raw}
+              {typeof raw === 'number' ? formatNumberRu(raw) : String(raw)}
             </span>
-            {showBars && bound && (
+            {showBars && bound && numVal !== null && (
               <div className="h-1 w-12 overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                 <div
                   className="h-full rounded-full bg-[var(--badge-durability-bg)] transition-all duration-200"
@@ -256,12 +312,13 @@ export function TacticalTableView({
       case 'capacity':
         return (
           <span className="inline-flex min-w-[52px] items-center justify-center whitespace-nowrap rounded px-2 py-0.5 font-mono text-xs font-semibold tabular-nums bg-[var(--badge-capacity-bg)] text-[var(--badge-capacity-fg)]">
-            {raw} {col.unit ?? ''}
+            {String(raw)} {col.unit ?? ''}
           </span>
         )
 
       case 'tags': {
-        const list = Array.isArray(raw) ? raw : raw ? [String(raw)] : []
+        const list = Array.isArray(raw) ? raw : [String(raw)]
+        if (list.length === 0) return <span className="font-mono text-xs text-[var(--text-muted)]/60">—</span>
         return (
           <div className="flex flex-wrap items-center justify-center gap-1">
             {list.map((tag) => (
@@ -277,7 +334,8 @@ export function TacticalTableView({
       }
 
       case 'distance': {
-        const isSilent = numVal <= 100
+        const n = numVal ?? 0
+        const isSilent = n <= 100
         return (
           <span
             className={cn(
@@ -287,14 +345,16 @@ export function TacticalTableView({
                 : 'text-[var(--text-secondary)]'
             )}
           >
-            {formatNumberRu(numVal)} {col.unit ?? 'м.'}
+            {formatNumberRu(n)} {col.unit ?? 'м'}
           </span>
         )
       }
 
       case 'velocity':
       case 'rpm':
-      case 'cost': {
+      case 'cost':
+      case 'weight': {
+        const n = numVal ?? 0
         const barWidth = Math.max(8, Math.round((col.better === 'lower' ? 1 - ratio : ratio) * 100))
         return (
           <div className="flex flex-col items-end gap-1">
@@ -308,7 +368,7 @@ export function TacticalTableView({
                     : 'text-[var(--text-primary)]'
               )}
             >
-              {formatNumberRu(numVal)}{' '}
+              {col.format === 'weight' ? Number(n.toFixed(3)) : formatNumberRu(n)}{' '}
               {col.unit && <span className="text-[11px] text-[var(--text-muted)]">{col.unit}</span>}
             </span>
             {showBars && bound && (
@@ -330,27 +390,35 @@ export function TacticalTableView({
         )
       }
 
+      case 'boolean':
+        return raw ? (
+          <span className="inline-flex rounded border border-[var(--badge-stealth-border)] bg-[var(--badge-stealth-bg)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--badge-stealth-fg)]">
+            Да
+          </span>
+        ) : (
+          <span className="font-mono text-xs text-[var(--text-muted)]/60">—</span>
+        )
+
       case 'tier':
         return (
           <span className="inline-flex whitespace-nowrap rounded border border-[var(--border-default)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-            {raw ?? '—'}
+            {String(raw)}
           </span>
         )
 
       case 'number': {
-        // For recoil / sway (lower is better), lower value gets subtle green, high gets muted warn
-        const barRatio = col.better === 'lower' ? ratio : ratio
         return (
           <div className="flex flex-col items-end gap-1">
             <span
               className={cn(
-                'font-mono text-xs tabular-nums',
+                'whitespace-nowrap font-mono text-xs tabular-nums',
                 isBest && showBars ? 'font-semibold text-[var(--badge-stealth-fg)]' : 'text-[var(--text-primary)]'
               )}
             >
-              {typeof raw === 'number' ? formatNumberRu(raw) : raw}
+              {typeof raw === 'number' ? formatNumberRu(raw) : String(raw)}
+              {col.unit ? <span className="ml-0.5 text-[11px] text-[var(--text-muted)]">{col.unit}</span> : null}
             </span>
-            {showBars && bound && (
+            {showBars && bound && numVal !== null && (
               <div className="h-1 w-10 overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                 <div
                   className={cn(
@@ -363,7 +431,7 @@ export function TacticalTableView({
                           : 'bg-[var(--text-muted)]/55'
                       : 'bg-[var(--accent)]/80'
                   )}
-                  style={{ width: `${Math.max(8, Math.round(barRatio * 100))}%` }}
+                  style={{ width: `${Math.max(8, Math.round(ratio * 100))}%` }}
                 />
               </div>
             )}
@@ -374,7 +442,7 @@ export function TacticalTableView({
       default:
         return (
           <span className="whitespace-nowrap font-mono text-xs text-[var(--text-secondary)]">
-            {raw ?? '—'}
+            {String(raw)}
           </span>
         )
     }
@@ -447,7 +515,7 @@ export function TacticalTableView({
 
         {/* Filter & Utility Toolbar */}
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          {/* Local Search */}
+          {/* Smart Search Input */}
           <div className="relative min-w-[200px] flex-1 max-w-xs">
             <MagnifyingGlass
               size={14}
@@ -455,14 +523,15 @@ export function TacticalTableView({
               className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
             />
             <input
+              ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Фильтр по названию, калибру..."
+              placeholder="Фильтр (понимает «калаш», «лф-ь»)..."
               aria-label="Фильтр строк таблицы"
               className="w-full rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-7 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
             />
-            {searchQuery && (
+            {searchQuery ? (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
@@ -471,6 +540,10 @@ export function TacticalTableView({
               >
                 <X size={13} />
               </button>
+            ) : (
+              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1 font-mono text-[9px] text-[var(--text-muted)]">
+                /
+              </kbd>
             )}
           </div>
 
@@ -514,6 +587,21 @@ export function TacticalTableView({
           </div>
 
           <div className="ml-auto flex items-center gap-1.5">
+            {/* Copy TSV for Excel */}
+            <button
+              type="button"
+              onClick={handleCopyTsv}
+              title="Скопировать таблицу для вставки в Excel"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-default)] hover:text-[var(--text-primary)]"
+            >
+              {copiedTable ? (
+                <Check size={12} weight="bold" className="text-[var(--badge-stealth-fg)]" aria-hidden="true" />
+              ) : (
+                <Copy size={12} aria-hidden="true" />
+              )}
+              <span className="hidden md:inline">{copiedTable ? 'Скопировано' : 'Excel'}</span>
+            </button>
+
             {/* Stat Bars Toggle */}
             <button
               type="button"
@@ -604,19 +692,17 @@ export function TacticalTableView({
           <table className="w-full border-collapse text-left">
             <thead className="sticky top-0 z-10 bg-[var(--bg-rail)] shadow-[0_1px_0_var(--border-default)]">
               <tr>
-                {/* Compare Checkbox + Star */}
-                <th className="w-14 px-2.5 py-2.5 text-center text-[11px] font-medium text-[var(--text-muted)]">
+                <th className="w-14 px-2 py-2.5 text-center text-[11px] font-medium text-[var(--text-muted)]">
                   <span className="sr-only">Действия</span>
                   <Scales size={13} className="mx-auto opacity-60" aria-hidden="true" />
                 </th>
-                {/* Name Column */}
-                <th className="min-w-[165px] px-2.5 py-2.5 text-[11px] font-semibold text-[var(--text-muted)]">
+                <th className="min-w-[190px] px-2.5 py-2.5 text-[11px] font-semibold text-[var(--text-muted)]">
                   <button
                     type="button"
                     onClick={() => handleSort('name')}
                     className="inline-flex cursor-pointer items-center gap-1 transition-colors hover:text-[var(--text-primary)]"
                   >
-                    <span>Оружие / Объект</span>
+                    <span>Предмет</span>
                     {sortState.key === 'name' &&
                       (sortState.direction === 'asc' ? (
                         <SortAscending size={13} className="text-[var(--accent)]" aria-hidden="true" />
@@ -675,7 +761,11 @@ export function TacticalTableView({
                     key={row.id}
                     onClick={() => {
                       onClearFocusRow?.()
-                      setSelectedRowId(row.id)
+                      if (row.entityId && onOpenEntity) {
+                        onOpenEntity(row.entityId)
+                      } else {
+                        setSelectedRowId(row.id)
+                      }
                     }}
                     className={cn(
                       'group cursor-pointer transition-colors',
@@ -686,18 +776,15 @@ export function TacticalTableView({
                           : 'bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface)]'
                     )}
                   >
-                    {/* Compare + Star Controls */}
-                    <td
-                      className="px-2.5 py-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
+                    {/* Compare + Star */}
+                    <td className="px-2 py-2" onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-center gap-1.5">
                         <button
                           type="button"
                           aria-label={`Сравнить ${row.name}`}
                           aria-pressed={isCompared}
                           title={isCompared ? 'Убрать из сравнения' : 'Добавить к сравнению (до 4)'}
-                          onClick={() => toggleCompare(row.id)}
+                          onClick={() => onToggleCompare(row.id)}
                           className={cn(
                             'flex h-4 w-4 cursor-pointer items-center justify-center rounded border transition-colors',
                             isCompared
@@ -724,24 +811,29 @@ export function TacticalTableView({
                       </div>
                     </td>
 
-                    {/* Silhouette + Name */}
-                    <td className={cn('px-3', compactMode ? 'py-1.5' : 'py-2.5')}>
+                    {/* Thumbnail + Name */}
+                    <td className={cn('px-2.5', compactMode ? 'py-1.5' : 'py-2')}>
                       <div className="flex items-center gap-2.5">
-                        {!compactMode && <ItemSilhouette kind={row.silhouette} />}
+                        {!compactMode && (
+                          <ItemThumb
+                            src={row.image}
+                            packSrc={row.packImage}
+                            alt={row.name}
+                            silhouette={row.silhouette}
+                            size="sm"
+                          />
+                        )}
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="truncate text-[13px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                            <span className="truncate text-[13px] font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
                               {row.name}
                             </span>
                             {hasNote && (
-                              <span
-                                title="Есть ваша заметка"
-                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
-                              />
+                              <span title="Есть ваша заметка" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
                             )}
                           </div>
                           {!compactMode && row.subtitle && (
-                            <div className="truncate text-[11px] text-[var(--text-muted)]">
+                            <div className="max-w-[230px] truncate text-[11px] text-[var(--text-muted)]">
                               {row.subtitle}
                             </div>
                           )}
@@ -749,13 +841,13 @@ export function TacticalTableView({
                       </div>
                     </td>
 
-                    {/* Dynamic Columns */}
+                    {/* Columns */}
                     {visibleColumns.map((col) => (
                       <td
                         key={col.key}
                         className={cn(
                           'px-2',
-                          compactMode ? 'py-1.5' : 'py-2.5',
+                          compactMode ? 'py-1.5' : 'py-2',
                           col.align === 'center' && 'text-center',
                           col.align === 'right' && 'text-right'
                         )}
@@ -771,26 +863,26 @@ export function TacticalTableView({
         )}
       </div>
 
-      {/* Floating Compare Action Bar */}
-      {compareIds.length > 0 && (
+      {/* Floating Compare Tray */}
+      {tableCompareRows.length > 0 && (
         <div className="sticky bottom-3 z-20 mx-auto my-2 flex w-fit max-w-[95%] flex-wrap items-center gap-3 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3.5 py-2 shadow-2xl">
           <div className="flex items-center gap-2">
             <Scales size={16} className="text-[var(--accent)]" aria-hidden="true" />
             <span className="text-xs font-medium text-[var(--text-primary)]">
-              Выбрано для сравнения: <span className="font-mono text-[var(--accent)]">{compareIds.length}/4</span>
+              Сравнение: <span className="font-mono text-[var(--accent)]">{tableCompareRows.length}/4</span>
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-1.5">
-            {compareRows.map((r) => (
+            {tableCompareRows.map((r) => (
               <span
                 key={r.id}
-                className="inline-flex items-center gap-1 rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                className="inline-flex items-center gap-1.5 rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
               >
                 {r.name}
                 <button
                   type="button"
                   aria-label={`Убрать ${r.name}`}
-                  onClick={() => toggleCompare(r.id)}
+                  onClick={() => onToggleCompare(r.id)}
                   className="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
                   <X size={10} />
@@ -801,11 +893,11 @@ export function TacticalTableView({
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              disabled={compareIds.length < 2}
+              disabled={tableCompareRows.length < 2}
               onClick={() => setCompareOpen(true)}
               className={cn(
                 'cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors',
-                compareIds.length >= 2
+                tableCompareRows.length >= 2
                   ? 'bg-[var(--accent)] text-[var(--accent-fg)] hover:brightness-110'
                   : 'cursor-not-allowed bg-[var(--bg-elevated)] text-[var(--text-muted)]'
               )}
@@ -814,7 +906,7 @@ export function TacticalTableView({
             </button>
             <button
               type="button"
-              onClick={() => setCompareIds([])}
+              onClick={onClearCompare}
               className="cursor-pointer rounded-md px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             >
               Сброс
@@ -823,7 +915,7 @@ export function TacticalTableView({
         </div>
       )}
 
-      {/* Row Detail Slide-Over Inspector */}
+      {/* Drawer for non-entity tables (e.g. Rust) */}
       {selectedRow && (
         <RowDetailDrawer
           guide={guide}
@@ -833,7 +925,7 @@ export function TacticalTableView({
           note={notes[selectedRow.id] ?? ''}
           onSaveNote={(text) => onSaveNote(selectedRow.id, text)}
           onToggleStar={() => onToggleStar(selectedRow.id)}
-          onToggleCompare={() => toggleCompare(selectedRow.id)}
+          onToggleCompare={() => onToggleCompare(selectedRow.id)}
           onClose={() => {
             onClearFocusRow?.()
             setSelectedRowId(null)
@@ -841,15 +933,14 @@ export function TacticalTableView({
         />
       )}
 
-      {/* Side-by-Side Comparison Modal */}
-      {compareOpen && compareRows.length >= 2 && (
+      {/* Compare Modal */}
+      {compareOpen && tableCompareRows.length >= 2 && (
         <CompareModal
           guide={guide}
-          rows={compareRows}
+          rows={tableCompareRows}
           onRemove={(id) => {
-            const next = compareIds.filter((x) => x !== id)
-            setCompareIds(next)
-            if (next.length < 2) setCompareOpen(false)
+            onToggleCompare(id)
+            if (tableCompareRows.length <= 2) setCompareOpen(false)
           }}
           onClose={() => setCompareOpen(false)}
         />

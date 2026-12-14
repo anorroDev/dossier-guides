@@ -1,0 +1,861 @@
+{
+  "$schema": "../../../../schemas/entities.schema.json",
+  "entities": [
+    {
+      "id": "ka-m-mag",
+      "type": "magazine",
+      "name": "30rd KA-M Mag",
+      "aliases": ["магазин KA-M", "рожок"],
+      "code": "30",
+      "image": "media/ka-m-mag.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Стандартный магазин KA-M на 30 патронов.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-762x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-07-29",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA-M" }]
+    },
+    {
+      "id": "ka-m-polymer-mag",
+      "type": "magazine",
+      "name": "30rd KA-M Polymer Mag",
+      "aliases": ["полимерный магазин KA-M"],
+      "code": "30P",
+      "image": "media/ka-m-polymer-mag.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Полимерный магазин KA-M на 30 патронов.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-762x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-07-29",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA-M" }]
+    },
+    {
+      "id": "ka-m-drum",
+      "type": "magazine",
+      "name": "75rd KA-M Drum Mag",
+      "aliases": ["барабан", "барабанный магазин KA-M"],
+      "code": "75",
+      "image": "media/ka-m-drum.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Барабанный магазин KA-M на 75 патронов.",
+      "fields": {
+        "capacity": 75,
+        "ammo": ["ammo-762x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-07-29",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA-M" }]
+    },
+    {
+      "id": "mag-c-10",
+      "type": "magazine",
+      "name": "10rd Mag-C Mag",
+      "aliases": ["Mag-C 10"],
+      "code": "10C",
+      "image": "media/mag-c-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин Mag-C на 10 патронов 5.56x45mm.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" }]
+    },
+    {
+      "id": "mag-c-20",
+      "type": "magazine",
+      "name": "20rd Mag-C Mag",
+      "aliases": ["Mag-C 20"],
+      "code": "20C",
+      "image": "media/mag-c-20.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин Mag-C на 20 патронов 5.56x45mm.",
+      "fields": {
+        "capacity": 20,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" }]
+    },
+    {
+      "id": "mag-c-30",
+      "type": "magazine",
+      "name": "30rd Mag-C Mag",
+      "aliases": ["Mag-C 30"],
+      "code": "30C",
+      "image": "media/mag-c-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин Mag-C на 30 патронов 5.56x45mm.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" }]
+    },
+    {
+      "id": "mag-c-40",
+      "type": "magazine",
+      "name": "40rd Mag-C Mag",
+      "aliases": ["Mag-C 40"],
+      "code": "40C",
+      "image": "media/mag-c-40.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин Mag-C на 40 патронов 5.56x45mm.",
+      "fields": {
+        "capacity": 40,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" }]
+    },
+    {
+      "id": "standardized-mag-30",
+      "type": "magazine",
+      "name": "30rd Standardized Mag",
+      "aliases": ["STANAG 30", "станаг"],
+      "code": "30S",
+      "image": "media/standardized-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Стандартизированный магазин на 30 патронов 5.56x45mm.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" }]
+    },
+    {
+      "id": "standardized-mag-60",
+      "type": "magazine",
+      "name": "60rd Standardized Mag",
+      "aliases": ["STANAG 60"],
+      "code": "60S",
+      "image": "media/standardized-mag-60.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Стандартизированный магазин на 60 патронов 5.56x45mm.",
+      "fields": {
+        "capacity": 60,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" }]
+    },
+    {
+      "id": "mk-ii-mag-10",
+      "type": "magazine",
+      "name": "10rd MK II Mag",
+      "aliases": ["10 MK II"],
+      "code": "MK10",
+      "image": "media/mk-ii-mag-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 10 патронов .22 LR. Подходит к MK II.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-22lr"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/10rd_MK_II_Mag" }]
+    },
+    {
+      "id": "ij-70-mag-12",
+      "type": "magazine",
+      "name": "12rd IJ-70 Mag",
+      "aliases": ["12 IJ-70"],
+      "code": "IJ12",
+      "image": "media/ij-70-mag-12.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 12 патронов .380 ACP. Подходит к IJ-70.",
+      "fields": {
+        "capacity": 12,
+        "ammo": ["ammo-380acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/12rd_IJ-70_Mag" }]
+    },
+    {
+      "id": "cr-75-mag-15",
+      "type": "magazine",
+      "name": "15rd CR-75 Mag",
+      "aliases": ["15 CR-75"],
+      "code": "CR15",
+      "image": "media/cr-75-mag-15.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 15 патронов 9x19mm. Подходит к CR-75.",
+      "fields": {
+        "capacity": 15,
+        "ammo": ["ammo-9x19"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/15rd_CR-75_Mag" }]
+    },
+    {
+      "id": "mlock-91-mag-15",
+      "type": "magazine",
+      "name": "15rd Mlock-91 Mag",
+      "aliases": ["15 Mlock-91"],
+      "code": "ML15",
+      "image": "media/mlock-91-mag-15.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 15 патронов 9x19mm. Подходит к Mlock-91.",
+      "fields": {
+        "capacity": 15,
+        "ammo": ["ammo-9x19"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/15rd_Mlock-91_Mag" }
+      ]
+    },
+    {
+      "id": "fx-45-mag-15",
+      "type": "magazine",
+      "name": "15rd FX-45 Mag",
+      "aliases": ["15 FX-45"],
+      "code": "FX15",
+      "image": "media/fx-45-mag-15.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 15 патронов .45 ACP. Подходит к FX-45.",
+      "fields": {
+        "capacity": 15,
+        "ammo": ["ammo-45acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/15rd_FX-45_Mag" }]
+    },
+    {
+      "id": "kolt-1911-mag-7",
+      "type": "magazine",
+      "name": "7rd Kolt 1911 Mag",
+      "aliases": ["7 Kolt 1911"],
+      "code": "K7",
+      "image": "media/kolt-1911-mag-7.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 7 патронов .45 ACP. Подходит к Kolt 1911, Engraved Kolt 1911.",
+      "fields": {
+        "capacity": 7,
+        "ammo": ["ammo-45acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/7rd_Kolt_1911_Mag" }
+      ]
+    },
+    {
+      "id": "deagle-mag-9",
+      "type": "magazine",
+      "name": "9rd Deagle Mag",
+      "aliases": ["9 Deagle"],
+      "code": "DE9",
+      "image": "media/deagle-mag-9.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 9 патронов .357. Подходит к Deagle.",
+      "fields": {
+        "capacity": 9,
+        "ammo": ["ammo-357"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/9rd_Deagle_Mag" }]
+    },
+    {
+      "id": "p1-mag-8",
+      "type": "magazine",
+      "name": "8rd P1 Mag",
+      "aliases": ["8 P1"],
+      "code": "P1-8",
+      "image": "media/p1-mag-8.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 8 патронов 9x19mm. Подходит к P1.",
+      "fields": {
+        "capacity": 8,
+        "ammo": ["ammo-9x19"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/8rd_P1_Mag" }]
+    },
+    {
+      "id": "bizon-mag-64",
+      "type": "magazine",
+      "name": "64rd Bizon Mag",
+      "aliases": ["64 Bizon"],
+      "code": "BZ64",
+      "image": "media/bizon-mag-64.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 64 патрона .380 ACP. Подходит к Bizon.",
+      "fields": {
+        "capacity": 64,
+        "ammo": ["ammo-380acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/64rd_Bizon_Mag" }]
+    },
+    {
+      "id": "rak-37-mag-15",
+      "type": "magazine",
+      "name": "15rd RAK-37 Mag",
+      "aliases": ["15 RAK-37"],
+      "code": "RK15",
+      "image": "media/rak-37-mag-15.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 15 патронов .380 ACP. Подходит к RAK-37.",
+      "fields": {
+        "capacity": 15,
+        "ammo": ["ammo-380acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/15rd_RAK-37_Mag" }]
+    },
+    {
+      "id": "rak-37-mag-25",
+      "type": "magazine",
+      "name": "25rd RAK-37 Mag",
+      "aliases": ["25 RAK-37"],
+      "code": "RK25",
+      "image": "media/rak-37-mag-25.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 25 патронов .380 ACP. Подходит к RAK-37.",
+      "fields": {
+        "capacity": 25,
+        "ammo": ["ammo-380acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/25rd_RAK-37_Mag" }]
+    },
+    {
+      "id": "cr-61-mag-20",
+      "type": "magazine",
+      "name": "20rd CR-61 Mag",
+      "aliases": ["20 CR-61"],
+      "code": "SK20",
+      "image": "media/cr-61-mag-20.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 20 патронов .380 ACP. Подходит к CR-61 Skorpion.",
+      "fields": {
+        "capacity": 20,
+        "ammo": ["ammo-380acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/20rd_CR-61_Mag" }]
+    },
+    {
+      "id": "sg5-k-mag-15",
+      "type": "magazine",
+      "name": "15rd SG5-K Mag",
+      "aliases": ["15 SG5-K"],
+      "code": "SG15",
+      "image": "media/sg5-k-mag-15.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 15 патронов 9x19mm. Подходит к SG5-K.",
+      "fields": {
+        "capacity": 15,
+        "ammo": ["ammo-9x19"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/15rd_SG5-K_Mag" }]
+    },
+    {
+      "id": "sg5-k-mag-30",
+      "type": "magazine",
+      "name": "30rd SG5-K Mag",
+      "aliases": ["30 SG5-K"],
+      "code": "SG30",
+      "image": "media/sg5-k-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 30 патронов 9x19mm. Подходит к SG5-K.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-9x19"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/30rd_SG5-K_Mag" }]
+    },
+    {
+      "id": "usg-45-mag-25",
+      "type": "magazine",
+      "name": "25rd USG-45 Mag",
+      "aliases": ["25 USG-45"],
+      "code": "US25",
+      "image": "media/usg-45-mag-25.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 25 патронов .45 ACP. Подходит к USG-45.",
+      "fields": {
+        "capacity": 25,
+        "ammo": ["ammo-45acp"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/25rd_USG-45_Mag" }]
+    },
+    {
+      "id": "vaiga-mag-5",
+      "type": "magazine",
+      "name": "5rd Vaiga Mag",
+      "aliases": ["5 Vaiga"],
+      "code": "VG5",
+      "image": "media/vaiga-mag-5.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 5 патронов 12ga 00 Buckshot, 12ga Rifled Slug, 12ga Rubber Slug. Подходит к Vaiga.",
+      "fields": {
+        "capacity": 5,
+        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/5rd_Vaiga_Mag" }]
+    },
+    {
+      "id": "vaiga-mag-8",
+      "type": "magazine",
+      "name": "8rd Vaiga Mag",
+      "aliases": ["8 Vaiga"],
+      "code": "VG8",
+      "image": "media/vaiga-mag-8.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 8 патронов 12ga 00 Buckshot, 12ga Rifled Slug, 12ga Rubber Slug. Подходит к Vaiga.",
+      "fields": {
+        "capacity": 8,
+        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/8rd_Vaiga_Mag" }]
+    },
+    {
+      "id": "vaiga-drum-20",
+      "type": "magazine",
+      "name": "20rd Drum Vaiga Mag",
+      "aliases": ["20 Drum Vaiga"],
+      "code": "VG20",
+      "image": "media/vaiga-drum-20.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 20 патронов 12ga 00 Buckshot, 12ga Rifled Slug, 12ga Rubber Slug. Подходит к Vaiga.",
+      "fields": {
+        "capacity": 20,
+        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/20rd_Drum_Vaiga_Mag" }
+      ]
+    },
+    {
+      "id": "sporter-22-mag-15",
+      "type": "magazine",
+      "name": "15rd Sporter 22 Mag",
+      "aliases": ["15 Sporter 22"],
+      "code": "SP15",
+      "image": "media/sporter-22-mag-15.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 15 патронов .22 LR. Подходит к Sporter 22.",
+      "fields": {
+        "capacity": 15,
+        "ammo": ["ammo-22lr"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/15rd_Sporter_22_Mag" }
+      ]
+    },
+    {
+      "id": "sporter-22-mag-30",
+      "type": "magazine",
+      "name": "30rd Sporter 22 Mag",
+      "aliases": ["30 Sporter 22"],
+      "code": "SP30",
+      "image": "media/sporter-22-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 30 патронов .22 LR. Подходит к Sporter 22.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-22lr"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [
+        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/30rd_Sporter_22_Mag" }
+      ]
+    },
+    {
+      "id": "cr-527-mag-5",
+      "type": "magazine",
+      "name": "5rd CR-527 Mag",
+      "aliases": ["5 CR-527"],
+      "code": "CZ5",
+      "image": "media/cr-527-mag-5.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 5 патронов 7.62x39mm. Подходит к CR-527.",
+      "fields": {
+        "capacity": 5,
+        "ammo": ["ammo-762x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/5rd_CR-527_Mag" }]
+    },
+    {
+      "id": "pioneer-mag-5",
+      "type": "magazine",
+      "name": "5rd Pioneer Mag",
+      "aliases": ["5 Pioneer"],
+      "code": "PN5",
+      "image": "media/pioneer-mag-5.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 5 патронов 5.56x45mm. Подходит к Pioneer.",
+      "fields": {
+        "capacity": 5,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/5rd_Pioneer_Mag" }]
+    },
+    {
+      "id": "ssg-82-mag-5",
+      "type": "magazine",
+      "name": "5rd SSG 82 Mag",
+      "aliases": ["5 SSG 82"],
+      "code": "SG5",
+      "image": "media/ssg-82-mag-5.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 5 патронов 5.45x39mm. Подходит к SSG 82.",
+      "fields": {
+        "capacity": 5,
+        "ammo": ["ammo-545x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/5rd_SSG_82_Mag" }]
+    },
+    {
+      "id": "vss-mag-10",
+      "type": "magazine",
+      "name": "10rd VSS Mag",
+      "aliases": ["10 VSS"],
+      "code": "VS10",
+      "image": "media/vss-mag-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 10 патронов 9x39mm, 9x39mm Armor-Piercing. Подходит к SVAL, Vikhr, VSS.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-9x39", "ammo-9x39-ap"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/10rd_VSS_Mag" }]
+    },
+    {
+      "id": "sval-mag-20",
+      "type": "magazine",
+      "name": "20rd SVAL Mag",
+      "aliases": ["20 SVAL"],
+      "code": "VL20",
+      "image": "media/sval-mag-20.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 20 патронов 9x39mm, 9x39mm Armor-Piercing. Подходит к SVAL, Vikhr, VSS.",
+      "fields": {
+        "capacity": 20,
+        "ammo": ["ammo-9x39", "ammo-9x39-ap"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/20rd_SVAL_Mag" }]
+    },
+    {
+      "id": "vikhr-mag-30",
+      "type": "magazine",
+      "name": "30rd Vikhr Mag",
+      "aliases": ["30 Vikhr"],
+      "code": "VK30",
+      "image": "media/vikhr-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 30 патронов 9x39mm, 9x39mm Armor-Piercing. Подходит к SVAL, Vikhr.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-9x39", "ammo-9x39-ap"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/30rd_Vikhr_Mag" }]
+    },
+    {
+      "id": "le-mas-mag-25",
+      "type": "magazine",
+      "name": "25rd LE-MAS Mag",
+      "aliases": ["25 LE-MAS"],
+      "code": "LM25",
+      "image": "media/le-mas-mag-25.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 25 патронов 5.56x45mm. Подходит к LE-MAS.",
+      "fields": {
+        "capacity": 25,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/25rd_LE-MAS_Mag" }]
+    },
+    {
+      "id": "ka-101-mag-30",
+      "type": "magazine",
+      "name": "30rd KA-101 Mag",
+      "aliases": ["30 KA-101"],
+      "code": "K101",
+      "image": "media/ka-101-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 30 патронов 5.56x45mm. Подходит к KA-101.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/30rd_KA-101_Mag" }]
+    },
+    {
+      "id": "ka-74-mag-30",
+      "type": "magazine",
+      "name": "30rd KA-74 Mag",
+      "aliases": ["30 KA-74"],
+      "code": "K74",
+      "image": "media/ka-74-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 30 патронов 5.45x39mm. Подходит к KA-74, KAS-74U.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-545x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/30rd_KA-74_Mag" }]
+    },
+    {
+      "id": "ka-74-mag-45",
+      "type": "magazine",
+      "name": "45rd KA-74 Mag",
+      "aliases": ["45 KA-74"],
+      "code": "K74-45",
+      "image": "media/ka-74-mag-45.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 45 патронов 5.45x39mm. Подходит к KA-74, KAS-74U.",
+      "fields": {
+        "capacity": 45,
+        "ammo": ["ammo-545x39"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/45rd_KA-74_Mag" }]
+    },
+    {
+      "id": "aur-mag-30",
+      "type": "magazine",
+      "name": "30rd AUR Mag",
+      "aliases": ["30 AUR"],
+      "code": "AUR30",
+      "image": "media/aur-mag-30.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 30 патронов 5.56x45mm. Подходит к AUR A1, AUR AX.",
+      "fields": {
+        "capacity": 30,
+        "ammo": ["ammo-556x45"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/30rd_AUR_Mag" }]
+    },
+    {
+      "id": "lar-mag-20",
+      "type": "magazine",
+      "name": "20rd LAR Mag",
+      "aliases": ["20 LAR"],
+      "code": "LAR20",
+      "image": "media/lar-mag-20.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 20 патронов .308 WIN. Подходит к LAR, SCR 17.",
+      "fields": {
+        "capacity": 20,
+        "ammo": ["ammo-308win"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/20rd_LAR_Mag" }]
+    },
+    {
+      "id": "dmr-mag-10",
+      "type": "magazine",
+      "name": "10rd DMR Mag",
+      "aliases": ["10 DMR"],
+      "code": "DMR10",
+      "image": "media/dmr-mag-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 10 патронов .308 WIN. Подходит к DMR.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-308win"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/10rd_DMR_Mag" }]
+    },
+    {
+      "id": "dmr-mag-20",
+      "type": "magazine",
+      "name": "20rd DMR Mag",
+      "aliases": ["20 DMR"],
+      "code": "DMR20",
+      "image": "media/dmr-mag-20.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 20 патронов .308 WIN. Подходит к DMR.",
+      "fields": {
+        "capacity": 20,
+        "ammo": ["ammo-308win"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/20rd_DMR_Mag" }]
+    },
+    {
+      "id": "vsd-mag-10",
+      "type": "magazine",
+      "name": "10rd VSD Mag",
+      "aliases": ["10 VSD"],
+      "code": "VSD10",
+      "image": "media/vsd-mag-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 10 патронов 7.62x54mmR. Подходит к VSD.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-762x54r"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/10rd_VSD_Mag" }]
+    },
+    {
+      "id": "cr-550-mag-4",
+      "type": "magazine",
+      "name": "4rd CR-550 Mag",
+      "aliases": ["4 CR-550"],
+      "code": "CR4",
+      "image": "media/cr-550-mag-4.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 4 патрона .308 WIN. Подходит к CR-550 Savanna.",
+      "fields": {
+        "capacity": 4,
+        "ammo": ["ammo-308win"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/4rd_CR-550_Mag" }]
+    },
+    {
+      "id": "cr-550-mag-10",
+      "type": "magazine",
+      "name": "10rd CR-550 Mag",
+      "aliases": ["10 CR-550"],
+      "code": "CR10",
+      "image": "media/cr-550-mag-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 10 патронов .308 WIN. Подходит к CR-550 Savanna.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-308win"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/10rd_CR-550_Mag" }]
+    },
+    {
+      "id": "vs-89-mag-10",
+      "type": "magazine",
+      "name": "10rd VS-89 Mag",
+      "aliases": ["10 VS-89"],
+      "code": "VS89",
+      "image": "media/vs-89-mag-10.webp",
+      "imageSource": "dayz-wiki-gg",
+      "summary": "Магазин на 10 патронов 7.62x54mmR. Подходит к VS-89.",
+      "fields": {
+        "capacity": 10,
+        "ammo": ["ammo-762x54r"]
+      },
+      "status": "draft",
+      "gameVersion": "1.29",
+      "checkedAt": "2026-12-07",
+      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/10rd_VS-89_Mag" }]
+    }
+  ]
+}
