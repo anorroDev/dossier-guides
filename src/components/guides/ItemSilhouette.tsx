@@ -58,6 +58,28 @@ export function ItemSilhouette({ kind, className }: ItemSilhouetteProps) {
           <path d="M3 17.5h22" />
         </svg>
       )
+    case 'vest':
+      return (
+        <svg viewBox="0 0 24 24" className={cn(base, 'h-4 w-4')} fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <path d="M7 4h3l2 3 2-3h3l2 4-2 2v10H7V10L5 8l2-4z" />
+          <path d="M9 12h6M9 16h6" />
+        </svg>
+      )
+    case 'helmet':
+      return (
+        <svg viewBox="0 0 24 24" className={cn(base, 'h-4 w-4')} fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <path d="M4 14a8 8 0 0 1 16 0v2H4v-2z" />
+          <path d="M4 16l2 3h12l2-3" />
+        </svg>
+      )
+    case 'car':
+      return (
+        <svg viewBox="0 0 28 20" className={cn(base, 'h-4 w-7')} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="M4 12l2.5-5h11l3 5H24v4h-3m-14 0H4v-4h16.5" />
+          <circle cx="9" cy="16" r="2" />
+          <circle cx="19" cy="16" r="2" />
+        </svg>
+      )
     default:
       return null
   }

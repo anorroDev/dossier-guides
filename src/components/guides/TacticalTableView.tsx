@@ -814,7 +814,7 @@ export function TacticalTableView({
                     {/* Thumbnail + Name */}
                     <td className={cn('px-2.5', compactMode ? 'py-1.5' : 'py-2')}>
                       <div className="flex items-center gap-2.5">
-                        {!compactMode && (
+                        {!compactMode && (row.image || row.silhouette) && (
                           <ItemThumb
                             src={row.image}
                             packSrc={row.packImage}

@@ -39,7 +39,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['плитник', 'plate carrier', 'плейт', 'броник'],
       subtitle: 'Лучшая баллистическая защита корпуса',
       category: 'vest',
-      silhouette: 'wall',
+      silhouette: 'vest',
       values: { slot: 'Бронежилет', bulletRed: 70, shockRed: 70, meleeRed: 75, durability: 200, weight: 12, repair: ['Кожаный набор', 'Эпоксидка'] },
       details: {
         summary: 'Абсолютный стандарт PvP в DayZ: спасает от ваншота даже крупными калибрами .308 WIN и 7.62×54mmR.',
@@ -55,7 +55,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['пресса', 'press vest', 'синий броник'],
       subtitle: 'Средний класс + встроенные 24 слота',
       category: 'vest',
-      silhouette: 'wall',
+      silhouette: 'vest',
       values: { slot: 'Бронежилет', bulletRed: 50, shockRed: 50, meleeRed: 50, durability: 165, weight: 7, repair: ['Кожаный набор', 'Скотч'] },
       details: {
         summary: 'Отличный баланс защиты, веса и вместимости до нахождения Plate Carrier.',
@@ -70,7 +70,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['стаб вест', 'stab vest', 'полицейский жилет'],
       subtitle: 'Лёгкий жилет с 50% защитой от пуль',
       category: 'vest',
-      silhouette: 'wall',
+      silhouette: 'vest',
       values: { slot: 'Бронежилет', bulletRed: 50, shockRed: 50, meleeRed: 55, durability: 100, weight: 5, repair: ['Кожаный набор', 'Скотч'] },
       details: {
         summary: 'Самый лёгкий полноценный бронежилет (5 кг) — по защите на первый выстрел равен Press Vest, но быстрее ломается.',
@@ -85,7 +85,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['горка шлем', 'алтын', 'assault helmet', 'gorka helmet'],
       subtitle: 'Максимальная прочность и защита в ближнем бою',
       category: 'helmet',
-      silhouette: 'door',
+      silhouette: 'helmet',
       values: { slot: 'Шлем', bulletRed: 75, shockRed: 50, meleeRed: 65, durability: 100, weight: 1.1, repair: ['Эпоксидка'] },
       details: {
         summary: 'Один из лучших шлемов в игре: прочность 100, блокирует 75% урона пули в голову и 65% в ближнем бою.',
@@ -101,7 +101,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['тактический шлем', 'tactical helmet', 'шлем с пнв', 'ops-core'],
       subtitle: 'Топовый шлем со слотами под ПНВ и фонарь',
       category: 'helmet',
-      silhouette: 'door',
+      silhouette: 'helmet',
       values: { slot: 'Шлем', bulletRed: 75, shockRed: 50, meleeRed: 45, durability: 80, weight: 1.2, repair: ['Эпоксидка'] },
       details: {
         summary: 'Главный эндгейм-шлем благодаря встроенному креплению под очки ночного видения (NVG) и универсальный фонарь.',
@@ -116,7 +116,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['баллистический шлем', 'ballistic helmet', 'мич'],
       subtitle: 'Самый лёгкий военный шлем (1 кг)',
       category: 'helmet',
-      silhouette: 'door',
+      silhouette: 'helmet',
       values: { slot: 'Шлем', bulletRed: 75, shockRed: 50, meleeRed: 45, durability: 75, weight: 1, repair: ['Эпоксидка'] },
       details: {
         summary: 'Та же баллистическая защита 75%, что у Тактического шлема, при минимальном весе 1 кг.',
@@ -131,7 +131,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['сш-68', 'ssh68', 'combat helmet', 'стальная каска'],
       subtitle: 'Классическая стальная каска с топ-защитой',
       category: 'helmet',
-      silhouette: 'door',
+      silhouette: 'helmet',
       values: { slot: 'Шлем', bulletRed: 75, shockRed: 50, meleeRed: 45, durability: 85, weight: 1.5, repair: ['Эпоксидка'] },
       details: {
         summary: 'Несмотря на простой вид, даёт те же 75% защиты от пуль и прочность 85 (выше, чем у Тактического и Баллистического!).',
@@ -146,7 +146,7 @@ export const dayzArmorGuide: TableGuide = {
       aliases: ['мотошлем', 'motorcycle helmet'],
       subtitle: 'Отличный стартовый шлем от зомби и нокаута',
       category: 'helmet',
-      silhouette: 'door',
+      silhouette: 'helmet',
       values: { slot: 'Шлем', bulletRed: 25, shockRed: 50, meleeRed: 50, durability: 70, weight: 1.5, repair: ['Эпоксидка'] },
       details: {
         summary: 'На берегу отлично спасает от ударов кулаками и зомби, но приглушает голос в войс-чате.',
@@ -653,7 +653,7 @@ export const dayzVehiclesGuide: TableGuide = {
       aliases: ['m3s', 'грузовик', 'v3s', 'truck'],
       subtitle: 'Огромный кузов на 600 слотов + бочки/ящики',
       category: 'heavy',
-      silhouette: 'wall',
+      silhouette: 'car',
       values: { drive: '6×6', plug: ['Не нужна'], battery: 'Truck Battery', radiator: false, seats: 2, cargo: 600 },
       details: {
         summary: 'Дизельный грузовик с воздушным охлаждением — ему НЕ нужны свеча и радиатор! Только Truck Battery, колёса и топливо.',
@@ -667,7 +667,7 @@ export const dayzVehiclesGuide: TableGuide = {
       aliases: ['хамви', 'humvee', 'm1025'],
       subtitle: 'Военный внедорожник с АКПП и бронёй стёкол',
       category: 'heavy',
-      silhouette: 'wall',
+      silhouette: 'car',
       values: { drive: '4×4 АКПП', plug: ['Glow Plug'], battery: 'Car Battery', radiator: false, seats: 4, cargo: 600 },
       details: {
         summary: 'Единственная машина с автоматической коробкой передач, огромным багажником и дизельной свечой накала (Glow Plug).',
@@ -682,7 +682,7 @@ export const dayzVehiclesGuide: TableGuide = {
       aliases: ['волга', 'olga 24', 'ольга'],
       subtitle: 'Вместительный седан для отряда',
       category: 'car',
-      silhouette: 'door',
+      silhouette: 'car',
       values: { drive: 'RWD (Задний)', plug: ['Spark Plug'], battery: 'Car Battery', radiator: true, seats: 4, cargo: 400 },
       details: {
         summary: 'Самый большой багажник среди гражданских легковушек (400 слотов) и высокая максималка по шоссе.',
@@ -695,7 +695,7 @@ export const dayzVehiclesGuide: TableGuide = {
       aliases: ['нива', 'ada 4x4', 'ада'],
       subtitle: 'Лучшая проходимость по лесам и горам',
       category: 'car',
-      silhouette: 'door',
+      silhouette: 'car',
       values: { drive: '4×4 Полный', plug: ['Spark Plug'], battery: 'Car Battery', radiator: true, seats: 4, cargo: 300 },
       details: {
         summary: 'Король бездорожья среди легковушек — уверенно забирается в крутые холмы и едет по лесу.',
@@ -708,7 +708,7 @@ export const dayzVehiclesGuide: TableGuide = {
       aliases: ['сарка', 'sarka 120', 'шкода'],
       subtitle: 'Двигатель сзади — не боится лобовых ударов!',
       category: 'car',
-      silhouette: 'door',
+      silhouette: 'car',
       values: { drive: 'RWD (Задний)', plug: ['Spark Plug'], battery: 'Car Battery', radiator: true, seats: 4, cargo: 300 },
       details: {
         summary: 'Уникальная особенность: двигатель, свеча и АКБ находятся в ЗАДНЕМ отсеке, а радиатор спереди — при лобовом столкновении двигатель выживает!',
@@ -720,7 +720,7 @@ export const dayzVehiclesGuide: TableGuide = {
       aliases: ['гольф', 'gunter 2', 'гюнтер'],
       subtitle: 'Самый быстрый хэтчбек на асфальте',
       category: 'car',
-      silhouette: 'door',
+      silhouette: 'car',
       values: { drive: 'FWD (Передний)', plug: ['Spark Plug'], battery: 'Car Battery', radiator: true, seats: 4, cargo: 300 },
       details: {
         summary: 'Отличное управление и максимальная скорость по трассам, но на крутых подъёмах требует 1–2 передачу.',
