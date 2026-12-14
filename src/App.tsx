@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { EntityDetailView } from './components/guides/EntityDetailView'
 import { GuideRenderer } from './components/guides/GuideRenderer'
 import { HomeView } from './components/home/HomeView'
+import { BrandLogo } from './components/icons/BrandLogo'
 import { CommandPalette, type SearchHit } from './components/layout/CommandPalette'
 import { Sidebar } from './components/layout/Sidebar'
 import { GamePackModal } from './components/modals/GamePackModal'
@@ -163,12 +164,12 @@ export function App() {
   // Dynamic document title matching current route
   useEffect(() => {
     if (viewMode === 'home') {
-      document.title = 'DOSSIER — Интерактивные игровые таблицы и гайды'
+      document.title = 'GameRef — Game Reference'
     } else if (activeEntity) {
-      document.title = `${activeEntity.name} — ${activeGame.name} · DOSSIER`
+      document.title = `${activeEntity.name} — ${activeGame.name} · GameRef`
     } else {
       const guideTitle = activeGuide.shortTitle ?? activeGuide.title
-      document.title = `${guideTitle} — ${activeGame.name} · DOSSIER`
+      document.title = `${guideTitle} — ${activeGame.name} · GameRef`
     }
   }, [viewMode, activeGame.name, activeGuide, activeEntity])
 
@@ -377,19 +378,10 @@ export function App() {
             <button
               type="button"
               onClick={handleGoHome}
-              title="На главную (панели игр)"
-              className="flex cursor-pointer items-center gap-2"
+              title="GameRef — На главную (панели игр)"
+              className="flex cursor-pointer items-center transition-opacity hover:opacity-90"
             >
-              <span
-                className="flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold tracking-tighter"
-                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
-                aria-hidden="true"
-              >
-                D
-              </span>
-              <span className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)]">
-                DOSSIER
-              </span>
+              <BrandLogo size="sm" />
             </button>
 
             {viewMode === 'home' ? (

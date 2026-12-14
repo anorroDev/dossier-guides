@@ -12,6 +12,7 @@ import { motion } from 'motion/react'
 import { staggerContainer, staggerItem, TACTICAL_EASE } from '../../lib/motion'
 import type { GameEntity, GamePack, Guide } from '../../types/guide'
 import { ItemThumb } from '../guides/ItemThumb'
+import { BrandLogo } from '../icons/BrandLogo'
 import { GameIcon } from '../icons/GameIcon'
 
 interface HomeViewProps {
@@ -124,14 +125,19 @@ export function HomeView({
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)]">
               <Compass size={13} weight="fill" aria-hidden="true" />
-              <span>Личная база игровых таблиц и карт</span>
+              <span>Game Reference · Личная база игровых таблиц и карт</span>
             </div>
-            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[var(--text-primary)] md:text-3xl">
-              Библиотека игр DOSSIER
-            </h1>
-            <p className="mt-1 font-mono text-xs text-[var(--text-muted)] tabular-nums">
-              {games.length} {games.length === 1 ? 'игра' : 'игр'} · {totalGuides} разделов · {totalEntities} связанных предметов
-            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <BrandLogo size="lg" showWordmark={false} />
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] md:text-3xl">
+                  Game<span className="text-[var(--accent)]">Ref</span>
+                </h1>
+                <p className="mt-0.5 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                  {games.length} {games.length === 1 ? 'игра' : 'игр'} · {totalGuides} разделов · {totalEntities} связанных предметов
+                </p>
+              </div>
+            </div>
           </div>
 
           <button
