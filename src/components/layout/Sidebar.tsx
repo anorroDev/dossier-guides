@@ -91,43 +91,76 @@ export function Sidebar({
 
   return (
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-rail)]">
-      {/* Games Switcher */}
-      <div className="border-b border-[var(--border-subtle)] p-2.5">
-        <div className="mb-1.5 flex items-center justify-between px-1">
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-            Игры ({games.length})
-          </span>
-        </div>
+      {/* Active Game Brand Header (or Multi-Game Switcher when >1 game) */}
+      <div className="border-b border-[var(--border-subtle)] p-3">
+        {games.length === 1 ? (
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5">
+            <div className="min-w-0">
+              {activeGame.logo ? (
+                <img
+                  src={activeGame.logo}
+                  alt={activeGame.name}
+                  className="h-7 w-auto object-contain [html.light_&]:invert"
+                />
+              ) : (
+                <div className="text-sm font-bold text-[var(--text-primary)]">{activeGame.name}</div>
+              )}
+              <div className="mt-1 flex items-center gap-1.5 text-[10px] text-[var(--text-muted)]">
+                <span>{activeGame.genre}</span>
+                <span>·</span>
+                <span className="font-mono text-[var(--accent)]">{activeGame.version}</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="mb-1.5 flex items-center justify-between px-1">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+                Игры ({games.length})
+              </span>
+            </div>
 
-        <div className="grid grid-cols-2 gap-1.5">
-          {games.map((game) => {
-            const active = game.id === activeGame.id
-            return (
-              <button
-                key={game.id}
-                type="button"
-                onClick={() => onSelectGame(game.id)}
-                className={cn(
-                  'flex cursor-pointer items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition-colors',
-                  active
-                    ? 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
-                    : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
-                )}
-              >
-                <span
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded font-mono text-[10px] font-bold"
-                  style={{
-                    backgroundColor: active ? game.accent : 'var(--bg-elevated)',
-                    color: active ? '#0b0c0e' : game.accent,
-                  }}
-                >
-                  {game.shortCode}
-                </span>
-                <span className="truncate text-xs font-semibold">{game.name}</span>
-              </button>
-            )
-          })}
-        </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {games.map((game) => {
+                const active = game.id === activeGame.id
+                return (
+                  <button
+                    key={game.id}
+                    type="button"
+                    onClick={() => onSelectGame(game.id)}
+                    className={cn(
+                      'flex cursor-pointer items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition-colors',
+                      active
+                        ? 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
+                        : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                    )}
+                  >
+                    {game.logo ? (
+                      <img
+                        src={game.logo}
+                        alt={game.name}
+                        className="h-4 w-auto max-w-[68px] object-contain [html.light_&]:invert"
+                      />
+                    ) : (
+                      <>
+                        <span
+                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded font-mono text-[10px] font-bold"
+                          style={{
+                            backgroundColor: active ? game.accent : 'var(--bg-elevated)',
+                            color: active ? '#0b0c0e' : game.accent,
+                          }}
+                        >
+                          {game.shortCode}
+                        </span>
+                        <span className="truncate text-xs font-semibold">{game.name}</span>
+                      </>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          </>
+        )}
       </div>
 
       {/* Scrollable Navigation */}

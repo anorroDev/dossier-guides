@@ -14,6 +14,14 @@ import {
 import { dayzCraftingGuide } from './crafting'
 import { dayzMedicalGuide } from './medical'
 import { dayzPoxGuide } from './pox'
+import {
+  dayzArmorGuide,
+  dayzBloodGuide,
+  dayzFoodGuide,
+  dayzRaidingGuide,
+  dayzRepairsGuide,
+  dayzVehiclesGuide,
+} from './wikiGuides'
 
 export const dayzGamePack: GamePack = {
   id: 'dayz',
@@ -21,14 +29,16 @@ export const dayzGamePack: GamePack = {
   shortCode: 'DZ',
   genre: 'Выживание / Тактика',
   version: 'Патч 1.30',
+  logo: './media/dayz/logo.webp',
   description:
-    '249 предметов с игровыми рендерами и связями (оружие, патроны, магазины, обвесы, ближний бой, взрывчатка), медицина, крафт, чек-лист PO-X и интерактивная карта Чернаруси.',
+    'Полный справочник DayZ: 249 предметов с игровыми рендерами и связями, броня, еда, группы крови, ремнаборы, рейд баз, транспорт, медицина, крафт, чек-лист PO-X и интерактивная карта Чернаруси.',
   accent: '#e09f3e',
   icon: 'crosshair',
   sections: [
-    { id: 'weapons', title: 'Оружие и снаряжение' },
+    { id: 'weapons', title: 'Оружие и броня' },
     { id: 'melee', title: 'Ближний бой и взрывчатка' },
     { id: 'survival', title: 'Выживание и медицина' },
+    { id: 'base', title: 'База, рейд и транспорт' },
   ],
   guides: [
     dayzChernarusMapGuide,
@@ -36,12 +46,18 @@ export const dayzGamePack: GamePack = {
     dayzAmmoTable,
     dayzMagazinesTable,
     dayzAttachmentsTable,
+    dayzArmorGuide,
     dayzMeleeTable,
     dayzExplosivesTable,
+    dayzFoodGuide,
+    dayzMedicalGuide,
+    dayzBloodGuide,
+    dayzRepairsGuide,
     dayzFireItemsTable,
     { ...dayzCraftingGuide, section: 'survival', iconImage: './media/dayz/stone-knife.webp' },
-    { ...dayzMedicalGuide, section: 'survival' },
     { ...dayzPoxGuide, section: 'survival' },
+    dayzRaidingGuide,
+    dayzVehiclesGuide,
   ],
   entities: dayzEntities,
   entityTypes: dayzEntityTypes,

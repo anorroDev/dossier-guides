@@ -215,7 +215,7 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="SVAL, калаш, лф-ь, ATOG, холера, карта, МВК стена..."
+            placeholder="SVAL, калаш, лф-ь, ATOG, плитник, карп, O-, карта..."
             className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           {query && (

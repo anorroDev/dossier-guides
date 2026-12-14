@@ -267,6 +267,8 @@ export interface GamePack {
   description: string
   accent: string
   icon: GameIconId
+  /** Official transparent brand logo (rendered white in dark mode, auto-inverted in light mode) */
+  logo?: string
   sections?: GameSection[]
   guides: Guide[]
   /** Full entity catalog for rich item pages & bi-directional relations */

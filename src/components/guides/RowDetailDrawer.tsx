@@ -119,7 +119,7 @@ export function RowDetailDrawer({
             <div className="grid grid-cols-2 gap-2">
               {guide.columns.map((col) => {
                 const raw = row.values[col.key]
-                if (raw === undefined) return null
+                if (raw === undefined || raw === null) return null
                 return (
                   <div
                     key={col.key}
@@ -129,12 +129,16 @@ export function RowDetailDrawer({
                     <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-[var(--text-primary)]">
                       {Array.isArray(raw)
                         ? raw.join(', ')
-                        : col.format === 'damage' && guide.id === 'dayz-weapons'
-                          ? `-${raw}`
-                          : typeof raw === 'number'
-                            ? raw.toLocaleString('ru-RU')
-                            : raw}{' '}
-                      {col.unit && !Array.isArray(raw) ? col.unit : ''}
+                        : typeof raw === 'boolean'
+                          ? raw
+                            ? 'Да'
+                            : 'Нет'
+                          : col.format === 'damage' && guide.negativeDamagePrefix && typeof raw === 'number'
+                            ? `-${raw}`
+                            : typeof raw === 'number'
+                              ? raw.toLocaleString('ru-RU')
+                              : String(raw)}{' '}
+                      {col.unit && !Array.isArray(raw) && typeof raw !== 'boolean' ? col.unit : ''}
                     </div>
                   </div>
                 )

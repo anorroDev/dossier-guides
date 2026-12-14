@@ -240,9 +240,17 @@ export function App() {
           <button
             type="button"
             onClick={() => setActiveEntityId(null)}
-            className="hidden sm:inline cursor-pointer truncate text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 truncate text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
-            {activeGame.name}
+            {activeGame.logo ? (
+              <img
+                src={activeGame.logo}
+                alt={activeGame.name}
+                className="h-3.5 w-auto object-contain opacity-90 [html.light_&]:invert"
+              />
+            ) : (
+              <span>{activeGame.name}</span>
+            )}
           </button>
           <span className="hidden md:inline text-[var(--border-strong)]">/</span>
           <button
