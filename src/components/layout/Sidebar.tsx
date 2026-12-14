@@ -1,5 +1,6 @@
 import {
   FileCode,
+  House,
   Keyboard,
   ListChecks,
   MapTrifold,
@@ -14,10 +15,12 @@ import { ItemThumb } from '../guides/ItemThumb'
 
 interface SidebarProps {
   games: GamePack[]
+  viewMode: 'home' | 'guide'
   activeGameId: string
   activeGuideId: string
   activeEntityId: string | null
   starredIds: string[]
+  onGoHome: () => void
   onSelectGame: (gameId: string) => void
   onSelectGuide: (gameId: string, guideId: string) => void
   onSelectEntity: (entityId: string) => void
@@ -57,10 +60,12 @@ function GuideKindGlyph({ kind }: { kind: Guide['kind'] }) {
 
 export function Sidebar({
   games,
+  viewMode,
   activeGameId,
   activeGuideId,
   activeEntityId,
   starredIds,
+  onGoHome,
   onSelectGame,
   onSelectGuide,
   onSelectEntity,
@@ -91,8 +96,22 @@ export function Sidebar({
 
   return (
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-rail)]">
-      {/* Active Game Brand Header (or Multi-Game Switcher when >1 game) */}
-      <div className="border-b border-[var(--border-subtle)] p-3">
+      {/* Home Hub Link + Active Game Brand Header */}
+      <div className="space-y-2 border-b border-[var(--border-subtle)] p-2.5">
+        <button
+          type="button"
+          onClick={onGoHome}
+          className={cn(
+            'flex w-full cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition-colors',
+            viewMode === 'home'
+              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+          )}
+        >
+          <House size={15} weight={viewMode === 'home' ? 'fill' : 'regular'} aria-hidden="true" />
+          <span>Главная · Панели игр</span>
+        </button>
+
         {games.length === 1 ? (
           <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5">
             <div className="min-w-0">
@@ -169,7 +188,7 @@ export function Sidebar({
         {mapGuides.length > 0 && (
           <div className="space-y-1">
             {mapGuides.map((guide) => {
-              const active = !activeEntityId && guide.id === activeGuideId
+              const active = viewMode === 'guide' && !activeEntityId && guide.id === activeGuideId
               return (
                 <button
                   key={guide.id}
@@ -229,7 +248,7 @@ export function Sidebar({
             </div>
             <nav className="space-y-0.5" aria-label={sec.title}>
               {sec.guides.map((guide) => {
-                const active = !activeEntityId && guide.id === activeGuideId
+                const active = viewMode === 'guide' && !activeEntityId && guide.id === activeGuideId
                 const count = guideBadgeCount(guide)
                 return (
                   <button

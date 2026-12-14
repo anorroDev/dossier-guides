@@ -1,6 +1,8 @@
 import { Crown, Scales, X } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { cn } from '../../lib/cn'
+import { modalBackdrop, modalPanel } from '../../lib/motion'
 import type { TableGuide, TableRowItem } from '../../types/guide'
 import { ItemThumb } from './ItemThumb'
 
@@ -48,14 +50,20 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
   })
 
   return (
-    <div
+    <motion.div
+      variants={modalBackdrop}
+      initial="hidden"
+      animate="visible"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--scrim)] p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Сравнение характеристик"
       onClick={onClose}
     >
-      <div
+      <motion.div
+        variants={modalPanel}
+        initial="hidden"
+        animate="visible"
         className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -239,7 +247,7 @@ export function CompareModal({ guide, rows, onRemove, onClose }: CompareModalPro
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

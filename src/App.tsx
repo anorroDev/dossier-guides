@@ -6,9 +6,11 @@ import {
   SidebarSimple,
   Sun,
 } from '@phosphor-icons/react'
+import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { EntityDetailView } from './components/guides/EntityDetailView'
 import { GuideRenderer } from './components/guides/GuideRenderer'
+import { HomeView } from './components/home/HomeView'
 import { CommandPalette, type SearchHit } from './components/layout/CommandPalette'
 import { Sidebar } from './components/layout/Sidebar'
 import { GamePackModal } from './components/modals/GamePackModal'
@@ -16,6 +18,7 @@ import { HotkeysModal } from './components/modals/HotkeysModal'
 import { BUILTIN_GAME_PACKS } from './data/games'
 import { cn } from './lib/cn'
 import { buildEntityGraph } from './lib/entityGraph'
+import { VIEW_TRANSITION } from './lib/motion'
 import { useLocalStorage } from './lib/storage'
 import type { GamePack } from './types/guide'
 
@@ -37,6 +40,7 @@ export function App() {
     return [...map.values()]
   }, [customGames])
 
+  const [viewMode, setViewMode] = useState<'home' | 'guide'>('home')
   const [activeGameId, setActiveGameId] = useLocalStorage<string>('dossier:active-game', 'dayz')
   const [activeGuideId, setActiveGuideId] = useLocalStorage<string>('dossier:active-guide', 'dayz-weapons')
   const [activeEntityId, setActiveEntityId] = useState<string | null>(null)
@@ -67,7 +71,6 @@ export function App() {
     [activeGame, activeGuideId]
   )
 
-  // Bi-directional Entity Graph for active game
   const entityGraph = useMemo(
     () => buildEntityGraph(activeGame.entities, activeGame.entityTypes),
     [activeGame.entities, activeGame.entityTypes]
@@ -78,7 +81,6 @@ export function App() {
     [activeEntityId, entityGraph]
   )
 
-  // Apply theme class
   useEffect(() => {
     const root = document.documentElement
     if (theme === 'light') {
@@ -90,7 +92,6 @@ export function App() {
     }
   }, [theme])
 
-  // Apply per-game dynamic accent tokens
   useEffect(() => {
     const root = document.documentElement
     const accent = activeGame.accent
@@ -99,7 +100,6 @@ export function App() {
     root.style.setProperty('--accent-border', hexToRgba(accent, theme === 'dark' ? 0.38 : 0.42))
   }, [activeGame.accent, theme])
 
-  // Global keyboard shortcuts (Ctrl+K search, Ctrl+B toggle sidebar, ? hotkeys)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'k' || e.key.toLowerCase() === 'л')) {
@@ -122,12 +122,22 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [setSidebarOpen])
 
-  const handleSelectGame = (gameId: string) => {
+  const handleGoHome = () => {
+    setViewMode('home')
+    setActiveEntityId(null)
+    setFocusRowId(null)
+  }
+
+  const handleSelectGame = (gameId: string, guideId?: string) => {
     const target = games.find((g) => g.id === gameId)
     if (!target) return
     setActiveGameId(target.id)
-    const firstNonMap = target.guides.find((g) => g.kind !== 'map') ?? target.guides[0]
-    setActiveGuideId(firstNonMap.id)
+    const chosenGuide =
+      (guideId ? target.guides.find((g) => g.id === guideId) : undefined) ??
+      target.guides.find((g) => g.kind !== 'map') ??
+      target.guides[0]
+    setActiveGuideId(chosenGuide.id)
+    setViewMode('guide')
     setActiveEntityId(null)
     setFocusRowId(null)
     setCompareIds([])
@@ -136,15 +146,19 @@ export function App() {
   const handleSelectGuide = (gameId: string, guideId: string) => {
     setActiveGameId(gameId)
     setActiveGuideId(guideId)
+    setViewMode('guide')
     setActiveEntityId(null)
     setFocusRowId(null)
   }
 
-  const handleOpenEntity = (entityId: string) => {
-    const ent = entityGraph.byId.get(entityId)
+  const handleOpenEntity = (entityId: string, gameId?: string) => {
+    const targetGame = gameId ? games.find((g) => g.id === gameId) ?? activeGame : activeGame
+    if (gameId) setActiveGameId(targetGame.id)
+    const ent = targetGame.entities?.find((e) => e.id === entityId)
     if (ent?.primaryGuideId) {
       setActiveGuideId(ent.primaryGuideId)
     }
+    setViewMode('guide')
     setActiveEntityId(entityId)
     setFocusRowId(null)
   }
@@ -152,6 +166,7 @@ export function App() {
   const handleSearchHit = (hit: SearchHit) => {
     setActiveGameId(hit.gameId)
     setActiveGuideId(hit.guideId)
+    setViewMode('guide')
     if (hit.entityId) {
       setActiveEntityId(hit.entityId)
       setFocusRowId(null)
@@ -190,6 +205,7 @@ export function App() {
     setCustomGames((prev) => [...prev.filter((g) => g.id !== pack.id), pack])
     setActiveGameId(pack.id)
     setActiveGuideId(pack.guides[0].id)
+    setViewMode('guide')
     setActiveEntityId(null)
   }
 
@@ -202,202 +218,243 @@ export function App() {
     }
   }
 
+  const currentViewKey =
+    viewMode === 'home'
+      ? 'home'
+      : activeEntity
+        ? `entity:${activeEntity.id}`
+        : `guide:${activeGame.id}:${activeGuide.id}`
+
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Top Desktop / Electron-Ready Titlebar */}
-      <header className="app-drag-region flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-rail)] px-3">
-        {/* Left: Sidebar Toggle + Brand + Interactive Breadcrumbs */}
-        <div className="app-no-drag flex min-w-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen((v) => !v)}
-            title="Скрыть/показать панель (Ctrl+B)"
-            aria-label="Переключить боковую панель"
-            aria-expanded={sidebarOpen}
-            className="cursor-pointer rounded-md p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-          >
-            <SidebarSimple size={16} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveEntityId(null)}
-            className="flex cursor-pointer items-center gap-2"
-          >
-            <span
-              className="flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold tracking-tighter"
-              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
-              aria-hidden="true"
+    <MotionConfig reducedMotion="user">
+      <div className="flex h-screen w-screen flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+        {/* Top Desktop / Electron-Ready Titlebar */}
+        <header className="app-drag-region flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-rail)] px-3">
+          {/* Left: Sidebar Toggle + Brand + Interactive Breadcrumbs */}
+          <div className="app-no-drag flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((v) => !v)}
+              title="Скрыть/показать панель (Ctrl+B)"
+              aria-label="Переключить боковую панель"
+              aria-expanded={sidebarOpen}
+              className="cursor-pointer rounded-md p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             >
-              D
-            </span>
-            <span className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)]">
-              DOSSIER
-            </span>
-          </button>
+              <SidebarSimple size={16} aria-hidden="true" />
+            </button>
 
-          <span className="hidden sm:inline text-[var(--border-strong)]">/</span>
-          <button
-            type="button"
-            onClick={() => setActiveEntityId(null)}
-            className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 truncate text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-          >
-            {activeGame.logo ? (
-              <img
-                src={activeGame.logo}
-                alt={activeGame.name}
-                className="h-3.5 w-auto object-contain opacity-90 [html.light_&]:invert"
-              />
-            ) : (
-              <span>{activeGame.name}</span>
-            )}
-          </button>
-          <span className="hidden md:inline text-[var(--border-strong)]">/</span>
-          <button
-            type="button"
-            onClick={() => setActiveEntityId(null)}
-            className={cn(
-              'hidden md:inline cursor-pointer truncate text-xs transition-colors',
-              activeEntity
-                ? 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                : 'text-[var(--text-muted)]'
-            )}
-          >
-            {activeGuide.shortTitle ?? activeGuide.title}
-          </button>
-          {activeEntity && (
-            <>
-              <span className="hidden md:inline text-[var(--border-strong)]">/</span>
-              <span className="hidden md:inline truncate text-xs font-semibold text-[var(--accent)]">
-                {activeEntity.name}
+            <button
+              type="button"
+              onClick={handleGoHome}
+              title="На главную (панели игр)"
+              className="flex cursor-pointer items-center gap-2"
+            >
+              <span
+                className="flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold tracking-tighter"
+                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
+                aria-hidden="true"
+              >
+                D
               </span>
-            </>
-          )}
-        </div>
+              <span className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)]">
+                DOSSIER
+              </span>
+            </button>
 
-        {/* Center: Smart Command Palette Trigger */}
-        <button
-          type="button"
-          onClick={() => setPaletteOpen(true)}
-          className="app-no-drag flex w-full max-w-sm cursor-pointer items-center justify-between gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-secondary)]"
-        >
-          <span className="flex items-center gap-2 truncate">
-            <MagnifyingGlass size={13} aria-hidden="true" />
-            <span className="truncate">Поиск: SVAL, калаш, ATOG, карта...</span>
-          </span>
-          <kbd className="hidden sm:inline rounded border border-[var(--border-default)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
-            Ctrl K
-          </kbd>
-        </button>
-
-        {/* Right: Overlay Mode + Theme */}
-        <div className="app-no-drag flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => {
-              const next = !compactMode
-              setCompactMode(next)
-              if (next) setSidebarOpen(false)
-            }}
-            aria-pressed={compactMode}
-            title="Компактный режим (для второго монитора / Electron оверлея)"
-            className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors',
-              compactMode
-                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+            {viewMode === 'home' ? (
+              <>
+                <span className="hidden sm:inline text-[var(--border-strong)]">/</span>
+                <span className="hidden sm:inline text-xs text-[var(--text-muted)]">Главная</span>
+              </>
+            ) : (
+              <>
+                <span className="hidden sm:inline text-[var(--border-strong)]">/</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveEntityId(null)}
+                  className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 truncate text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                >
+                  {activeGame.logo ? (
+                    <img
+                      src={activeGame.logo}
+                      alt={activeGame.name}
+                      className="h-3.5 w-auto object-contain opacity-90 [html.light_&]:invert"
+                    />
+                  ) : (
+                    <span>{activeGame.name}</span>
+                  )}
+                </button>
+                <span className="hidden md:inline text-[var(--border-strong)]">/</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveEntityId(null)}
+                  className={cn(
+                    'hidden md:inline cursor-pointer truncate text-xs transition-colors',
+                    activeEntity
+                      ? 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)]'
+                  )}
+                >
+                  {activeGuide.shortTitle ?? activeGuide.title}
+                </button>
+                {activeEntity && (
+                  <>
+                    <span className="hidden md:inline text-[var(--border-strong)]">/</span>
+                    <span className="hidden md:inline truncate text-xs font-semibold text-[var(--accent)]">
+                      {activeEntity.name}
+                    </span>
+                  </>
+                )}
+              </>
             )}
-          >
-            {compactMode ? <CornersOut size={14} aria-hidden="true" /> : <CornersIn size={14} aria-hidden="true" />}
-            <span className="hidden lg:inline">{compactMode ? 'Обычный' : 'Оверлей'}</span>
-          </button>
+          </div>
 
+          {/* Center: Smart Command Palette Trigger */}
           <button
             type="button"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
-            title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
-            className="cursor-pointer rounded-md p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            onClick={() => setPaletteOpen(true)}
+            className="app-no-drag flex w-full max-w-sm cursor-pointer items-center justify-between gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-secondary)]"
           >
-            {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+            <span className="flex items-center gap-2 truncate">
+              <MagnifyingGlass size={13} aria-hidden="true" />
+              <span className="truncate">Поиск: SVAL, калаш, ATOG, карта...</span>
+            </span>
+            <kbd className="hidden sm:inline rounded border border-[var(--border-default)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+              Ctrl K
+            </kbd>
           </button>
-        </div>
-      </header>
 
-      {/* Main Split Workspace */}
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        {sidebarOpen && (
-          <Sidebar
-            games={games}
-            activeGameId={activeGame.id}
-            activeGuideId={activeGuide.id}
-            activeEntityId={activeEntityId}
-            starredIds={starredIds}
-            onSelectGame={handleSelectGame}
-            onSelectGuide={handleSelectGuide}
-            onSelectEntity={handleOpenEntity}
-            onOpenPackManager={() => setPackModalOpen(true)}
-            onOpenHotkeys={() => setHotkeysOpen(true)}
-          />
-        )}
+          {/* Right: Overlay Mode + Theme */}
+          <div className="app-no-drag flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                const next = !compactMode
+                setCompactMode(next)
+                if (next) setSidebarOpen(false)
+              }}
+              aria-pressed={compactMode}
+              title="Компактный режим (для второго монитора / Electron оверлея)"
+              className={cn(
+                'inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors',
+                compactMode
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+              )}
+            >
+              {compactMode ? <CornersOut size={14} aria-hidden="true" /> : <CornersIn size={14} aria-hidden="true" />}
+              <span className="hidden lg:inline">{compactMode ? 'Обычный' : 'Оверлей'}</span>
+            </button>
 
-        <main className="min-w-0 flex-1 overflow-hidden bg-[var(--bg-canvas)]">
-          {activeEntity ? (
-            <EntityDetailView
-              key={activeEntity.id}
-              entity={activeEntity}
-              graph={entityGraph}
-              isStarred={starredIds.includes(activeEntity.id)}
-              isCompared={compareIds.includes(activeEntity.id)}
-              canCompare={activeEntity.type !== 'item'}
-              note={notes[activeEntity.id] ?? ''}
-              onSaveNote={(text) => handleSaveNote(activeEntity.id, text)}
-              onToggleStar={() => handleToggleStar(activeEntity.id)}
-              onToggleCompare={() => handleToggleCompare(activeEntity.id)}
-              onOpenEntity={handleOpenEntity}
-              onBack={() => setActiveEntityId(null)}
-            />
-          ) : (
-            <GuideRenderer
-              guide={activeGuide}
-              compactMode={compactMode}
+            <button
+              type="button"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'}
+              title={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+              className="cursor-pointer rounded-md p-1.5 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            >
+              {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+            </button>
+          </div>
+        </header>
+
+        {/* Main Split Workspace */}
+        <div className="flex min-h-0 flex-1 overflow-hidden">
+          {sidebarOpen && (
+            <Sidebar
+              games={games}
+              viewMode={viewMode}
+              activeGameId={activeGame.id}
+              activeGuideId={activeGuide.id}
+              activeEntityId={activeEntityId}
               starredIds={starredIds}
-              onToggleStar={handleToggleStar}
-              notes={notes}
-              onSaveNote={handleSaveNote}
-              compareIds={compareIds}
-              onToggleCompare={handleToggleCompare}
-              onClearCompare={() => setCompareIds([])}
-              onOpenEntity={activeGame.entities?.length ? handleOpenEntity : undefined}
-              checkedIds={checkedItems}
-              onToggleCheck={handleToggleCheck}
-              onResetChecks={handleResetChecks}
-              focusRowId={focusRowId}
-              onClearFocusRow={() => setFocusRowId(null)}
+              onGoHome={handleGoHome}
+              onSelectGame={(id) => handleSelectGame(id)}
+              onSelectGuide={handleSelectGuide}
+              onSelectEntity={(id) => handleOpenEntity(id)}
+              onOpenPackManager={() => setPackModalOpen(true)}
+              onOpenHotkeys={() => setHotkeysOpen(true)}
             />
           )}
-        </main>
+
+          <main className="min-w-0 flex-1 overflow-hidden bg-[var(--bg-canvas)]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentViewKey}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={VIEW_TRANSITION}
+                className="h-full w-full"
+              >
+                {viewMode === 'home' ? (
+                  <HomeView
+                    games={games}
+                    starredIds={starredIds}
+                    onOpenGame={handleSelectGame}
+                    onOpenEntity={(gameId, entityId) => handleOpenEntity(entityId, gameId)}
+                    onOpenSearch={() => setPaletteOpen(true)}
+                    onOpenPackManager={() => setPackModalOpen(true)}
+                  />
+                ) : activeEntity ? (
+                  <EntityDetailView
+                    key={activeEntity.id}
+                    entity={activeEntity}
+                    graph={entityGraph}
+                    isStarred={starredIds.includes(activeEntity.id)}
+                    isCompared={compareIds.includes(activeEntity.id)}
+                    canCompare={activeEntity.type !== 'item'}
+                    note={notes[activeEntity.id] ?? ''}
+                    onSaveNote={(text) => handleSaveNote(activeEntity.id, text)}
+                    onToggleStar={() => handleToggleStar(activeEntity.id)}
+                    onToggleCompare={() => handleToggleCompare(activeEntity.id)}
+                    onOpenEntity={(id) => handleOpenEntity(id)}
+                    onBack={() => setActiveEntityId(null)}
+                  />
+                ) : (
+                  <GuideRenderer
+                    guide={activeGuide}
+                    compactMode={compactMode}
+                    starredIds={starredIds}
+                    onToggleStar={handleToggleStar}
+                    notes={notes}
+                    onSaveNote={handleSaveNote}
+                    compareIds={compareIds}
+                    onToggleCompare={handleToggleCompare}
+                    onClearCompare={() => setCompareIds([])}
+                    onOpenEntity={activeGame.entities?.length ? (id) => handleOpenEntity(id) : undefined}
+                    checkedIds={checkedItems}
+                    onToggleCheck={handleToggleCheck}
+                    onResetChecks={handleResetChecks}
+                    focusRowId={focusRowId}
+                    onClearFocusRow={() => setFocusRowId(null)}
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </main>
+        </div>
+
+        {/* Animated Modals */}
+        <CommandPalette
+          open={paletteOpen}
+          games={games}
+          onSelect={handleSearchHit}
+          onClose={() => setPaletteOpen(false)}
+        />
+
+        <GamePackModal
+          open={packModalOpen}
+          activeGame={activeGame}
+          customGames={customGames}
+          onImportGame={handleImportGame}
+          onDeleteCustomGame={handleDeleteCustomGame}
+          onClose={() => setPackModalOpen(false)}
+        />
+
+        <HotkeysModal open={hotkeysOpen} onClose={() => setHotkeysOpen(false)} />
       </div>
-
-      {/* Modals */}
-      <CommandPalette
-        open={paletteOpen}
-        games={games}
-        onSelect={handleSearchHit}
-        onClose={() => setPaletteOpen(false)}
-      />
-
-      <GamePackModal
-        open={packModalOpen}
-        activeGame={activeGame}
-        customGames={customGames}
-        onImportGame={handleImportGame}
-        onDeleteCustomGame={handleDeleteCustomGame}
-        onClose={() => setPackModalOpen(false)}
-      />
-
-      <HotkeysModal open={hotkeysOpen} onClose={() => setHotkeysOpen(false)} />
-    </div>
+    </MotionConfig>
   )
 }
 

@@ -1,6 +1,8 @@
 import { ArrowElbowDownLeft, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
+import { modalBackdrop, modalPanel } from '../../lib/motion'
 import { getQueryVariants, smartMatch } from '../../lib/search'
 import type { GamePack } from '../../types/guide'
 import { ItemThumb } from '../guides/ItemThumb'
@@ -176,8 +178,6 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
     setActiveIndex(0)
   }, [query])
 
-  if (!open) return null
-
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.preventDefault()
@@ -196,18 +196,28 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 pt-[11vh] backdrop-blur-[2px]"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Быстрый поиск по всем играм и предметам"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-        onKeyDown={handleKeyDown}
-      >
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          variants={modalBackdrop}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 pt-[11vh] backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Быстрый поиск по всем играм и предметам"
+          onClick={onClose}
+        >
+          <motion.div
+            variants={modalPanel}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={handleKeyDown}
+          >
         <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 py-3">
           <MagnifyingGlass size={16} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
           <input
@@ -292,7 +302,9 @@ export function CommandPalette({ open, games, onSelect, onClose }: CommandPalett
           <span>↑↓ навигация · Enter открыть · исправляет раскладку RU↔EN</span>
           <span className="font-mono">{index.length} записей</span>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

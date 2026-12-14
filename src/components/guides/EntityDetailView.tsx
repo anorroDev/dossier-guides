@@ -7,9 +7,11 @@ import {
   Scales,
   Star,
 } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
 import type { EntityGraph } from '../../lib/entityGraph'
+import { staggerContainer, staggerItem, TACTICAL_EASE } from '../../lib/motion'
 import type { EntityFieldSchema, GameEntity } from '../../types/guide'
 import { ItemThumb } from './ItemThumb'
 
@@ -219,7 +221,12 @@ export function EntityDetailView({
 
   return (
     <div className="h-full overflow-y-auto bg-[var(--bg-canvas)]">
-      <div className="mx-auto max-w-6xl px-5 py-5 space-y-6">
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+        className="mx-auto max-w-6xl px-5 py-5 space-y-6"
+      >
         {/* Back Strip */}
         <div className="flex items-center justify-between gap-3">
           <button
@@ -240,7 +247,10 @@ export function EntityDetailView({
         </div>
 
         {/* Hero Identity Card */}
-        <div className="flex flex-col gap-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:flex-row md:items-start">
+        <motion.div
+          variants={staggerItem}
+          className="flex flex-col gap-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 md:flex-row md:items-start"
+        >
           <div className="flex flex-col items-start gap-1.5">
             <ItemThumb
               src={entity.image}
@@ -333,19 +343,22 @@ export function EntityDetailView({
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Split-Flap Key Metrics Strip */}
         {heroMetrics.length > 0 && (
-          <div className="flex flex-wrap items-center gap-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4">
+          <motion.div
+            variants={staggerItem}
+            className="flex flex-wrap items-center gap-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-4"
+          >
             {heroMetrics.map((m) => (
               <SplitFlapValue key={m.label} value={m.value} label={m.label} />
             ))}
-          </div>
+          </motion.div>
         )}
 
         {/* Main 2-Column Body: Specs Left | Note & Bi-Directional Relations Right */}
-        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        <motion.div variants={staggerItem} className="grid gap-6 lg:grid-cols-[1fr_360px]">
           {/* LEFT: Grouped Characteristics */}
           <div className="space-y-5">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
@@ -526,8 +539,8 @@ export function EntityDetailView({
               </div>
             )}
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   )
 }
@@ -543,8 +556,10 @@ function RelationItemButton({ item, onClick }: { item: GameEntity; onClick: () =
           : undefined
 
   return (
-    <button
+    <motion.button
       type="button"
+      whileHover={{ x: 2 }}
+      transition={{ duration: 0.14, ease: TACTICAL_EASE }}
       onClick={onClick}
       className="group flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-transparent bg-[var(--bg-canvas)]/70 p-1.5 text-left transition-colors hover:border-[var(--border-default)] hover:bg-[var(--bg-hover)]"
     >
@@ -569,6 +584,6 @@ function RelationItemButton({ item, onClick }: { item: GameEntity; onClick: () =
           {extra}
         </span>
       )}
-    </button>
+    </motion.button>
   )
 }

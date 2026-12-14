@@ -12,8 +12,10 @@ import {
   Star,
   X,
 } from '@phosphor-icons/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../lib/cn'
+import { SPRING_SNAPPY, TACTICAL_EASE } from '../../lib/motion'
 import { getQueryVariants, smartMatch } from '../../lib/search'
 import type { TableColumn, TableGuide, TableRowItem } from '../../types/guide'
 import { CompareModal } from './CompareModal'
@@ -487,7 +489,7 @@ export function TacticalTableView({
           )}
         </div>
 
-        {/* Category Tabs */}
+        {/* Category Tabs with Motion shared-element active indicator */}
         <div className="mt-3 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Категории таблицы">
           {guide.categories.map((cat) => {
             const active = activeCategory === cat.id
@@ -498,14 +500,21 @@ export function TacticalTableView({
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat.id)}
                 className={cn(
-                  'inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors',
+                  'relative inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors',
                   active
-                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                    ? 'border-[var(--accent-border)] text-[var(--accent)]'
                     : 'border-transparent bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                 )}
               >
-                <span>{cat.label}</span>
-                <span className={cn('font-mono text-[10px] tabular-nums', active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]')}>
+                {active && (
+                  <motion.span
+                    layoutId={`cat-tab-${guide.id}`}
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-md bg-[var(--accent-soft)]"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
+                <span className={cn('relative z-10 font-mono text-[10px] tabular-nums', active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]')}>
                   {categoryCounts[cat.id] ?? 0}
                 </span>
               </button>
@@ -863,57 +872,65 @@ export function TacticalTableView({
         )}
       </div>
 
-      {/* Floating Compare Tray */}
-      {tableCompareRows.length > 0 && (
-        <div className="sticky bottom-3 z-20 mx-auto my-2 flex w-fit max-w-[95%] flex-wrap items-center gap-3 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3.5 py-2 shadow-2xl">
-          <div className="flex items-center gap-2">
-            <Scales size={16} className="text-[var(--accent)]" aria-hidden="true" />
-            <span className="text-xs font-medium text-[var(--text-primary)]">
-              Сравнение: <span className="font-mono text-[var(--accent)]">{tableCompareRows.length}/4</span>
-            </span>
-          </div>
-          <div className="hidden sm:flex items-center gap-1.5">
-            {tableCompareRows.map((r) => (
-              <span
-                key={r.id}
-                className="inline-flex items-center gap-1.5 rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
-              >
-                {r.name}
-                <button
-                  type="button"
-                  aria-label={`Убрать ${r.name}`}
-                  onClick={() => onToggleCompare(r.id)}
-                  className="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <X size={10} />
-                </button>
+      {/* Floating Compare Tray with Motion Spring Slide-Up */}
+      <AnimatePresence>
+        {tableCompareRows.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: TACTICAL_EASE }}
+            className="sticky bottom-3 z-20 mx-auto my-2 flex w-fit max-w-[95%] flex-wrap items-center gap-3 rounded-lg border border-[var(--accent-border)] bg-[var(--bg-surface)] px-3.5 py-2 shadow-2xl"
+          >
+            <div className="flex items-center gap-2">
+              <Scales size={16} className="text-[var(--accent)]" aria-hidden="true" />
+              <span className="text-xs font-medium text-[var(--text-primary)]">
+                Сравнение: <span className="font-mono text-[var(--accent)]">{tableCompareRows.length}/4</span>
               </span>
-            ))}
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              disabled={tableCompareRows.length < 2}
-              onClick={() => setCompareOpen(true)}
-              className={cn(
-                'cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors',
-                tableCompareRows.length >= 2
-                  ? 'bg-[var(--accent)] text-[var(--accent-fg)] hover:brightness-110'
-                  : 'cursor-not-allowed bg-[var(--bg-elevated)] text-[var(--text-muted)]'
-              )}
-            >
-              Сравнить
-            </button>
-            <button
-              type="button"
-              onClick={onClearCompare}
-              className="cursor-pointer rounded-md px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-            >
-              Сброс
-            </button>
-          </div>
-        </div>
-      )}
+            </div>
+            <div className="hidden sm:flex items-center gap-1.5">
+              {tableCompareRows.map((r) => (
+                <span
+                  key={r.id}
+                  className="inline-flex items-center gap-1.5 rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                >
+                  {r.name}
+                  <button
+                    type="button"
+                    aria-label={`Убрать ${r.name}`}
+                    onClick={() => onToggleCompare(r.id)}
+                    className="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  >
+                    <X size={10} />
+                  </button>
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={tableCompareRows.length < 2}
+                onClick={() => setCompareOpen(true)}
+                className={cn(
+                  'cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors',
+                  tableCompareRows.length >= 2
+                    ? 'bg-[var(--accent)] text-[var(--accent-fg)] hover:brightness-110'
+                    : 'cursor-not-allowed bg-[var(--bg-elevated)] text-[var(--text-muted)]'
+                )}
+              >
+                Сравнить
+              </button>
+              <button
+                type="button"
+                onClick={onClearCompare}
+                className="cursor-pointer rounded-md px-2 py-1 text-xs text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+              >
+                Сброс
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Drawer for non-entity tables (e.g. Rust) */}
       {selectedRow && (

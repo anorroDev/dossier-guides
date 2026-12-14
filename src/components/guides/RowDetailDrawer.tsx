@@ -8,8 +8,10 @@ import {
   WarningCircle,
   X,
 } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
 import { useEffect } from 'react'
 import { cn } from '../../lib/cn'
+import { TACTICAL_EASE } from '../../lib/motion'
 import type { TableGuide, TableRowItem } from '../../types/guide'
 import { ItemSilhouette } from './ItemSilhouette'
 
@@ -45,8 +47,17 @@ export function RowDetailDrawer({
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-[var(--scrim)]/60" onClick={onClose}>
-      <aside
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.16 }}
+      className="fixed inset-0 z-40 flex justify-end bg-[var(--scrim)]/60"
+      onClick={onClose}
+    >
+      <motion.aside
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        transition={{ duration: 0.24, ease: TACTICAL_EASE }}
         role="dialog"
         aria-label={`Карточка ${row.name}`}
         className="flex h-full w-full max-w-md flex-col border-l border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xl"
@@ -234,7 +245,7 @@ export function RowDetailDrawer({
             />
           </div>
         </div>
-      </aside>
-    </div>
+      </motion.aside>
+    </motion.div>
   )
 }
