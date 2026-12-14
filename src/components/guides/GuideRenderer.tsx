@@ -24,8 +24,10 @@ interface GuideRendererProps {
   checkedIds: string[]
   onToggleCheck: (id: string) => void
   onResetChecks: (ids: string[]) => void
+  activeCategory?: string
+  onCategoryChange?: (cat: string) => void
   focusRowId?: string | null
-  onClearFocusRow?: () => void
+  onFocusRowChange?: (rowId: string | null) => void
 }
 
 export function GuideRenderer({
@@ -42,8 +44,10 @@ export function GuideRenderer({
   checkedIds,
   onToggleCheck,
   onResetChecks,
+  activeCategory,
+  onCategoryChange,
   focusRowId,
-  onClearFocusRow,
+  onFocusRowChange,
 }: GuideRendererProps) {
   switch (guide.kind) {
     case 'table':
@@ -60,8 +64,10 @@ export function GuideRenderer({
           onToggleCompare={onToggleCompare}
           onClearCompare={onClearCompare}
           onOpenEntity={onOpenEntity}
+          controlledCategory={activeCategory}
+          onCategoryChange={onCategoryChange}
           initialFocusRowId={focusRowId}
-          onClearFocusRow={onClearFocusRow}
+          onFocusRowChange={onFocusRowChange}
         />
       )
     case 'cards':

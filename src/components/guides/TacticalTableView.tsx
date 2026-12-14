@@ -33,8 +33,10 @@ interface TacticalTableViewProps {
   onToggleCompare: (rowId: string) => void
   onClearCompare: () => void
   onOpenEntity?: (entityId: string) => void
+  controlledCategory?: string
+  onCategoryChange?: (cat: string) => void
   initialFocusRowId?: string | null
-  onClearFocusRow?: () => void
+  onFocusRowChange?: (rowId: string | null) => void
 }
 
 function getNumericSortValue(row: TableRowItem, colKey: string): number | null {
@@ -67,10 +69,20 @@ export function TacticalTableView({
   onToggleCompare,
   onClearCompare,
   onOpenEntity,
+  controlledCategory,
+  onCategoryChange,
   initialFocusRowId,
-  onClearFocusRow,
+  onFocusRowChange,
 }: TacticalTableViewProps) {
-  const [activeCategory, setActiveCategory] = useState<string>('all')
+  const [localCategory, setLocalCategory] = useState<string>(controlledCategory ?? 'all')
+  const activeCategory =
+    controlledCategory && guide.categories.some((c) => c.id === controlledCategory)
+      ? controlledCategory
+      : localCategory
+  const setActiveCategory = (cat: string) => {
+    setLocalCategory(cat)
+    onCategoryChange?.(cat)
+  }
   const [searchQuery, setSearchQuery] = useState('')
   const deferredSearch = useDeferredValue(searchQuery.trim())
   const [activeFilters, setActiveFilters] = useState<string[]>([])
@@ -769,11 +781,11 @@ export function TacticalTableView({
                   <tr
                     key={row.id}
                     onClick={() => {
-                      onClearFocusRow?.()
                       if (row.entityId && onOpenEntity) {
                         onOpenEntity(row.entityId)
                       } else {
                         setSelectedRowId(row.id)
+                        onFocusRowChange?.(row.id)
                       }
                     }}
                     className={cn(
@@ -944,8 +956,8 @@ export function TacticalTableView({
           onToggleStar={() => onToggleStar(selectedRow.id)}
           onToggleCompare={() => onToggleCompare(selectedRow.id)}
           onClose={() => {
-            onClearFocusRow?.()
             setSelectedRowId(null)
+            onFocusRowChange?.(null)
           }}
         />
       )}

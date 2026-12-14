@@ -7,7 +7,7 @@ import {
   Sun,
 } from '@phosphor-icons/react'
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { EntityDetailView } from './components/guides/EntityDetailView'
 import { GuideRenderer } from './components/guides/GuideRenderer'
 import { HomeView } from './components/home/HomeView'
@@ -19,6 +19,7 @@ import { BUILTIN_GAME_PACKS } from './data/games'
 import { cn } from './lib/cn'
 import { buildEntityGraph } from './lib/entityGraph'
 import { VIEW_TRANSITION } from './lib/motion'
+import { buildHashUrl, parseHashUrl, type AppRoute } from './lib/router'
 import { useLocalStorage } from './lib/storage'
 import type { GamePack } from './types/guide'
 
@@ -40,10 +41,34 @@ export function App() {
     return [...map.values()]
   }, [customGames])
 
-  const [viewMode, setViewMode] = useState<'home' | 'guide'>('home')
-  const [activeGameId, setActiveGameId] = useLocalStorage<string>('dossier:active-game', 'dayz')
-  const [activeGuideId, setActiveGuideId] = useLocalStorage<string>('dossier:active-guide', 'dayz-weapons')
-  const [activeEntityId, setActiveEntityId] = useState<string | null>(null)
+  // Parse initial route directly from window.location.hash (supports deep-links & Electron file://)
+  const initialRoute = useMemo(() => parseHashUrl(window.location.hash, games), [])
+
+  const [viewMode, setViewMode] = useState<'home' | 'guide'>(() =>
+    initialRoute.view === 'home' ? 'home' : 'guide'
+  )
+  const [activeGameId, setActiveGameId] = useState<string>(() =>
+    initialRoute.view === 'home' ? games[0].id : initialRoute.gameId
+  )
+  const [activeGuideId, setActiveGuideId] = useState<string>(() => {
+    if (initialRoute.view === 'guide') return initialRoute.guideId
+    if (initialRoute.view === 'entity') {
+      const g = games.find((x) => x.id === initialRoute.gameId)
+      const ent = g?.entities?.find((e) => e.id === initialRoute.entityId)
+      return ent?.primaryGuideId ?? g?.guides[0].id ?? 'dayz-weapons'
+    }
+    return 'dayz-weapons'
+  })
+  const [activeCategory, setActiveCategory] = useState<string>(() =>
+    initialRoute.view === 'guide' && initialRoute.category ? initialRoute.category : 'all'
+  )
+  const [activeEntityId, setActiveEntityId] = useState<string | null>(() =>
+    initialRoute.view === 'entity' ? initialRoute.entityId : null
+  )
+  const [focusRowId, setFocusRowId] = useState<string | null>(() =>
+    initialRoute.view === 'guide' && initialRoute.rowId ? initialRoute.rowId : null
+  )
+
   const [sidebarOpen, setSidebarOpen] = useLocalStorage<boolean>('dossier:sidebar-open', true)
   const [compactMode, setCompactMode] = useLocalStorage<boolean>('dossier:compact-mode', false)
   const [theme, setTheme] = useLocalStorage<'dark' | 'light'>('dossier:theme', 'dark')
@@ -59,7 +84,6 @@ export function App() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [packModalOpen, setPackModalOpen] = useState(false)
   const [hotkeysOpen, setHotkeysOpen] = useState(false)
-  const [focusRowId, setFocusRowId] = useState<string | null>(null)
 
   const activeGame = useMemo(
     () => games.find((g) => g.id === activeGameId) ?? games[0],
@@ -80,6 +104,73 @@ export function App() {
     () => (activeEntityId ? entityGraph.byId.get(activeEntityId) ?? null : null),
     [activeEntityId, entityGraph]
   )
+
+  // Push clean hash URL whenever route changes
+  const pushRoute = useCallback((route: AppRoute) => {
+    const nextHash = buildHashUrl(route)
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash
+    }
+  }, [])
+
+  // Apply parsed hash route to React state (for browser Back/Forward or manual URL edits)
+  const applyParsedRoute = useCallback(
+    (parsed: AppRoute) => {
+      if (parsed.view === 'home') {
+        setViewMode('home')
+        setActiveEntityId(null)
+        setFocusRowId(null)
+        setActiveCategory('all')
+        return
+      }
+      if (parsed.view === 'entity') {
+        const g = games.find((x) => x.id === parsed.gameId) ?? games[0]
+        const ent = g.entities?.find((e) => e.id === parsed.entityId)
+        setActiveGameId(g.id)
+        if (ent?.primaryGuideId) setActiveGuideId(ent.primaryGuideId)
+        setViewMode('guide')
+        setActiveEntityId(parsed.entityId)
+        setFocusRowId(null)
+        return
+      }
+      setActiveGameId(parsed.gameId)
+      setActiveGuideId(parsed.guideId)
+      setViewMode('guide')
+      setActiveEntityId(null)
+      setActiveCategory(parsed.category ?? 'all')
+      setFocusRowId(parsed.rowId ?? null)
+    },
+    [games]
+  )
+
+  // Listen to browser Back / Forward (hashchange)
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHashUrl(window.location.hash, games)
+      applyParsedRoute(parsed)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [games, applyParsedRoute])
+
+  // Ensure initial hash is canonical (#/ if empty)
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.history.replaceState(null, '', '#/')
+    }
+  }, [])
+
+  // Dynamic document title matching current route
+  useEffect(() => {
+    if (viewMode === 'home') {
+      document.title = 'DOSSIER — Интерактивные игровые таблицы и гайды'
+    } else if (activeEntity) {
+      document.title = `${activeEntity.name} — ${activeGame.name} · DOSSIER`
+    } else {
+      const guideTitle = activeGuide.shortTitle ?? activeGuide.title
+      document.title = `${guideTitle} — ${activeGame.name} · DOSSIER`
+    }
+  }, [viewMode, activeGame.name, activeGuide, activeEntity])
 
   useEffect(() => {
     const root = document.documentElement
@@ -126,21 +217,25 @@ export function App() {
     setViewMode('home')
     setActiveEntityId(null)
     setFocusRowId(null)
+    setActiveCategory('all')
+    pushRoute({ view: 'home' })
   }
 
   const handleSelectGame = (gameId: string, guideId?: string) => {
     const target = games.find((g) => g.id === gameId)
     if (!target) return
-    setActiveGameId(target.id)
     const chosenGuide =
       (guideId ? target.guides.find((g) => g.id === guideId) : undefined) ??
       target.guides.find((g) => g.kind !== 'map') ??
       target.guides[0]
+    setActiveGameId(target.id)
     setActiveGuideId(chosenGuide.id)
     setViewMode('guide')
     setActiveEntityId(null)
     setFocusRowId(null)
+    setActiveCategory('all')
     setCompareIds([])
+    pushRoute({ view: 'guide', gameId: target.id, guideId: chosenGuide.id })
   }
 
   const handleSelectGuide = (gameId: string, guideId: string) => {
@@ -149,6 +244,25 @@ export function App() {
     setViewMode('guide')
     setActiveEntityId(null)
     setFocusRowId(null)
+    setActiveCategory('all')
+    pushRoute({ view: 'guide', gameId, guideId })
+  }
+
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat)
+    setFocusRowId(null)
+    pushRoute({ view: 'guide', gameId: activeGame.id, guideId: activeGuide.id, category: cat })
+  }
+
+  const handleFocusRowChange = (rowId: string | null) => {
+    setFocusRowId(rowId)
+    pushRoute({
+      view: 'guide',
+      gameId: activeGame.id,
+      guideId: activeGuide.id,
+      category: rowId ? undefined : activeCategory,
+      rowId: rowId ?? undefined,
+    })
   }
 
   const handleOpenEntity = (entityId: string, gameId?: string) => {
@@ -161,18 +275,32 @@ export function App() {
     setViewMode('guide')
     setActiveEntityId(entityId)
     setFocusRowId(null)
+    pushRoute({ view: 'entity', gameId: targetGame.id, entityId })
+  }
+
+  const handleBackFromEntity = () => {
+    setActiveEntityId(null)
+    pushRoute({
+      view: 'guide',
+      gameId: activeGame.id,
+      guideId: activeGuide.id,
+      category: activeCategory,
+    })
   }
 
   const handleSearchHit = (hit: SearchHit) => {
     setActiveGameId(hit.gameId)
     setActiveGuideId(hit.guideId)
     setViewMode('guide')
+    setActiveCategory('all')
     if (hit.entityId) {
       setActiveEntityId(hit.entityId)
       setFocusRowId(null)
+      pushRoute({ view: 'entity', gameId: hit.gameId, entityId: hit.entityId })
     } else {
       setActiveEntityId(null)
       setFocusRowId(hit.rowId ?? null)
+      pushRoute({ view: 'guide', gameId: hit.gameId, guideId: hit.guideId, rowId: hit.rowId })
     }
   }
 
@@ -207,6 +335,7 @@ export function App() {
     setActiveGuideId(pack.guides[0].id)
     setViewMode('guide')
     setActiveEntityId(null)
+    pushRoute({ view: 'guide', gameId: pack.id, guideId: pack.guides[0].id })
   }
 
   const handleDeleteCustomGame = (id: string) => {
@@ -215,6 +344,8 @@ export function App() {
       setActiveGameId(BUILTIN_GAME_PACKS[0].id)
       setActiveGuideId('dayz-weapons')
       setActiveEntityId(null)
+      setViewMode('home')
+      pushRoute({ view: 'home' })
     }
   }
 
@@ -271,7 +402,7 @@ export function App() {
                 <span className="hidden sm:inline text-[var(--border-strong)]">/</span>
                 <button
                   type="button"
-                  onClick={() => setActiveEntityId(null)}
+                  onClick={() => handleSelectGame(activeGame.id)}
                   className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 truncate text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   {activeGame.logo ? (
@@ -287,7 +418,7 @@ export function App() {
                 <span className="hidden md:inline text-[var(--border-strong)]">/</span>
                 <button
                   type="button"
-                  onClick={() => setActiveEntityId(null)}
+                  onClick={handleBackFromEntity}
                   className={cn(
                     'hidden md:inline cursor-pointer truncate text-xs transition-colors',
                     activeEntity
@@ -409,7 +540,7 @@ export function App() {
                     onToggleStar={() => handleToggleStar(activeEntity.id)}
                     onToggleCompare={() => handleToggleCompare(activeEntity.id)}
                     onOpenEntity={(id) => handleOpenEntity(id)}
-                    onBack={() => setActiveEntityId(null)}
+                    onBack={handleBackFromEntity}
                   />
                 ) : (
                   <GuideRenderer
@@ -426,8 +557,10 @@ export function App() {
                     checkedIds={checkedItems}
                     onToggleCheck={handleToggleCheck}
                     onResetChecks={handleResetChecks}
+                    activeCategory={activeCategory}
+                    onCategoryChange={handleCategoryChange}
                     focusRowId={focusRowId}
-                    onClearFocusRow={() => setFocusRowId(null)}
+                    onFocusRowChange={handleFocusRowChange}
                   />
                 )}
               </motion.div>

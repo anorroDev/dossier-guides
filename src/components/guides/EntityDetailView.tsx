@@ -112,6 +112,7 @@ export function EntityDetailView({
   onBack,
 }: EntityDetailViewProps) {
   const [copied, setCopied] = useState(false)
+  const [copiedLink, setCopiedLink] = useState(false)
   const [relTab, setRelTab] = useState<string>('all')
   const noteRef = useRef<HTMLTextAreaElement>(null)
 
@@ -546,6 +547,24 @@ export function EntityDetailView({
               <Star size={14} weight={isStarred ? 'fill' : 'regular'} aria-hidden="true" />
               <span>{isStarred ? 'Избранное' : 'В избранное'}</span>
               <kbd className="rounded bg-[var(--bg-canvas)] px-1 font-mono text-[10px] text-[var(--text-muted)]">F</kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(window.location.href)
+                setCopiedLink(true)
+                setTimeout(() => setCopiedLink(false), 1800)
+              }}
+              title="Скопировать прямую ссылку на этот предмет"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            >
+              {copiedLink ? (
+                <Check size={14} weight="bold" className="text-[var(--badge-stealth-fg)]" aria-hidden="true" />
+              ) : (
+                <LinkSimple size={14} aria-hidden="true" />
+              )}
+              <span>{copiedLink ? 'Ссылка скопирована' : 'Ссылка'}</span>
             </button>
 
             <button
