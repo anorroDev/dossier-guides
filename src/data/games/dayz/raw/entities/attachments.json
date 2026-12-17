@@ -5,14 +5,25 @@
       "id": "kobra-sights",
       "type": "attachment",
       "name": "Kobra Sights",
-      "aliases": ["Кобра", "коллиматор Кобра"],
+      "aliases": [
+        "Кобра",
+        "коллиматор Кобра"
+      ],
       "code": "KOBRA",
       "image": "media/kobra-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к KA-M, KA-74, KA-101, Vaiga, VSD, VSS и ещё 1. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["ka-m", "ka-74", "ka-101", "vaiga", "vsd", "vss", "bizon"],
+        "fits": [
+          "ka-m",
+          "ka-74",
+          "ka-101",
+          "vaiga",
+          "vsd",
+          "vss",
+          "bizon"
+        ],
         "zoom": "1x",
         "batteries": true,
         "weight": 0.8,
@@ -21,20 +32,36 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Kobra_Sights" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Kobra_Sights"
+        }
+      ]
     },
     {
       "id": "p1-87-l-scope",
       "type": "attachment",
       "name": "P1-87-L Scope",
-      "aliases": ["Каштан", "ПК-А"],
+      "aliases": [
+        "Каштан",
+        "ПК-А"
+      ],
       "code": "P187L",
       "image": "media/p1-87-l-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 2.8x. Подходит к KA-M, KA-74, KA-101, Vaiga, VSD, VSS и ещё 1.",
       "fields": {
         "slot": "optic",
-        "fits": ["ka-m", "ka-74", "ka-101", "vaiga", "vsd", "vss", "bizon"],
+        "fits": [
+          "ka-m",
+          "ka-74",
+          "ka-101",
+          "vaiga",
+          "vsd",
+          "vss",
+          "bizon"
+        ],
         "zoom": "2.8x",
         "batteries": false,
         "weight": 0.8,
@@ -43,20 +70,37 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/P1-87-L_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/P1-87-L_Scope"
+        }
+      ]
     },
     {
       "id": "1pn51-scope",
       "type": "attachment",
       "name": "1PN51 Scope",
-      "aliases": ["1ПН51", "ночной прицел"],
+      "aliases": [
+        "1ПН51",
+        "ночной прицел"
+      ],
       "code": "1PN51",
       "image": "media/1pn51-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 3.5x. Подходит к KA-101, KA-74, KA-M, Vaiga, VSD, VSS и ещё 2. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["ka-101", "ka-74", "ka-m", "vaiga", "vsd", "vss", "vikhr", "bizon"],
+        "fits": [
+          "ka-101",
+          "ka-74",
+          "ka-m",
+          "vaiga",
+          "vsd",
+          "vss",
+          "vikhr",
+          "bizon"
+        ],
         "zoom": "3.5x",
         "batteries": true,
         "nightVision": true,
@@ -66,20 +110,36 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/1PN51_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/1PN51_Scope"
+        }
+      ]
     },
     {
       "id": "pso-1-scope",
       "type": "attachment",
       "name": "PSO-1 Scope",
-      "aliases": ["ПСО-1", "псо"],
+      "aliases": [
+        "ПСО-1",
+        "псо"
+      ],
       "code": "PSO1",
       "image": "media/pso-1-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 4x. Подходит к KA-M, KA-74, KA-101, Vaiga, VSD, VSS и ещё 1. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["ka-m", "ka-74", "ka-101", "vaiga", "vsd", "vss", "bizon"],
+        "fits": [
+          "ka-m",
+          "ka-74",
+          "ka-101",
+          "vaiga",
+          "vsd",
+          "vss",
+          "bizon"
+        ],
         "zoom": "4x",
         "batteries": true,
         "weight": 0.6,
@@ -88,20 +148,36 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/PSO-1_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/PSO-1_Scope"
+        }
+      ]
     },
     {
       "id": "pso-1-1-scope",
       "type": "attachment",
       "name": "PSO-1-1 Scope",
-      "aliases": ["ПСО-1-1"],
+      "aliases": [
+        "ПСО-1-1"
+      ],
       "code": "PSO11",
       "image": "media/pso-1-1-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 4x. Подходит к KA-M, KA-74, KA-101, Vaiga, VSD, VSS и ещё 2. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["ka-m", "ka-74", "ka-101", "vaiga", "vsd", "vss", "vikhr", "bizon"],
+        "fits": [
+          "ka-m",
+          "ka-74",
+          "ka-101",
+          "vaiga",
+          "vsd",
+          "vss",
+          "vikhr",
+          "bizon"
+        ],
         "zoom": "4x",
         "batteries": true,
         "weight": 0.6,
@@ -110,20 +186,36 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/PSO-1-1_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/PSO-1-1_Scope"
+        }
+      ]
     },
     {
       "id": "pso-6-scope",
       "type": "attachment",
       "name": "PSO-6 Scope",
-      "aliases": ["ПСО-6"],
+      "aliases": [
+        "ПСО-6"
+      ],
       "code": "PSO6",
       "image": "media/pso-6-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 6x. Подходит к Bizon, KA-M, KA-74, KA-101, Vaiga, Vikhr и ещё 2. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["bizon", "ka-m", "ka-74", "ka-101", "vaiga", "vikhr", "vsd", "vss"],
+        "fits": [
+          "bizon",
+          "ka-m",
+          "ka-74",
+          "ka-101",
+          "vaiga",
+          "vikhr",
+          "vsd",
+          "vss"
+        ],
         "zoom": "6x",
         "batteries": true,
         "weight": 0.65,
@@ -132,20 +224,37 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/PSO-6_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/PSO-6_Scope"
+        }
+      ]
     },
     {
       "id": "baraka-sights",
       "type": "attachment",
       "name": "Baraka Sights",
-      "aliases": ["Барака", "коллиматор"],
+      "aliases": [
+        "Барака",
+        "коллиматор"
+      ],
       "code": "BARAKA",
       "image": "media/baraka-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к SG5-K, USG-45, M4-A1, Pioneer, SVAL, LAR и ещё 1. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["sg5-k", "usg-45", "m4-a1", "pioneer", "sval", "lar", "dmr"],
+        "fits": [
+          "sg5-k",
+          "usg-45",
+          "m4-a1",
+          "pioneer",
+          "sval",
+          "lar",
+          "dmr",
+          "awm"
+        ],
         "zoom": "1x",
         "batteries": true,
         "weight": 0.25,
@@ -154,20 +263,38 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Baraka_Sights" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Baraka_Sights"
+        }
+      ]
     },
     {
       "id": "combat-sights",
       "type": "attachment",
       "name": "Combat Sights",
-      "aliases": ["M68", "боевой коллиматор"],
+      "aliases": [
+        "M68",
+        "боевой коллиматор"
+      ],
       "code": "M68",
       "image": "media/combat-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к SG5-K, USG-45, M4-A1, Pioneer, SVAL, LAR и ещё 2. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["sg5-k", "usg-45", "m4-a1", "pioneer", "sval", "lar", "dmr", "r12"],
+        "fits": [
+          "sg5-k",
+          "usg-45",
+          "m4-a1",
+          "pioneer",
+          "sval",
+          "lar",
+          "dmr",
+          "r12",
+          "awm"
+        ],
         "zoom": "1x",
         "batteries": true,
         "weight": 0.265,
@@ -176,20 +303,37 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Combat_Sights" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Combat_Sights"
+        }
+      ]
     },
     {
       "id": "rvn-sights",
       "type": "attachment",
       "name": "RVN Sights",
-      "aliases": ["коллиматор RVN"],
+      "aliases": [
+        "коллиматор RVN"
+      ],
       "code": "RVN",
       "image": "media/rvn-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к SG5-K, USG-45, M4-A1, Pioneer, SVAL, LAR и ещё 2. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["sg5-k", "usg-45", "m4-a1", "pioneer", "sval", "lar", "dmr", "r12"],
+        "fits": [
+          "sg5-k",
+          "usg-45",
+          "m4-a1",
+          "pioneer",
+          "sval",
+          "lar",
+          "dmr",
+          "r12",
+          "awm"
+        ],
         "zoom": "1x",
         "batteries": true,
         "weight": 0.265,
@@ -198,20 +342,38 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/RVN_Sights" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/RVN_Sights"
+        }
+      ]
     },
     {
       "id": "nv-pvs4-scope",
       "type": "attachment",
       "name": "NV-PVS4 Scope",
-      "aliases": ["PVS-4", "ночной прицел"],
+      "aliases": [
+        "PVS-4",
+        "ночной прицел"
+      ],
       "code": "PVS4",
       "image": "media/nv-pvs4-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 3.5x. Подходит к M4-A1, Pioneer, SG5-K, USG-45, LAR, SVAL и ещё 2. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["m4-a1", "pioneer", "sg5-k", "usg-45", "lar", "sval", "dmr", "vs-89"],
+        "fits": [
+          "m4-a1",
+          "pioneer",
+          "sg5-k",
+          "usg-45",
+          "lar",
+          "sval",
+          "dmr",
+          "vs-89",
+          "awm"
+        ],
         "zoom": "3.5x",
         "batteries": true,
         "nightVision": true,
@@ -221,20 +383,38 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/NV-PVS4_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/NV-PVS4_Scope"
+        }
+      ]
     },
     {
       "id": "atog-4x32-scope",
       "type": "attachment",
       "name": "ATOG 4x32 Scope",
-      "aliases": ["ACOG", "АКОГ 4x"],
+      "aliases": [
+        "ACOG",
+        "АКОГ 4x"
+      ],
       "code": "ATOG4",
       "image": "media/atog-4x32-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 4x. Подходит к SG5-K, USG-45, M4-A1, Pioneer, SVAL, LAR и ещё 2.",
       "fields": {
         "slot": "optic",
-        "fits": ["sg5-k", "usg-45", "m4-a1", "pioneer", "sval", "lar", "crossbow", "r12"],
+        "fits": [
+          "sg5-k",
+          "usg-45",
+          "m4-a1",
+          "pioneer",
+          "sval",
+          "lar",
+          "crossbow",
+          "r12",
+          "awm"
+        ],
         "zoom": "4x",
         "batteries": false,
         "weight": 0.44,
@@ -243,20 +423,39 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/ATOG_4x32_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/ATOG_4x32_Scope"
+        }
+      ]
     },
     {
       "id": "atog-6x48-scope",
       "type": "attachment",
       "name": "ATOG 6x48 Scope",
-      "aliases": ["ACOG 6x", "АКОГ 6x"],
+      "aliases": [
+        "ACOG 6x",
+        "АКОГ 6x"
+      ],
       "code": "ATOG6",
       "image": "media/atog-6x48-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 6x. Подходит к SG5-K, USG-45, M4-A1, Pioneer, DMR, LAR и ещё 3.",
       "fields": {
         "slot": "optic",
-        "fits": ["sg5-k", "usg-45", "m4-a1", "pioneer", "dmr", "lar", "sval", "aur-ax", "r12"],
+        "fits": [
+          "sg5-k",
+          "usg-45",
+          "m4-a1",
+          "pioneer",
+          "dmr",
+          "lar",
+          "sval",
+          "aur-ax",
+          "r12",
+          "awm"
+        ],
         "zoom": "6x",
         "weight": 1,
         "size": "3x2"
@@ -264,13 +463,21 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/ATOG_6x48_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/ATOG_6x48_Scope"
+        }
+      ]
     },
     {
       "id": "marksman-scope",
       "type": "attachment",
       "name": "Marksman Scope",
-      "aliases": ["снайперский прицел", "прицел 10x"],
+      "aliases": [
+        "снайперский прицел",
+        "прицел 10x"
+      ],
       "code": "MK4",
       "image": "media/marksman-scope.webp",
       "imageSource": "dayz-wiki-gg",
@@ -287,7 +494,8 @@
           "r12",
           "sg5-k",
           "sval",
-          "usg-45"
+          "usg-45",
+          "awm"
         ],
         "zoom": "10x",
         "batteries": true,
@@ -297,20 +505,32 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Marksman_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Marksman_Scope"
+        }
+      ]
     },
     {
       "id": "pu-scope",
       "type": "attachment",
       "name": "PU Scope",
-      "aliases": ["ПУ", "прицел для Мосина"],
+      "aliases": [
+        "ПУ",
+        "прицел для Мосина"
+      ],
       "code": "PU",
       "image": "media/pu-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 3.5x. Подходит к Mosin 91/30, Sawed-off Mosin 91/30, SK 59/66.",
       "fields": {
         "slot": "optic",
-        "fits": ["mosin-91-30", "sawed-off-mosin", "sk-59-66"],
+        "fits": [
+          "mosin-91-30",
+          "sawed-off-mosin",
+          "sk-59-66"
+        ],
         "zoom": "3.5x",
         "batteries": false,
         "weight": 0.8,
@@ -319,20 +539,33 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/PU_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/PU_Scope"
+        }
+      ]
     },
     {
       "id": "sportpoint-sights",
       "type": "attachment",
       "name": "Sportpoint Sights",
-      "aliases": ["спортивный коллиматор"],
+      "aliases": [
+        "спортивный коллиматор"
+      ],
       "code": "SPORT",
       "image": "media/sportpoint-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 2x. Подходит к Sawed-off Blaze, CR-527, CR-550 Savanna, M70 Tundra, Sporter 22. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["sawed-off-blaze", "cr-527", "cr-550", "m70-tundra", "sporter-22"],
+        "fits": [
+          "sawed-off-blaze",
+          "cr-527",
+          "cr-550",
+          "m70-tundra",
+          "sporter-22"
+        ],
         "zoom": "2x",
         "batteries": true,
         "weight": 0.25,
@@ -342,21 +575,33 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sportpoint_Sights" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sportpoint_Sights"
+        }
       ]
     },
     {
       "id": "hunting-scope",
       "type": "attachment",
       "name": "Hunting Scope",
-      "aliases": ["охотничий прицел"],
+      "aliases": [
+        "охотничий прицел"
+      ],
       "code": "HUNT",
       "image": "media/hunting-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 4x–12x. Подходит к Sporter 22, CR-527, M70 Tundra, Blaze, CR-550 Savanna.",
       "fields": {
         "slot": "optic",
-        "fits": ["sporter-22", "cr-527", "m70-tundra", "blaze", "cr-550"],
+        "fits": [
+          "sporter-22",
+          "cr-527",
+          "m70-tundra",
+          "blaze",
+          "cr-550",
+          "awm"
+        ],
         "zoom": "4x–12x",
         "batteries": false,
         "weight": 0.7,
@@ -365,20 +610,30 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Hunting_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Hunting_Scope"
+        }
+      ]
     },
     {
       "id": "backup-iron-sights",
       "type": "attachment",
       "name": "Backup Iron Sights",
-      "aliases": ["BUIS", "механический прицел"],
+      "aliases": [
+        "BUIS",
+        "механический прицел"
+      ],
       "code": "BUIS",
       "image": "media/backup-iron-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к M4-A1.",
       "fields": {
         "slot": "optic",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "zoom": "1x",
         "batteries": false,
         "weight": 0.644,
@@ -388,21 +643,29 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Backup_Iron_Sights" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Backup_Iron_Sights"
+        }
       ]
     },
     {
       "id": "m4-a1-carry-handle",
       "type": "attachment",
       "name": "M4-A1 Carry Handle Sights",
-      "aliases": ["ручка для переноски", "прицел-ручка"],
+      "aliases": [
+        "ручка для переноски",
+        "прицел-ручка"
+      ],
       "code": "CARRY",
       "image": "media/m4-a1-carry-handle.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к M4-A1.",
       "fields": {
         "slot": "optic",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "zoom": "1x",
         "batteries": false,
         "weight": 0.35,
@@ -412,21 +675,29 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_Carry_Handle_Sights" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_Carry_Handle_Sights"
+        }
       ]
     },
     {
       "id": "handgun-scope",
       "type": "attachment",
       "name": "Handgun Scope",
-      "aliases": ["пистолетный прицел"],
+      "aliases": [
+        "пистолетный прицел"
+      ],
       "code": "PSCOPE",
       "image": "media/handgun-scope.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел, 1.8x. Подходит к Deagle, Longhorn.",
       "fields": {
         "slot": "optic",
-        "fits": ["deagle", "longhorn"],
+        "fits": [
+          "deagle",
+          "longhorn"
+        ],
         "zoom": "1.8x",
         "batteries": false,
         "weight": 0.7,
@@ -435,20 +706,34 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Handgun_Scope" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Handgun_Scope"
+        }
+      ]
     },
     {
       "id": "mini-sights",
       "type": "attachment",
       "name": "Mini Sights",
-      "aliases": ["мини-коллиматор"],
+      "aliases": [
+        "мини-коллиматор"
+      ],
       "code": "MINI",
       "image": "media/mini-sights.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Прицел. Подходит к Mlock-91, CR-75, FX-45, Deagle, Longhorn, BK-133. Подсветка работает от батарейки 9V.",
       "fields": {
         "slot": "optic",
-        "fits": ["mlock-91", "cr-75", "fx-45", "deagle", "longhorn", "bk-133"],
+        "fits": [
+          "mlock-91",
+          "cr-75",
+          "fx-45",
+          "deagle",
+          "longhorn",
+          "bk-133"
+        ],
         "zoom": "1x",
         "batteries": true,
         "weight": 0.05,
@@ -457,20 +742,32 @@
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Mini_Sights" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Mini_Sights"
+        }
+      ]
     },
     {
       "id": "kas-74u-buttstock",
       "type": "attachment",
       "name": "KAS-74U Lightweight Buttstock",
-      "aliases": ["приклад АКС-74У"],
+      "aliases": [
+        "приклад АКС-74У"
+      ],
       "code": "BT74U",
       "image": "media/kas-74u-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к KA-101, KA-74, KAS-74U, KA-M.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["ka-101", "ka-74", "kas-74u", "ka-m"],
+        "fits": [
+          "ka-101",
+          "ka-74",
+          "kas-74u",
+          "ka-m"
+        ],
         "weight": 0.45,
         "size": "2x1"
       },
@@ -488,14 +785,21 @@
       "id": "ka-lightweight-buttstock",
       "type": "attachment",
       "name": "KA Lightweight Buttstock",
-      "aliases": ["складной приклад КА"],
+      "aliases": [
+        "складной приклад КА"
+      ],
       "code": "BTKAL",
       "image": "media/ka-lightweight-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к KA-M, KA-101, KA-74, KAS-74U.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["ka-m", "ka-101", "ka-74", "kas-74u"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74",
+          "kas-74u"
+        ],
         "weight": 0.72,
         "size": "3x1"
       },
@@ -503,21 +807,31 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Lightweight_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Lightweight_Buttstock"
+        }
       ]
     },
     {
       "id": "ka-polymer-buttstock",
       "type": "attachment",
       "name": "KA Polymer Buttstock",
-      "aliases": ["пластиковый приклад КА"],
+      "aliases": [
+        "пластиковый приклад КА"
+      ],
       "code": "BTKAP",
       "image": "media/ka-polymer-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к KA-M, KA-101, KA-74, KAS-74U.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["ka-m", "ka-101", "ka-74", "kas-74u"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74",
+          "kas-74u"
+        ],
         "weight": 0.363,
         "size": "3x1"
       },
@@ -525,21 +839,31 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Polymer_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Polymer_Buttstock"
+        }
       ]
     },
     {
       "id": "ka-wooden-buttstock",
       "type": "attachment",
       "name": "KA Wooden Buttstock",
-      "aliases": ["деревянный приклад КА"],
+      "aliases": [
+        "деревянный приклад КА"
+      ],
       "code": "BTKAW",
       "image": "media/ka-wooden-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к KA-M, KA-101, KA-74, KAS-74U.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["ka-m", "ka-101", "ka-74", "kas-74u"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74",
+          "kas-74u"
+        ],
         "weight": 0.53,
         "size": "3x1"
       },
@@ -547,21 +871,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Wooden_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Wooden_Buttstock"
+        }
       ]
     },
     {
       "id": "m4-a1-cqb-buttstock",
       "type": "attachment",
       "name": "M4-A1 CQB Buttstock",
-      "aliases": ["приклад CQB"],
+      "aliases": [
+        "приклад CQB"
+      ],
       "code": "BTCQB",
       "image": "media/m4-a1-cqb-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к M4-A1.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "weight": 0.45,
         "size": "2x1"
       },
@@ -569,21 +900,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_CQB_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_CQB_Buttstock"
+        }
       ]
     },
     {
       "id": "m4-a1-telescopic-buttstock",
       "type": "attachment",
       "name": "M4-A1 Telescopic Buttstock",
-      "aliases": ["телескопический приклад"],
+      "aliases": [
+        "телескопический приклад"
+      ],
       "code": "BTTEL",
       "image": "media/m4-a1-telescopic-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к M4-A1.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "weight": 0.354,
         "size": "2x1"
       },
@@ -591,21 +929,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_Telescopic_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_Telescopic_Buttstock"
+        }
       ]
     },
     {
       "id": "m4-a1-mp-buttstock",
       "type": "attachment",
       "name": "M4-A1 MP Buttstock",
-      "aliases": ["приклад MP"],
+      "aliases": [
+        "приклад MP"
+      ],
       "code": "BTMP",
       "image": "media/m4-a1-mp-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к M4-A1.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "weight": 0.33,
         "size": "2x1"
       },
@@ -613,21 +958,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_MP_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_MP_Buttstock"
+        }
       ]
     },
     {
       "id": "lar-lightweight-buttstock",
       "type": "attachment",
       "name": "LAR Lightweight Buttstock",
-      "aliases": ["складной приклад LAR"],
+      "aliases": [
+        "складной приклад LAR"
+      ],
       "code": "BTLARL",
       "image": "media/lar-lightweight-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к LAR.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["lar"],
+        "fits": [
+          "lar"
+        ],
         "weight": 0.53,
         "size": "3x1"
       },
@@ -635,21 +987,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/LAR_Lightweight_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/LAR_Lightweight_Buttstock"
+        }
       ]
     },
     {
       "id": "lar-polymer-buttstock",
       "type": "attachment",
       "name": "LAR Polymer Buttstock",
-      "aliases": ["пластиковый приклад LAR"],
+      "aliases": [
+        "пластиковый приклад LAR"
+      ],
       "code": "BTLARP",
       "image": "media/lar-polymer-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к LAR.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["lar"],
+        "fits": [
+          "lar"
+        ],
         "weight": 0.53,
         "size": "3x1"
       },
@@ -657,21 +1016,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/LAR_Polymer_Buttstock" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/LAR_Polymer_Buttstock"
+        }
       ]
     },
     {
       "id": "sg5-k-buttstock",
       "type": "attachment",
       "name": "SG5-K Lightweight Buttstock",
-      "aliases": ["приклад МП5"],
+      "aliases": [
+        "приклад МП5"
+      ],
       "code": "BTSG5",
       "image": "media/sg5-k-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к SG5-K.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["sg5-k"],
+        "fits": [
+          "sg5-k"
+        ],
         "weight": 0.45,
         "size": "1x3"
       },
@@ -689,14 +1055,18 @@
       "id": "vaiga-buttstock",
       "type": "attachment",
       "name": "Vaiga Lightweight Buttstock",
-      "aliases": ["приклад Вайги"],
+      "aliases": [
+        "приклад Вайги"
+      ],
       "code": "BTVG",
       "image": "media/vaiga-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к Vaiga.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["vaiga"]
+        "fits": [
+          "vaiga"
+        ]
       },
       "status": "draft",
       "gameVersion": "1.29",
@@ -712,14 +1082,18 @@
       "id": "bizon-buttstock",
       "type": "attachment",
       "name": "Bizon Lightweight Buttstock",
-      "aliases": ["приклад Бизона"],
+      "aliases": [
+        "приклад Бизона"
+      ],
       "code": "BTBZ",
       "image": "media/bizon-buttstock.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Приклад. Подходит к Bizon.",
       "fields": {
         "slot": "buttstock",
-        "fits": ["bizon"],
+        "fits": [
+          "bizon"
+        ],
         "weight": 0.72,
         "size": "3x1"
       },
@@ -737,14 +1111,20 @@
       "id": "ka-rail-handguard",
       "type": "attachment",
       "name": "KA Rail Handguard",
-      "aliases": ["цевьё с планками КА"],
+      "aliases": [
+        "цевьё с планками КА"
+      ],
       "code": "HGKAR",
       "image": "media/ka-rail-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к KA-M, KA-101, KA-74.",
       "fields": {
         "slot": "handguard",
-        "fits": ["ka-m", "ka-101", "ka-74"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74"
+        ],
         "weight": 0.43,
         "size": "2x1"
       },
@@ -752,21 +1132,30 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Rail_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Rail_Handguard"
+        }
       ]
     },
     {
       "id": "ka-polymer-handguard",
       "type": "attachment",
       "name": "KA Polymer Handguard",
-      "aliases": ["пластиковое цевьё КА"],
+      "aliases": [
+        "пластиковое цевьё КА"
+      ],
       "code": "HGKAP",
       "image": "media/ka-polymer-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к KA-M, KA-101, KA-74.",
       "fields": {
         "slot": "handguard",
-        "fits": ["ka-m", "ka-101", "ka-74"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74"
+        ],
         "weight": 0.16,
         "size": "2x1"
       },
@@ -774,21 +1163,30 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Polymer_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Polymer_Handguard"
+        }
       ]
     },
     {
       "id": "ka-wooden-handguard",
       "type": "attachment",
       "name": "KA Wooden Handguard",
-      "aliases": ["деревянное цевьё КА"],
+      "aliases": [
+        "деревянное цевьё КА"
+      ],
       "code": "HGKAW",
       "image": "media/ka-wooden-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к KA-M, KA-101, KA-74.",
       "fields": {
         "slot": "handguard",
-        "fits": ["ka-m", "ka-101", "ka-74"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74"
+        ],
         "weight": 0.55,
         "size": "2x1"
       },
@@ -796,21 +1194,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Wooden_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Wooden_Handguard"
+        }
       ]
     },
     {
       "id": "m4-a1-polymer-handguard",
       "type": "attachment",
       "name": "M4-A1 Polymer Handguard",
-      "aliases": ["пластиковое цевьё M4"],
+      "aliases": [
+        "пластиковое цевьё M4"
+      ],
       "code": "HGM4P",
       "image": "media/m4-a1-polymer-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к M4-A1.",
       "fields": {
         "slot": "handguard",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "weight": 0.25,
         "size": "2x1"
       },
@@ -818,21 +1223,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_Polymer_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_Polymer_Handguard"
+        }
       ]
     },
     {
       "id": "m4-a1-rail-handguard",
       "type": "attachment",
       "name": "M4-A1 Rail Handguard",
-      "aliases": ["цевьё RIS"],
+      "aliases": [
+        "цевьё RIS"
+      ],
       "code": "HGM4R",
       "image": "media/m4-a1-rail-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к M4-A1.",
       "fields": {
         "slot": "handguard",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "weight": 0.47,
         "size": "2x1"
       },
@@ -840,21 +1252,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_Rail_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_Rail_Handguard"
+        }
       ]
     },
     {
       "id": "m4-a1-mp-handguard",
       "type": "attachment",
       "name": "M4-A1 MP Handguard",
-      "aliases": ["цевьё MP"],
+      "aliases": [
+        "цевьё MP"
+      ],
       "code": "HGM4M",
       "image": "media/m4-a1-mp-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к M4-A1.",
       "fields": {
         "slot": "handguard",
-        "fits": ["m4-a1"],
+        "fits": [
+          "m4-a1"
+        ],
         "weight": 0.35,
         "size": "2x1"
       },
@@ -862,21 +1281,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_MP_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_MP_Handguard"
+        }
       ]
     },
     {
       "id": "sg5-k-polymer-handguard",
       "type": "attachment",
       "name": "SG5-K Polymer Handguard",
-      "aliases": ["пластиковое цевьё МП5"],
+      "aliases": [
+        "пластиковое цевьё МП5"
+      ],
       "code": "HGSGP",
       "image": "media/sg5-k-polymer-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к SG5-K.",
       "fields": {
         "slot": "handguard",
-        "fits": ["sg5-k"],
+        "fits": [
+          "sg5-k"
+        ],
         "weight": 0.25,
         "size": "1x2"
       },
@@ -884,21 +1310,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SG5-K_Polymer_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SG5-K_Polymer_Handguard"
+        }
       ]
     },
     {
       "id": "sg5-k-rail-handguard",
       "type": "attachment",
       "name": "SG5-K Rail Handguard",
-      "aliases": ["цевьё с планками МП5"],
+      "aliases": [
+        "цевьё с планками МП5"
+      ],
       "code": "HGSGR",
       "image": "media/sg5-k-rail-handguard.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Цевьё. Подходит к SG5-K.",
       "fields": {
         "slot": "handguard",
-        "fits": ["sg5-k"],
+        "fits": [
+          "sg5-k"
+        ],
         "weight": 0.25,
         "size": "1x2"
       },
@@ -906,21 +1339,31 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SG5-K_Rail_Handguard" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SG5-K_Rail_Handguard"
+        }
       ]
     },
     {
       "id": "pistol-flashlight",
       "type": "attachment",
       "name": "Pistol Flashlight",
-      "aliases": ["пистолетный фонарь"],
+      "aliases": [
+        "пистолетный фонарь"
+      ],
       "code": "TLR",
       "image": "media/pistol-flashlight.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Фонарь на оружие. Подходит к Mlock-91, CR-75, FX-45, Kolt 1911.",
       "fields": {
         "slot": "light",
-        "fits": ["mlock-91", "cr-75", "fx-45", "kolt-1911"],
+        "fits": [
+          "mlock-91",
+          "cr-75",
+          "fx-45",
+          "kolt-1911"
+        ],
         "batteries": true,
         "weight": 0.118,
         "size": "1x1"
@@ -929,21 +1372,35 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Pistol_Flashlight" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Pistol_Flashlight"
+        }
       ]
     },
     {
       "id": "universal-flashlight",
       "type": "attachment",
       "name": "Universal Flashlight",
-      "aliases": ["тактический фонарь", "фонарь на оружие"],
+      "aliases": [
+        "тактический фонарь",
+        "фонарь на оружие"
+      ],
       "code": "ULIGHT",
       "image": "media/universal-flashlight.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Фонарь на оружие. Подходит к SG5-K, USG-45, M4-A1, KA-M, KA-101, KA-74 и ещё 1.",
       "fields": {
         "slot": "light",
-        "fits": ["sg5-k", "usg-45", "m4-a1", "ka-m", "ka-101", "ka-74", "sval"],
+        "fits": [
+          "sg5-k",
+          "usg-45",
+          "m4-a1",
+          "ka-m",
+          "ka-101",
+          "ka-74",
+          "sval"
+        ],
         "batteries": true,
         "weight": 0.08,
         "size": "2x1"
@@ -952,21 +1409,28 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Universal_Flashlight" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Universal_Flashlight"
+        }
       ]
     },
     {
       "id": "sg5-k-compensator",
       "type": "attachment",
       "name": "SG5-K Compensator",
-      "aliases": ["компенсатор МП5"],
+      "aliases": [
+        "компенсатор МП5"
+      ],
       "code": "COMP",
       "image": "media/sg5-k-compensator.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дульное устройство. Подходит к SG5-K.",
       "fields": {
         "slot": "muzzle",
-        "fits": ["sg5-k"],
+        "fits": [
+          "sg5-k"
+        ],
         "weight": 0.08,
         "size": "1x1"
       },
@@ -974,21 +1438,32 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SG5-K_Compensator" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SG5-K_Compensator"
+        }
       ]
     },
     {
       "id": "standardized-suppressor",
       "type": "attachment",
       "name": "Standardized Suppressor",
-      "aliases": ["глушитель M4", "глушитель 5.56"],
+      "aliases": [
+        "глушитель M4",
+        "глушитель 5.56"
+      ],
       "code": "SUPM4",
       "image": "media/standardized-suppressor.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дульное устройство. Подходит к AUR AX, M16-A2, M4-A1, Pioneer.",
       "fields": {
         "slot": "muzzle",
-        "fits": ["aur-ax", "m16-a2", "m4-a1", "pioneer"],
+        "fits": [
+          "aur-ax",
+          "m16-a2",
+          "m4-a1",
+          "pioneer"
+        ],
         "weight": 0.073,
         "size": "3x1"
       },
@@ -996,21 +1471,33 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Standardized_Suppressor" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Standardized_Suppressor"
+        }
       ]
     },
     {
       "id": "normalized-suppressor",
       "type": "attachment",
       "name": "Normalized Suppressor",
-      "aliases": ["глушитель АК", "ПБС"],
+      "aliases": [
+        "глушитель АК",
+        "ПБС"
+      ],
       "code": "SUPAK",
       "image": "media/normalized-suppressor.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дульное устройство. Подходит к KA-M, KA-101, KA-74, KAS-74U, VSD.",
       "fields": {
         "slot": "muzzle",
-        "fits": ["ka-m", "ka-101", "ka-74", "kas-74u", "vsd"],
+        "fits": [
+          "ka-m",
+          "ka-101",
+          "ka-74",
+          "kas-74u",
+          "vsd"
+        ],
         "weight": 0.1,
         "size": "3x1"
       },
@@ -1018,14 +1505,19 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Normalized_Suppressor" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Normalized_Suppressor"
+        }
       ]
     },
     {
       "id": "pistol-suppressor",
       "type": "attachment",
       "name": "Pistol Suppressor",
-      "aliases": ["пистолетный глушитель"],
+      "aliases": [
+        "пистолетный глушитель"
+      ],
       "code": "SUPP",
       "image": "media/pistol-suppressor.webp",
       "imageSource": "dayz-wiki-gg",
@@ -1052,14 +1544,20 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Pistol_Suppressor" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Pistol_Suppressor"
+        }
       ]
     },
     {
       "id": "bottle-suppressor",
       "type": "attachment",
       "name": "Plastic Bottle Suppressor",
-      "aliases": ["глушитель из бутылки", "самодельный глушитель"],
+      "aliases": [
+        "глушитель из бутылки",
+        "самодельный глушитель"
+      ],
       "code": "BOTTLE",
       "image": "media/bottle-suppressor.webp",
       "imageSource": "dayz-wiki-gg",
@@ -1077,7 +1575,8 @@
           "mosin-91-30",
           "vsd",
           "lar",
-          "pioneer"
+          "pioneer",
+          "awm"
         ],
         "weight": 0.05,
         "size": "1x3"
@@ -1086,21 +1585,29 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Plastic_Bottle_Suppressor" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Plastic_Bottle_Suppressor"
+        }
       ]
     },
     {
       "id": "mosin-bayonet",
       "type": "attachment",
       "name": "Mosin 91/30 Bayonet",
-      "aliases": ["штык Мосина", "M91 Bayonet"],
+      "aliases": [
+        "штык Мосина",
+        "M91 Bayonet"
+      ],
       "code": "BYMOS",
       "image": "media/mosin-bayonet.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Штык. Подходит к Mosin 91/30.",
       "fields": {
         "slot": "bayonet",
-        "fits": ["mosin-91-30"],
+        "fits": [
+          "mosin-91-30"
+        ],
         "weight": 0.35,
         "size": "1x4"
       },
@@ -1108,61 +1615,90 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Mosin_91/30_Bayonet" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Mosin_91/30_Bayonet"
+        }
       ]
     },
     {
       "id": "m4-a1-bayonet",
       "type": "attachment",
       "name": "M4-A1 Bayonet",
-      "aliases": ["штык M9", "штык M4"],
+      "aliases": [
+        "штык M9",
+        "штык M4"
+      ],
       "code": "BYM4",
       "image": "media/m4-a1-bayonet.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Штык. Подходит к M4-A1, M16-A2.",
       "fields": {
         "slot": "bayonet",
-        "fits": ["m4-a1", "m16-a2"],
+        "fits": [
+          "m4-a1",
+          "m16-a2"
+        ],
         "weight": 0.4,
         "size": "1x3"
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1_Bayonet" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1_Bayonet"
+        }
+      ]
     },
     {
       "id": "ka-bayonet",
       "type": "attachment",
       "name": "KA Bayonet",
-      "aliases": ["штык-нож АК"],
+      "aliases": [
+        "штык-нож АК"
+      ],
       "code": "BYKA",
       "image": "media/ka-bayonet.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Штык. Подходит к KA-101, KA-74, KA-M.",
       "fields": {
         "slot": "bayonet",
-        "fits": ["ka-101", "ka-74", "ka-m"],
+        "fits": [
+          "ka-101",
+          "ka-74",
+          "ka-m"
+        ],
         "weight": 0.426,
         "size": "1x3"
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA_Bayonet" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA_Bayonet"
+        }
+      ]
     },
     {
       "id": "sk-59-66-bayonet",
       "type": "attachment",
       "name": "SK 59/66 Bayonet",
-      "aliases": ["штык СКС"],
+      "aliases": [
+        "штык СКС"
+      ],
       "code": "BYSKS",
       "image": "media/sk-59-66-bayonet.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Штык. Подходит к SK 59/66.",
       "fields": {
         "slot": "bayonet",
-        "fits": ["sk-59-66"],
+        "fits": [
+          "sk-59-66"
+        ],
         "weight": 0.4,
         "size": "1x4"
       },
@@ -1170,14 +1706,20 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SK_59/66_Bayonet" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SK_59/66_Bayonet"
+        }
       ]
     },
     {
       "id": "ghillie-rifle-wrap",
       "type": "attachment",
       "name": "Ghillie Rifle Wrap",
-      "aliases": ["маскировка на оружие", "гилли"],
+      "aliases": [
+        "маскировка на оружие",
+        "гилли"
+      ],
       "code": "GHIL",
       "image": "media/ghillie-rifle-wrap.webp",
       "imageSource": "dayz-wiki-gg",
@@ -1204,7 +1746,8 @@
           "sval",
           "vsd",
           "vss",
-          "lar"
+          "lar",
+          "awm"
         ],
         "weight": 2,
         "size": "4x3"
@@ -1213,7 +1756,10 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Ghillie_Rifle_Wrap" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Ghillie_Rifle_Wrap"
+        }
       ]
     }
   ]

@@ -5,18 +5,40 @@
       "id": "ka-m",
       "type": "weapon",
       "name": "KA-M",
-      "aliases": ["AKM", "АКМ", "КА-М", "калаш"],
+      "aliases": [
+        "AKM",
+        "АКМ",
+        "КА-М",
+        "калаш"
+      ],
       "code": "KA-M",
       "image": "media/ka-m.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат под патрон 7.62x39mm. Стреляет одиночными и очередями, берёт магазины на 30 патронов и барабан на 75.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-762x39"],
-        "magazines": ["ka-m-mag", "ka-m-polymer-mag", "ka-m-drum"],
+        "ammo": [
+          "ammo-762x39"
+        ],
+        "magazines": [
+          "ka-m-mag",
+          "ka-m-polymer-mag",
+          "ka-m-drum"
+        ],
         "internalCapacity": null,
-        "fireModes": ["semi", "auto"],
-        "slots": ["buttstock", "handguard", "optic", "light", "muzzle", "wrap", "bayonet"],
+        "fireModes": [
+          "semi",
+          "auto"
+        ],
+        "slots": [
+          "buttstock",
+          "handguard",
+          "optic",
+          "light",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 600,
         "damage": 90,
         "muzzleVelocity": 576,
@@ -24,8 +46,14 @@
         "recoilHorizontal": 65,
         "sway": 170,
         "audibility": 3000,
-        "durability": { "min": 651, "max": 651 },
-        "zeroingIron": { "min": 100, "max": 100 },
+        "durability": {
+          "min": 651,
+          "max": 651
+        },
+        "zeroingIron": {
+          "min": 100,
+          "max": 100
+        },
         "zeroingOpticMax": 1000,
         "weight": 3
       },
@@ -37,7 +65,10 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-07-29",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA-M" },
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA-M"
+        },
         {
           "source": "owner-tables",
           "note": "урон, отдача, раскачивание, слышимость, скорость пули, долговечность"
@@ -48,14 +79,21 @@
       "id": "m4-a1",
       "type": "weapon",
       "name": "M4-A1",
-      "aliases": ["M4", "М4", "M4A1", "эмка"],
+      "aliases": [
+        "M4",
+        "М4",
+        "M4A1",
+        "эмка"
+      ],
       "code": "M4",
       "image": "media/m4-a1.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат под 5.56x45mm с самым широким выбором магазинов: от 10 до 60 патронов.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-556x45"],
+        "ammo": [
+          "ammo-556x45"
+        ],
         "magazines": [
           "mag-c-10",
           "mag-c-20",
@@ -65,8 +103,19 @@
           "standardized-mag-60"
         ],
         "internalCapacity": null,
-        "fireModes": ["semi", "auto"],
-        "slots": ["buttstock", "handguard", "optic", "light", "muzzle", "wrap", "bayonet"],
+        "fireModes": [
+          "semi",
+          "auto"
+        ],
+        "slots": [
+          "buttstock",
+          "handguard",
+          "optic",
+          "light",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 900,
         "damage": 96,
         "muzzleVelocity": 663,
@@ -74,7 +123,10 @@
         "recoilHorizontal": 47,
         "sway": 170,
         "audibility": 3000,
-        "durability": { "min": 400, "max": 400 },
+        "durability": {
+          "min": 400,
+          "max": 400
+        },
         "zeroingIron": null,
         "zeroingOpticMax": 800,
         "weight": 2
@@ -88,7 +140,10 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M4-A1" },
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M4-A1"
+        },
         {
           "source": "owner-tables",
           "note": "урон, отдача, раскачивание, слышимость, скорость пули, долговечность"
@@ -99,18 +154,31 @@
       "id": "sk-59-66",
       "type": "weapon",
       "name": "SK 59/66",
-      "aliases": ["SKS", "СКС", "СК 59/66"],
+      "aliases": [
+        "SKS",
+        "СКС",
+        "СК 59/66"
+      ],
       "code": "SK",
       "image": "media/sk-59-66.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Самозарядная винтовка под 7.62x39mm со встроенным магазином на 10 патронов.",
       "fields": {
         "class": "semi-auto-rifle",
-        "ammo": ["ammo-762x39"],
+        "ammo": [
+          "ammo-762x39"
+        ],
         "magazines": [],
         "internalCapacity": 10,
-        "fireModes": ["semi"],
-        "slots": ["optic", "muzzle", "wrap", "bayonet"],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 480,
         "damage": 110,
         "muzzleVelocity": 648,
@@ -118,8 +186,14 @@
         "recoilHorizontal": 46,
         "sway": 203,
         "audibility": 3000,
-        "durability": { "min": 301, "max": 301 },
-        "zeroingIron": { "min": 50, "max": 300 },
+        "durability": {
+          "min": 301,
+          "max": 301
+        },
+        "zeroingIron": {
+          "min": 50,
+          "max": 300
+        },
         "zeroingOpticMax": 1300,
         "weight": 4
       },
@@ -131,7 +205,10 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-07-29",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SK_59/66" },
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SK_59/66"
+        },
         {
           "source": "owner-tables",
           "note": "урон, отдача, раскачивание, слышимость, скорость пули, долговечность"
@@ -142,18 +219,32 @@
       "id": "mosin-91-30",
       "type": "weapon",
       "name": "Mosin 91/30",
-      "aliases": ["Мосин", "Mosin", "мосинка", "трёхлинейка"],
+      "aliases": [
+        "Мосин",
+        "Mosin",
+        "мосинка",
+        "трёхлинейка"
+      ],
       "code": "91/30",
       "image": "media/mosin-91-30.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором под 7.62x54mmR: пять патронов во встроенном магазине, пристрелка до 1300 м с прицелом PU.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-762x54r"],
+        "ammo": [
+          "ammo-762x54r"
+        ],
         "magazines": [],
         "internalCapacity": 5,
-        "fireModes": ["bolt"],
-        "slots": ["optic", "muzzle", "wrap", "bayonet"],
+        "fireModes": [
+          "bolt"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 27,
         "damage": 152,
         "muzzleVelocity": 969,
@@ -161,8 +252,14 @@
         "recoilHorizontal": 17,
         "sway": 210,
         "audibility": 3000,
-        "durability": { "min": 250, "max": 250 },
-        "zeroingIron": { "min": 100, "max": 1000 },
+        "durability": {
+          "min": 250,
+          "max": 250
+        },
+        "zeroingIron": {
+          "min": 100,
+          "max": 1000
+        },
         "zeroingOpticMax": 1300,
         "weight": 4
       },
@@ -173,7 +270,10 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-07-29",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Mosin_91/30" },
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Mosin_91/30"
+        },
         {
           "source": "owner-tables",
           "note": "урон, отдача, раскачивание, слышимость, скорость пули, долговечность"
@@ -184,18 +284,31 @@
       "id": "bk-133",
       "type": "weapon",
       "name": "BK-133",
-      "aliases": ["Mp133", "МР-133", "помпа", "дробовик"],
+      "aliases": [
+        "Mp133",
+        "МР-133",
+        "помпа",
+        "дробовик"
+      ],
       "code": "133",
       "image": "media/bk-133.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Помповый дробовик 12-го калибра: пять патронов в магазине и ещё один в патроннике.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
         "magazines": [],
         "internalCapacity": 5,
-        "fireModes": ["pump"],
-        "slots": ["optic"],
+        "fireModes": [
+          "pump"
+        ],
+        "slots": [
+          "optic"
+        ],
         "rpm": 39,
         "damage": 140,
         "muzzleVelocity": 351,
@@ -203,8 +316,14 @@
         "recoilHorizontal": 58,
         "sway": 193,
         "audibility": 3000,
-        "durability": { "min": 150, "max": 188 },
-        "zeroingIron": { "min": 25, "max": 25 },
+        "durability": {
+          "min": 150,
+          "max": 188
+        },
+        "zeroingIron": {
+          "min": 25,
+          "max": 25
+        },
         "zeroingOpticMax": 50,
         "weight": 3
       },
@@ -217,7 +336,10 @@
       "gameVersion": "1.29",
       "checkedAt": "2026-07-29",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/BK-133" },
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/BK-133"
+        },
         {
           "source": "owner-tables",
           "note": "урон, отдача, раскачивание, слышимость, скорость пули, долговечность"
@@ -228,17 +350,34 @@
       "id": "vikhr",
       "type": "weapon",
       "name": "Vikhr",
-      "aliases": ["Вихрь", "SR-3M"],
+      "aliases": [
+        "Вихрь",
+        "SR-3M"
+      ],
       "code": "VKR",
       "image": "media/vikhr.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 75, 900 выстр./мин, пуля 179 м/с, долговечность 600.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-9x39", "ammo-9x39-ap"],
-        "magazines": ["vikhr-mag-30", "sval-mag-20", "vss-mag-10"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-9x39",
+          "ammo-9x39-ap"
+        ],
+        "magazines": [
+          "vikhr-mag-30",
+          "sval-mag-20",
+          "vss-mag-10"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 900,
         "damage": 75,
         "muzzleVelocity": 179,
@@ -246,32 +385,55 @@
         "recoilHorizontal": 72,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 600, "max": 600 },
+        "durability": {
+          "min": 600,
+          "max": 600
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Vikhr" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Vikhr"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "aur-ax",
       "type": "weapon",
       "name": "AUR AX",
-      "aliases": ["AUG", "АУГ"],
+      "aliases": [
+        "AUG",
+        "АУГ"
+      ],
       "code": "AUR",
       "image": "media/aur-ax.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 107, 600 выстр./мин, пуля 680 м/с, долговечность 828.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-556x45"],
-        "magazines": ["aur-mag-30"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["optic", "light", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-556x45"
+        ],
+        "magazines": [
+          "aur-mag-30"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 107,
         "muzzleVelocity": 680,
@@ -279,32 +441,53 @@
         "recoilHorizontal": 50,
         "sway": 106,
         "audibility": 3000,
-        "durability": { "min": 828, "max": 828 },
+        "durability": {
+          "min": 828,
+          "max": 828
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/AUR_AX" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/AUR_AX"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "aur-a1",
       "type": "weapon",
       "name": "AUR A1",
-      "aliases": ["AUG A1", "АУГ А1"],
+      "aliases": [
+        "AUG A1",
+        "АУГ А1"
+      ],
       "code": "AUR-A1",
       "image": "media/aur-a1.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 91, 600 выстр./мин, пуля 620 м/с, долговечность 828.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-556x45"],
-        "magazines": ["aur-mag-30"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["muzzle", "wrap"],
+        "ammo": [
+          "ammo-556x45"
+        ],
+        "magazines": [
+          "aur-mag-30"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 91,
         "muzzleVelocity": 620,
@@ -312,32 +495,54 @@
         "recoilHorizontal": 44,
         "sway": 106,
         "audibility": 3000,
-        "durability": { "min": 828, "max": 828 },
+        "durability": {
+          "min": 828,
+          "max": 828
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/AUR_A1" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/AUR_A1"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "le-mas",
       "type": "weapon",
       "name": "LE-MAS",
-      "aliases": ["FAMAS", "Фамас"],
+      "aliases": [
+        "FAMAS",
+        "Фамас"
+      ],
       "code": "LE-MAS",
       "image": "media/le-mas.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 107, 900 выстр./мин, пуля 637 м/с, долговечность 368.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-556x45"],
-        "magazines": ["le-mas-mag-25"],
-        "fireModes": ["auto", "semi", "burst"],
-        "slots": ["muzzle", "wrap"],
+        "ammo": [
+          "ammo-556x45"
+        ],
+        "magazines": [
+          "le-mas-mag-25"
+        ],
+        "fireModes": [
+          "auto",
+          "semi",
+          "burst"
+        ],
+        "slots": [
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 900,
         "damage": 107,
         "muzzleVelocity": 637,
@@ -345,29 +550,42 @@
         "recoilHorizontal": 54,
         "sway": 106,
         "audibility": 3000,
-        "durability": { "min": 368, "max": 368 },
+        "durability": {
+          "min": 368,
+          "max": 368
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/LE-MAS" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/LE-MAS"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "m16-a2",
       "type": "weapon",
       "name": "M16-A2",
-      "aliases": ["M16A2", "М16"],
+      "aliases": [
+        "M16A2",
+        "М16"
+      ],
       "code": "M16",
       "image": "media/m16-a2.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 107, 500 выстр./мин, пуля 875 м/с, долговечность 400.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-556x45"],
+        "ammo": [
+          "ammo-556x45"
+        ],
         "magazines": [
           "mag-c-10",
           "mag-c-20",
@@ -376,8 +594,15 @@
           "mag-c-40",
           "standardized-mag-60"
         ],
-        "fireModes": ["semi", "burst"],
-        "slots": ["muzzle", "wrap", "bayonet"],
+        "fireModes": [
+          "semi",
+          "burst"
+        ],
+        "slots": [
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 500,
         "damage": 107,
         "muzzleVelocity": 875,
@@ -385,32 +610,58 @@
         "recoilHorizontal": 55,
         "sway": 203,
         "audibility": 3000,
-        "durability": { "min": 400, "max": 400 },
+        "durability": {
+          "min": 400,
+          "max": 400
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M16-A2" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M16-A2"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "sval",
       "type": "weapon",
       "name": "SVAL",
-      "aliases": ["СВАЛ", "АС Вал", "Вал"],
+      "aliases": [
+        "СВАЛ",
+        "АС Вал",
+        "Вал"
+      ],
       "code": "SVAL",
       "image": "media/sval.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 75, 900 выстр./мин, пуля 252 м/с, долговечность 600. Почти бесшумный: слышно на 100 м.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-9x39", "ammo-9x39-ap"],
-        "magazines": ["vikhr-mag-30", "sval-mag-20", "vss-mag-10"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["optic", "light", "wrap"],
+        "ammo": [
+          "ammo-9x39",
+          "ammo-9x39-ap"
+        ],
+        "magazines": [
+          "vikhr-mag-30",
+          "sval-mag-20",
+          "vss-mag-10"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "wrap"
+        ],
         "rpm": 900,
         "damage": 75,
         "muzzleVelocity": 252,
@@ -418,32 +669,56 @@
         "recoilHorizontal": 17,
         "sway": 186,
         "audibility": 100,
-        "durability": { "min": 600, "max": 600 },
+        "durability": {
+          "min": 600,
+          "max": 600
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SVAL" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SVAL"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "kas-74u",
       "type": "weapon",
       "name": "KAS-74U",
-      "aliases": ["КАС-74У", "АКС-74У", "ксюха"],
+      "aliases": [
+        "КАС-74У",
+        "АКС-74У",
+        "ксюха"
+      ],
       "code": "74U",
       "image": "media/kas-74u.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 65, 600 выстр./мин, пуля 624 м/с, долговечность 801.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-545x39"],
-        "magazines": ["ka-74-mag-30", "ka-74-mag-45"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-545x39"
+        ],
+        "magazines": [
+          "ka-74-mag-30",
+          "ka-74-mag-45"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 65,
         "muzzleVelocity": 624,
@@ -451,32 +726,55 @@
         "recoilHorizontal": 63,
         "sway": 153,
         "audibility": 3000,
-        "durability": { "min": 801, "max": 801 },
+        "durability": {
+          "min": 801,
+          "max": 801
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KAS-74U" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KAS-74U"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "vss",
       "type": "weapon",
       "name": "VSS",
-      "aliases": ["ВСС", "Винторез"],
+      "aliases": [
+        "ВСС",
+        "Винторез"
+      ],
       "code": "VSS",
       "image": "media/vss.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 75, 900 выстр./мин, пуля 243 м/с, долговечность 600. Почти бесшумный: слышно на 100 м.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-9x39", "ammo-9x39-ap"],
-        "magazines": ["vss-mag-10", "sval-mag-20"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["optic", "wrap"],
+        "ammo": [
+          "ammo-9x39",
+          "ammo-9x39-ap"
+        ],
+        "magazines": [
+          "vss-mag-10",
+          "sval-mag-20"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "wrap"
+        ],
         "rpm": 900,
         "damage": 75,
         "muzzleVelocity": 243,
@@ -484,32 +782,55 @@
         "recoilHorizontal": 17,
         "sway": 186,
         "audibility": 100,
-        "durability": { "min": 600, "max": 600 },
+        "durability": {
+          "min": 600,
+          "max": 600
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/VSS" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/VSS"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "lar",
       "type": "weapon",
       "name": "LAR",
-      "aliases": ["FAL", "ФАЛ"],
+      "aliases": [
+        "FAL",
+        "ФАЛ"
+      ],
       "code": "LAR",
       "image": "media/lar.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 122, 600 выстр./мин, пуля 847 м/с, долговечность 397.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-308win"],
-        "magazines": ["lar-mag-20"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-308win"
+        ],
+        "magazines": [
+          "lar-mag-20"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 122,
         "muzzleVelocity": 847,
@@ -517,32 +838,58 @@
         "recoilHorizontal": 55,
         "sway": 196,
         "audibility": 3000,
-        "durability": { "min": 397, "max": 397 },
+        "durability": {
+          "min": 397,
+          "max": 397
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/LAR" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/LAR"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "ka-101",
       "type": "weapon",
       "name": "KA-101",
-      "aliases": ["КА-101", "АК-101"],
+      "aliases": [
+        "КА-101",
+        "АК-101"
+      ],
       "code": "KA-101",
       "image": "media/ka-101.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 96, 600 выстр./мин, пуля 807 м/с, долговечность 801.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-556x45"],
-        "magazines": ["ka-101-mag-30"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "handguard", "optic", "light", "muzzle", "wrap", "bayonet"],
+        "ammo": [
+          "ammo-556x45"
+        ],
+        "magazines": [
+          "ka-101-mag-30"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "handguard",
+          "optic",
+          "light",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 600,
         "damage": 96,
         "muzzleVelocity": 807,
@@ -550,32 +897,59 @@
         "recoilHorizontal": 65,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 801, "max": 801 },
+        "durability": {
+          "min": 801,
+          "max": 801
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA-101" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA-101"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "ka-74",
       "type": "weapon",
       "name": "KA-74",
-      "aliases": ["КА-74", "АК-74"],
+      "aliases": [
+        "КА-74",
+        "АК-74"
+      ],
       "code": "KA-74",
       "image": "media/ka-74.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Автомат. Урон 80, 600 выстр./мин, пуля 748 м/с, долговечность 801.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-545x39"],
-        "magazines": ["ka-74-mag-30", "ka-74-mag-45"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "handguard", "optic", "light", "muzzle", "wrap", "bayonet"],
+        "ammo": [
+          "ammo-545x39"
+        ],
+        "magazines": [
+          "ka-74-mag-30",
+          "ka-74-mag-45"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "handguard",
+          "optic",
+          "light",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ],
         "rpm": 600,
         "damage": 80,
         "muzzleVelocity": 748,
@@ -583,32 +957,53 @@
         "recoilHorizontal": 65,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 801, "max": 801 },
+        "durability": {
+          "min": 801,
+          "max": 801
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/KA-74" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/KA-74"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "r12",
       "type": "weapon",
       "name": "R12",
-      "aliases": ["Р12"],
+      "aliases": [
+        "Р12"
+      ],
       "code": "R12",
       "image": "media/r12.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дробовик. Урон 140, 350 выстр./мин, пуля 323 м/с, долговечность 186–225.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
         "internalCapacity": 7,
-        "fireModes": ["auto", "semi"],
-        "slots": ["optic", "light", "wrap"],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "wrap"
+        ],
         "rpm": 350,
         "damage": 140,
         "muzzleVelocity": 323,
@@ -616,32 +1011,51 @@
         "recoilHorizontal": 395,
         "sway": 189,
         "audibility": 3000,
-        "durability": { "min": 186, "max": 225 },
+        "durability": {
+          "min": 186,
+          "max": 225
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/R12" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/R12"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "bk-12",
       "type": "weapon",
       "name": "BK-12",
-      "aliases": ["БК-12", "одностволка"],
+      "aliases": [
+        "БК-12",
+        "одностволка"
+      ],
       "code": "BK-12",
       "image": "media/bk-12.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дробовик. Урон 140, 25 выстр./мин, пуля 356 м/с, долговечность 282–352.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
-        "slots": ["wrap"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "wrap"
+        ],
         "rpm": 25,
         "damage": 140,
         "muzzleVelocity": 356,
@@ -649,32 +1063,52 @@
         "recoilHorizontal": 237,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 282, "max": 352 },
+        "durability": {
+          "min": 282,
+          "max": 352
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/BK-12" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/BK-12"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "bk-43",
       "type": "weapon",
       "name": "BK-43",
-      "aliases": ["БК-43", "двустволка"],
+      "aliases": [
+        "БК-43",
+        "двустволка"
+      ],
       "code": "BK-43",
       "image": "media/bk-43.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дробовик. Урон 140, 60 выстр./мин, пуля 374 м/с, долговечность 200–250.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
         "internalCapacity": 2,
-        "fireModes": ["single", "double"],
-        "slots": ["wrap"],
+        "fireModes": [
+          "single",
+          "double"
+        ],
+        "slots": [
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 140,
         "muzzleVelocity": 374,
@@ -682,32 +1116,58 @@
         "recoilHorizontal": 237,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 200, "max": 250 },
+        "durability": {
+          "min": 200,
+          "max": 250
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/BK-43" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/BK-43"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "vaiga",
       "type": "weapon",
       "name": "Vaiga",
-      "aliases": ["Вайга", "Сайга"],
+      "aliases": [
+        "Вайга",
+        "Сайга"
+      ],
       "code": "VAIGA",
       "image": "media/vaiga.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Дробовик. Урон 140, 350 выстр./мин, пуля 323 м/с, долговечность 175–219.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
-        "magazines": ["vaiga-mag-5", "vaiga-mag-8", "vaiga-drum-20"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "optic", "wrap"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
+        "magazines": [
+          "vaiga-mag-5",
+          "vaiga-mag-8",
+          "vaiga-drum-20"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "optic",
+          "wrap"
+        ],
         "rpm": 350,
         "damage": 140,
         "muzzleVelocity": 323,
@@ -715,32 +1175,52 @@
         "recoilHorizontal": 402,
         "sway": 210,
         "audibility": 3000,
-        "durability": { "min": 175, "max": 219 },
+        "durability": {
+          "min": 175,
+          "max": 219
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Vaiga" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Vaiga"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "rak-37",
       "type": "weapon",
       "name": "RAK-37",
-      "aliases": ["PM73 RAK", "РАК-37"],
+      "aliases": [
+        "PM73 RAK",
+        "РАК-37"
+      ],
       "code": "RAK",
       "image": "media/rak-37.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет-пулемёт. Урон 32, 600 выстр./мин, пуля 165 м/с, долговечность 507.",
       "fields": {
         "class": "smg",
-        "ammo": ["ammo-380acp"],
-        "magazines": ["rak-37-mag-15", "rak-37-mag-25"],
-        "fireModes": ["auto"],
-        "slots": ["muzzle"],
+        "ammo": [
+          "ammo-380acp"
+        ],
+        "magazines": [
+          "rak-37-mag-15",
+          "rak-37-mag-25"
+        ],
+        "fireModes": [
+          "auto"
+        ],
+        "slots": [
+          "muzzle"
+        ],
         "rpm": 600,
         "damage": 32,
         "muzzleVelocity": 165,
@@ -748,32 +1228,55 @@
         "recoilHorizontal": 4,
         "sway": 106,
         "audibility": 1500,
-        "durability": { "min": 507, "max": 507 },
+        "durability": {
+          "min": 507,
+          "max": 507
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/RAK-37" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/RAK-37"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "bizon",
       "type": "weapon",
       "name": "Bizon",
-      "aliases": ["Бизон", "ПП-19"],
+      "aliases": [
+        "Бизон",
+        "ПП-19"
+      ],
       "code": "BIZON",
       "image": "media/bizon.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет-пулемёт. Урон 34, 600 выстр./мин, пуля 192 м/с, долговечность 563.",
       "fields": {
         "class": "smg",
-        "ammo": ["ammo-380acp"],
-        "magazines": ["bizon-mag-64"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-380acp"
+        ],
+        "magazines": [
+          "bizon-mag-64"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 34,
         "muzzleVelocity": 192,
@@ -781,32 +1284,52 @@
         "recoilHorizontal": 14,
         "sway": 106,
         "audibility": 1500,
-        "durability": { "min": 563, "max": 563 },
+        "durability": {
+          "min": 563,
+          "max": 563
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Bizon" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Bizon"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "cr-61",
       "type": "weapon",
       "name": "CR-61 Skorpion",
-      "aliases": ["CR-61", "Скорпион"],
+      "aliases": [
+        "CR-61",
+        "Скорпион"
+      ],
       "code": "CR-61",
       "image": "media/cr-61.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет-пулемёт. Урон 35, 900 выстр./мин, пуля 165 м/с, долговечность 507.",
       "fields": {
         "class": "smg",
-        "ammo": ["ammo-380acp"],
-        "magazines": ["cr-61-mag-20"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["muzzle"],
+        "ammo": [
+          "ammo-380acp"
+        ],
+        "magazines": [
+          "cr-61-mag-20"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "muzzle"
+        ],
         "rpm": 900,
         "damage": 35,
         "muzzleVelocity": 165,
@@ -814,32 +1337,55 @@
         "recoilHorizontal": 4,
         "sway": 106,
         "audibility": 1500,
-        "durability": { "min": 507, "max": 507 },
+        "durability": {
+          "min": 507,
+          "max": 507
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/CR-61_Skorpion" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/CR-61_Skorpion"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "usg-45",
       "type": "weapon",
       "name": "USG-45",
-      "aliases": ["UMP-45", "УСГ-45"],
+      "aliases": [
+        "UMP-45",
+        "УСГ-45"
+      ],
       "code": "USG",
       "image": "media/usg-45.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет-пулемёт. Урон 37, 600 выстр./мин, пуля 172 м/с, долговечность 301.",
       "fields": {
         "class": "smg",
-        "ammo": ["ammo-45acp"],
-        "magazines": ["usg-45-mag-25"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["optic", "light", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-45acp"
+        ],
+        "magazines": [
+          "usg-45-mag-25"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 37,
         "muzzleVelocity": 172,
@@ -847,32 +1393,57 @@
         "recoilHorizontal": 12,
         "sway": 119,
         "audibility": 1500,
-        "durability": { "min": 301, "max": 301 },
+        "durability": {
+          "min": 301,
+          "max": 301
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/USG-45" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/USG-45"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "sg5-k",
       "type": "weapon",
       "name": "SG5-K",
-      "aliases": ["MP5K", "МП5"],
+      "aliases": [
+        "MP5K",
+        "МП5"
+      ],
       "code": "SG5K",
       "image": "media/sg5-k.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет-пулемёт. Урон 40, 900 выстр./мин, пуля 196 м/с, долговечность 300.",
       "fields": {
         "class": "smg",
-        "ammo": ["ammo-9x19"],
-        "magazines": ["sg5-k-mag-15", "sg5-k-mag-30"],
-        "fireModes": ["auto", "semi"],
-        "slots": ["buttstock", "handguard", "optic", "light", "muzzle"],
+        "ammo": [
+          "ammo-9x19"
+        ],
+        "magazines": [
+          "sg5-k-mag-15",
+          "sg5-k-mag-30"
+        ],
+        "fireModes": [
+          "auto",
+          "semi"
+        ],
+        "slots": [
+          "buttstock",
+          "handguard",
+          "optic",
+          "light",
+          "muzzle"
+        ],
         "rpm": 900,
         "damage": 40,
         "muzzleVelocity": 196,
@@ -880,31 +1451,45 @@
         "recoilHorizontal": 29,
         "sway": 113,
         "audibility": 1500,
-        "durability": { "min": 300, "max": 300 },
+        "durability": {
+          "min": 300,
+          "max": 300
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SG5-K" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SG5-K"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "derringer",
       "type": "weapon",
       "name": "Derringer",
-      "aliases": ["Дерринджер"],
+      "aliases": [
+        "Дерринджер"
+      ],
       "code": "DER",
       "image": "media/derringer.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 51, 17 выстр./мин, пуля 66 м/с, долговечность 285.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-357"],
+        "ammo": [
+          "ammo-357"
+        ],
         "internalCapacity": 2,
-        "fireModes": ["single"],
+        "fireModes": [
+          "single"
+        ],
         "rpm": 17,
         "damage": 51,
         "muzzleVelocity": 66,
@@ -912,32 +1497,49 @@
         "recoilHorizontal": 64,
         "sway": 100,
         "audibility": 1000,
-        "durability": { "min": 285, "max": 285 },
+        "durability": {
+          "min": 285,
+          "max": 285
+        },
         "weight": 0.35
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Derringer" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Derringer"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "longhorn",
       "type": "weapon",
       "name": "Longhorn",
-      "aliases": ["Лонгхорн"],
+      "aliases": [
+        "Лонгхорн"
+      ],
       "code": "LONG",
       "image": "media/longhorn.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 109, 30 выстр./мин, пуля 338 м/с, долговечность 160.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-308win"],
+        "ammo": [
+          "ammo-308win"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle"
+        ],
         "rpm": 30,
         "damage": 109,
         "muzzleVelocity": 338,
@@ -945,32 +1547,51 @@
         "recoilHorizontal": 46,
         "sway": 100,
         "audibility": 1000,
-        "durability": { "min": 160, "max": 160 },
+        "durability": {
+          "min": 160,
+          "max": 160
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Longhorn" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Longhorn"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "p1",
       "type": "weapon",
       "name": "P1",
-      "aliases": ["П1", "Вальтер"],
+      "aliases": [
+        "П1",
+        "Вальтер"
+      ],
       "code": "P1",
       "image": "media/p1.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 35, 450 выстр./мин, пуля 75 м/с, долговечность 451.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-9x19"],
-        "magazines": ["p1-mag-8"],
-        "fireModes": ["semi"],
-        "slots": ["muzzle"],
+        "ammo": [
+          "ammo-9x19"
+        ],
+        "magazines": [
+          "p1-mag-8"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "muzzle"
+        ],
         "rpm": 450,
         "damage": 35,
         "muzzleVelocity": 75,
@@ -978,31 +1599,47 @@
         "recoilHorizontal": 13,
         "sway": 100,
         "audibility": 1000,
-        "durability": { "min": 451, "max": 451 },
+        "durability": {
+          "min": 451,
+          "max": 451
+        },
         "weight": 0.96
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/P1" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/P1"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "signal-pistol",
       "type": "weapon",
       "name": "Flare Gun",
-      "aliases": ["Сигнальный пистолет", "ракетница", "Signal Pistol"],
+      "aliases": [
+        "Сигнальный пистолет",
+        "ракетница",
+        "Signal Pistol"
+      ],
       "code": "FLARE",
       "image": "media/signal-pistol.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 10, 20 выстр./мин, пуля 13 м/с, долговечность 90. Почти бесшумный: слышно на 100 м.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-flare"],
+        "ammo": [
+          "ammo-flare"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
+        "fireModes": [
+          "single"
+        ],
         "rpm": 20,
         "damage": 10,
         "muzzleVelocity": 13,
@@ -1010,31 +1647,51 @@
         "recoilHorizontal": 5,
         "sway": 100,
         "audibility": 100,
-        "durability": { "min": 90, "max": 90 }
+        "durability": {
+          "min": 90,
+          "max": 90
+        }
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Signal_Pistol" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Signal_Pistol"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "deagle",
       "type": "weapon",
       "name": "Deagle",
-      "aliases": ["Дигл", "Desert Eagle"],
+      "aliases": [
+        "Дигл",
+        "Desert Eagle"
+      ],
       "code": "DEAGLE",
       "image": "media/deagle.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 64, 300 выстр./мин, пуля 375 м/с, долговечность 207.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-357"],
-        "magazines": ["deagle-mag-9"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "muzzle"],
+        "ammo": [
+          "ammo-357"
+        ],
+        "magazines": [
+          "deagle-mag-9"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "muzzle"
+        ],
         "rpm": 300,
         "damage": 64,
         "muzzleVelocity": 375,
@@ -1042,31 +1699,47 @@
         "recoilHorizontal": 51,
         "sway": 116,
         "audibility": 1500,
-        "durability": { "min": 207, "max": 207 },
+        "durability": {
+          "min": 207,
+          "max": 207
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Deagle" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Deagle"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "magnum",
       "type": "weapon",
       "name": "Magnum",
-      "aliases": ["Револьвер Магнум", "Магнум", "револьвер"],
+      "aliases": [
+        "Револьвер Магнум",
+        "Магнум",
+        "револьвер"
+      ],
       "code": "MAG",
       "image": "media/magnum.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 58, 275 выстр./мин, пуля 123 м/с, долговечность 376.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-357"],
+        "ammo": [
+          "ammo-357"
+        ],
         "internalCapacity": 6,
-        "fireModes": ["semi"],
+        "fireModes": [
+          "semi"
+        ],
         "rpm": 275,
         "damage": 58,
         "muzzleVelocity": 123,
@@ -1074,31 +1747,51 @@
         "recoilHorizontal": 43,
         "sway": 103,
         "audibility": 1500,
-        "durability": { "min": 376, "max": 376 }
+        "durability": {
+          "min": 376,
+          "max": 376
+        }
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Revolver" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Revolver"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "kolt-1911",
       "type": "weapon",
       "name": "Kolt 1911",
-      "aliases": ["KOLT 1911", "Кольт 1911"],
+      "aliases": [
+        "KOLT 1911",
+        "Кольт 1911"
+      ],
       "code": "1911",
       "image": "media/kolt-1911.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 35, 450 выстр./мин, пуля 54 м/с, долговечность 325.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-45acp"],
-        "magazines": ["kolt-1911-mag-7"],
-        "fireModes": ["semi"],
-        "slots": ["light", "muzzle"],
+        "ammo": [
+          "ammo-45acp"
+        ],
+        "magazines": [
+          "kolt-1911-mag-7"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "light",
+          "muzzle"
+        ],
         "rpm": 450,
         "damage": 35,
         "muzzleVelocity": 54,
@@ -1106,31 +1799,48 @@
         "recoilHorizontal": 30,
         "sway": 113,
         "audibility": 1000,
-        "durability": { "min": 325, "max": 325 },
+        "durability": {
+          "min": 325,
+          "max": 325
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Kolt_1911" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Kolt_1911"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "mk-ii",
       "type": "weapon",
       "name": "MK II",
-      "aliases": ["МК II", "MK2"],
+      "aliases": [
+        "МК II",
+        "MK2"
+      ],
       "code": "MKII",
       "image": "media/mk-ii.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 20, 450 выстр./мин, пуля 122 м/с, долговечность 400. Почти бесшумный: слышно на 100 м.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-22lr"],
-        "magazines": ["mk-ii-mag-10"],
-        "fireModes": ["semi"],
+        "ammo": [
+          "ammo-22lr"
+        ],
+        "magazines": [
+          "mk-ii-mag-10"
+        ],
+        "fireModes": [
+          "semi"
+        ],
         "rpm": 450,
         "damage": 20,
         "muzzleVelocity": 122,
@@ -1138,32 +1848,52 @@
         "recoilHorizontal": 22,
         "sway": 90,
         "audibility": 100,
-        "durability": { "min": 400, "max": 400 },
+        "durability": {
+          "min": 400,
+          "max": 400
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/MK_II" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/MK_II"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "fx-45",
       "type": "weapon",
       "name": "FX-45",
-      "aliases": ["ФХ-45"],
+      "aliases": [
+        "ФХ-45"
+      ],
       "code": "FX-45",
       "image": "media/fx-45.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 35, 450 выстр./мин, пуля 57 м/с, долговечность 204.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-45acp"],
-        "magazines": ["fx-45-mag-15"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "light", "muzzle"],
+        "ammo": [
+          "ammo-45acp"
+        ],
+        "magazines": [
+          "fx-45-mag-15"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "muzzle"
+        ],
         "rpm": 450,
         "damage": 35,
         "muzzleVelocity": 57,
@@ -1171,32 +1901,52 @@
         "recoilHorizontal": 42,
         "sway": 113,
         "audibility": 1000,
-        "durability": { "min": 204, "max": 204 },
+        "durability": {
+          "min": 204,
+          "max": 204
+        },
         "weight": 0.95
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/FX-45" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/FX-45"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "cr-75",
       "type": "weapon",
       "name": "CR-75",
-      "aliases": ["ЦР-75"],
+      "aliases": [
+        "ЦР-75"
+      ],
       "code": "CR-75",
       "image": "media/cr-75.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 38, 450 выстр./мин, пуля 73 м/с, долговечность 347.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-9x19"],
-        "magazines": ["cr-75-mag-15"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "light", "muzzle"],
+        "ammo": [
+          "ammo-9x19"
+        ],
+        "magazines": [
+          "cr-75-mag-15"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "muzzle"
+        ],
         "rpm": 450,
         "damage": 38,
         "muzzleVelocity": 73,
@@ -1204,32 +1954,51 @@
         "recoilHorizontal": 16,
         "sway": 106,
         "audibility": 1000,
-        "durability": { "min": 347, "max": 347 },
+        "durability": {
+          "min": 347,
+          "max": 347
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/CR-75" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/CR-75"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "ij-70",
       "type": "weapon",
       "name": "IJ-70",
-      "aliases": ["ИЖ-70", "Макаров"],
+      "aliases": [
+        "ИЖ-70",
+        "Макаров"
+      ],
       "code": "IJ-70",
       "image": "media/ij-70.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 30, 450 выстр./мин, пуля 57 м/с, долговечность 300.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-380acp"],
-        "magazines": ["ij-70-mag-12"],
-        "fireModes": ["semi"],
-        "slots": ["muzzle"],
+        "ammo": [
+          "ammo-380acp"
+        ],
+        "magazines": [
+          "ij-70-mag-12"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "muzzle"
+        ],
         "rpm": 450,
         "damage": 30,
         "muzzleVelocity": 57,
@@ -1237,31 +2006,52 @@
         "recoilHorizontal": 7,
         "sway": 90,
         "audibility": 1000,
-        "durability": { "min": 300, "max": 300 }
+        "durability": {
+          "min": 300,
+          "max": 300
+        }
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/IJ-70" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/IJ-70"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "mlock-91",
       "type": "weapon",
       "name": "Mlock-91",
-      "aliases": ["MLOCK-91", "Глок"],
+      "aliases": [
+        "MLOCK-91",
+        "Глок"
+      ],
       "code": "MLOCK",
       "image": "media/mlock-91.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Пистолет. Урон 38, 450 выстр./мин, пуля 73 м/с, долговечность 203.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-9x19"],
-        "magazines": ["mlock-91-mag-15"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "light", "muzzle"],
+        "ammo": [
+          "ammo-9x19"
+        ],
+        "magazines": [
+          "mlock-91-mag-15"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "light",
+          "muzzle"
+        ],
         "rpm": 450,
         "damage": 38,
         "muzzleVelocity": 73,
@@ -1269,32 +2059,53 @@
         "recoilHorizontal": 52,
         "sway": 100,
         "audibility": 1000,
-        "durability": { "min": 203, "max": 203 },
+        "durability": {
+          "min": 203,
+          "max": 203
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Mlock-91" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Mlock-91"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "vsd",
       "type": "weapon",
       "name": "VSD",
-      "aliases": ["ВСД", "СВД"],
+      "aliases": [
+        "ВСД",
+        "СВД"
+      ],
       "code": "VSD",
       "image": "media/vsd.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Самозарядная винтовка. Урон 144, 500 выстр./мин, пуля 902 м/с, долговечность 200.",
       "fields": {
         "class": "semi-auto-rifle",
-        "ammo": ["ammo-762x54r"],
-        "magazines": ["vsd-mag-10"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-762x54r"
+        ],
+        "magazines": [
+          "vsd-mag-10"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 500,
         "damage": 144,
         "muzzleVelocity": 902,
@@ -1302,32 +2113,52 @@
         "recoilHorizontal": 83,
         "sway": 100,
         "audibility": 3000,
-        "durability": { "min": 200, "max": 200 },
+        "durability": {
+          "min": 200,
+          "max": 200
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/VSD" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/VSD"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "vs-89",
       "type": "weapon",
       "name": "VS-89",
-      "aliases": ["ВС-89"],
+      "aliases": [
+        "ВС-89"
+      ],
       "code": "VS-89",
       "image": "media/vs-89.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором. Урон 147, 60 выстр./мин, пуля 981 м/с, долговечность 250.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-762x54r"],
-        "magazines": ["vs-89-mag-10"],
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-762x54r"
+        ],
+        "magazines": [
+          "vs-89-mag-10"
+        ],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 147,
         "muzzleVelocity": 981,
@@ -1335,32 +2166,54 @@
         "recoilHorizontal": 18,
         "sway": 100,
         "audibility": 3000,
-        "durability": { "min": 250, "max": 250 },
+        "durability": {
+          "min": 250,
+          "max": 250
+        },
         "weight": 6
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/VS-89" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/VS-89"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "dmr",
       "type": "weapon",
       "name": "DMR",
-      "aliases": ["M14", "ДМР"],
+      "aliases": [
+        "M14",
+        "ДМР"
+      ],
       "code": "DMR",
       "image": "media/dmr.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Самозарядная винтовка. Урон 149, 500 выстр./мин, пуля 860 м/с, долговечность 275.",
       "fields": {
         "class": "semi-auto-rifle",
-        "ammo": ["ammo-308win"],
-        "magazines": ["dmr-mag-10", "dmr-mag-20"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-308win"
+        ],
+        "magazines": [
+          "dmr-mag-10",
+          "dmr-mag-20"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 500,
         "damage": 149,
         "muzzleVelocity": 860,
@@ -1368,32 +2221,51 @@
         "recoilHorizontal": 85,
         "sway": 203,
         "audibility": 3000,
-        "durability": { "min": 275, "max": 275 },
+        "durability": {
+          "min": 275,
+          "max": 275
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/DMR" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/DMR"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "ssg-82",
       "type": "weapon",
       "name": "SSG 82",
-      "aliases": ["ССГ 82"],
+      "aliases": [
+        "ССГ 82"
+      ],
       "code": "SSG82",
       "image": "media/ssg-82.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором. Урон 114, 60 выстр./мин, пуля 923 м/с, долговечность 234.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-545x39"],
-        "magazines": ["ssg-82-mag-5"],
-        "fireModes": ["single"],
-        "slots": ["muzzle", "wrap"],
+        "ammo": [
+          "ammo-545x39"
+        ],
+        "magazines": [
+          "ssg-82-mag-5"
+        ],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 114,
         "muzzleVelocity": 923,
@@ -1401,32 +2273,54 @@
         "recoilHorizontal": 29,
         "sway": 100,
         "audibility": 3000,
-        "durability": { "min": 234, "max": 234 },
+        "durability": {
+          "min": 234,
+          "max": 234
+        },
         "weight": 4.5
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SSG_82" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SSG_82"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "cr-550",
       "type": "weapon",
       "name": "CR-550 Savanna",
-      "aliases": ["CR-550", "Саванна"],
+      "aliases": [
+        "CR-550",
+        "Саванна"
+      ],
       "code": "CR550",
       "image": "media/cr-550.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором. Урон 149, 60 выстр./мин, пуля 847 м/с, долговечность 288.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-308win"],
-        "magazines": ["cr-550-mag-10", "cr-550-mag-4"],
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-308win"
+        ],
+        "magazines": [
+          "cr-550-mag-10",
+          "cr-550-mag-4"
+        ],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 149,
         "muzzleVelocity": 847,
@@ -1434,32 +2328,52 @@
         "recoilHorizontal": 106,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 288, "max": 288 },
+        "durability": {
+          "min": 288,
+          "max": 288
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/CR-550_Savanna" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/CR-550_Savanna"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "pioneer",
       "type": "weapon",
       "name": "Pioneer",
-      "aliases": ["Пионер"],
+      "aliases": [
+        "Пионер"
+      ],
       "code": "PNR",
       "image": "media/pioneer.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором. Урон 109, 30 выстр./мин, пуля 833 м/с, долговечность 278.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-556x45"],
-        "magazines": ["pioneer-mag-5"],
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-556x45"
+        ],
+        "magazines": [
+          "pioneer-mag-5"
+        ],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 30,
         "damage": 109,
         "muzzleVelocity": 833,
@@ -1467,32 +2381,53 @@
         "recoilHorizontal": 16,
         "sway": 85,
         "audibility": 3000,
-        "durability": { "min": 278, "max": 278 },
+        "durability": {
+          "min": 278,
+          "max": 278
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Pioneer" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Pioneer"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "sporter-22",
       "type": "weapon",
       "name": "Sporter 22",
-      "aliases": ["Спортер 22"],
+      "aliases": [
+        "Спортер 22"
+      ],
       "code": "S22",
       "image": "media/sporter-22.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Самозарядная винтовка. Урон 20, 600 выстр./мин, пуля 351 м/с, долговечность 700.",
       "fields": {
         "class": "semi-auto-rifle",
-        "ammo": ["ammo-22lr"],
-        "magazines": ["sporter-22-mag-15", "sporter-22-mag-30"],
-        "fireModes": ["semi"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-22lr"
+        ],
+        "magazines": [
+          "sporter-22-mag-15",
+          "sporter-22-mag-30"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
         "damage": 20,
         "muzzleVelocity": 351,
@@ -1500,32 +2435,49 @@
         "recoilHorizontal": 11,
         "sway": 170,
         "audibility": 1000,
-        "durability": { "min": 700, "max": 700 },
+        "durability": {
+          "min": 700,
+          "max": 700
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sporter_22" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sporter_22"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "repeater",
       "type": "weapon",
       "name": "Repeater Carbine",
-      "aliases": ["Карабин с магазином", "Репитер"],
+      "aliases": [
+        "Карабин с магазином",
+        "Репитер"
+      ],
       "code": "REP",
       "image": "media/repeater.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с рычажным затвором. Урон 64, 60 выстр./мин, пуля 369 м/с, долговечность 181.",
       "fields": {
         "class": "lever-action-rifle",
-        "ammo": ["ammo-357"],
+        "ammo": [
+          "ammo-357"
+        ],
         "internalCapacity": 7,
-        "fireModes": ["single"],
-        "slots": ["wrap"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 64,
         "muzzleVelocity": 369,
@@ -1533,32 +2485,51 @@
         "recoilHorizontal": 14,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 181, "max": 181 },
+        "durability": {
+          "min": 181,
+          "max": 181
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Repeater_Carbine" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Repeater_Carbine"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "blaze",
       "type": "weapon",
       "name": "Blaze",
-      "aliases": ["BLAZE", "Блейз"],
+      "aliases": [
+        "BLAZE",
+        "Блейз"
+      ],
       "code": "BLAZE",
       "image": "media/blaze.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Переломная винтовка. Урон 143, 27 выстр./мин, пуля 808 м/с, долговечность 200.",
       "fields": {
         "class": "break-action-rifle",
-        "ammo": ["ammo-308win"],
+        "ammo": [
+          "ammo-308win"
+        ],
         "internalCapacity": 2,
-        "fireModes": ["single", "double"],
-        "slots": ["optic", "wrap"],
+        "fireModes": [
+          "single",
+          "double"
+        ],
+        "slots": [
+          "optic",
+          "wrap"
+        ],
         "rpm": 27,
         "damage": 143,
         "muzzleVelocity": 808,
@@ -1566,32 +2537,48 @@
         "recoilHorizontal": 16,
         "sway": 180,
         "audibility": 3000,
-        "durability": { "min": 200, "max": 200 },
+        "durability": {
+          "min": 200,
+          "max": 200
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Blaze" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Blaze"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "bk-18",
       "type": "weapon",
       "name": "BK-18",
-      "aliases": ["БК-18"],
+      "aliases": [
+        "БК-18"
+      ],
       "code": "BK-18",
       "image": "media/bk-18.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Переломная винтовка. Урон 105, 14 выстр./мин, пуля 640 м/с, долговечность 150.",
       "fields": {
         "class": "break-action-rifle",
-        "ammo": ["ammo-762x39"],
+        "ammo": [
+          "ammo-762x39"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
-        "slots": ["wrap"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "wrap"
+        ],
         "rpm": 14,
         "damage": 105,
         "muzzleVelocity": 640,
@@ -1599,31 +2586,49 @@
         "recoilHorizontal": 13,
         "sway": 190,
         "audibility": 3000,
-        "durability": { "min": 150, "max": 150 },
+        "durability": {
+          "min": 150,
+          "max": 150
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/BK-18" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/BK-18"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "m70-tundra",
       "type": "weapon",
       "name": "M70 Tundra",
-      "aliases": ["Тундра"],
+      "aliases": [
+        "Тундра"
+      ],
       "code": "M70",
       "image": "media/m70-tundra.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором. Урон 147, 60 выстр./мин, пуля 885 м/с, долговечность 250.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-308win"],
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-308win"
+        ],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 147,
         "muzzleVelocity": 885,
@@ -1631,32 +2636,52 @@
         "recoilHorizontal": 11,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 250, "max": 250 },
+        "durability": {
+          "min": 250,
+          "max": 250
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M70_Tundra" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M70_Tundra"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "cr-527",
       "type": "weapon",
       "name": "CR-527",
-      "aliases": ["ЦР-527"],
+      "aliases": [
+        "ЦР-527"
+      ],
       "code": "CR527",
       "image": "media/cr-527.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Винтовка с ручным затвором. Урон 109, 60 выстр./мин, пуля 608 м/с, долговечность 200.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-762x39"],
-        "magazines": ["cr-527-mag-5"],
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-762x39"
+        ],
+        "magazines": [
+          "cr-527-mag-5"
+        ],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 60,
         "damage": 109,
         "muzzleVelocity": 608,
@@ -1664,251 +2689,497 @@
         "recoilHorizontal": 13,
         "sway": 186,
         "audibility": 3000,
-        "durability": { "min": 200, "max": 200 },
+        "durability": {
+          "min": 200,
+          "max": 200
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.30",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/CR-527" },
-        { "source": "owner-tables" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/CR-527"
+        },
+        {
+          "source": "owner-tables"
+        }
       ]
     },
     {
       "id": "crossbow",
       "type": "weapon",
       "name": "Crossbow",
-      "aliases": ["Арбалет"],
+      "aliases": [
+        "Арбалет"
+      ],
       "code": "XBOW",
       "image": "media/crossbow.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Арбалет под болты: заводские, самодельные и болт Купидона. Ставятся прицелы ATOG 4x32 и Marksman.",
       "fields": {
         "class": "crossbow",
-        "ammo": ["ammo-bolt", "ammo-bolt-improvised", "ammo-bolt-feathered", "ammo-bolt-cupid"],
+        "ammo": [
+          "ammo-bolt",
+          "ammo-bolt-improvised",
+          "ammo-bolt-feathered",
+          "ammo-bolt-cupid"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
-        "slots": ["optic"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic"
+        ],
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Crossbow" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Crossbow"
+        }
+      ]
     },
     {
       "id": "engraved-kolt-1911",
       "type": "weapon",
       "name": "Engraved Kolt 1911",
-      "aliases": ["Гравированный Кольт", "Engraved 1911"],
+      "aliases": [
+        "Гравированный Кольт",
+        "Engraved 1911"
+      ],
       "code": "K1911E",
       "image": "media/engraved-kolt-1911.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Гравированная версия Kolt 1911: те же патроны .45 ACP и магазин на 7.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-45acp"],
-        "magazines": ["kolt-1911-mag-7"],
-        "fireModes": ["semi"],
-        "slots": ["light", "muzzle"],
+        "ammo": [
+          "ammo-45acp"
+        ],
+        "magazines": [
+          "kolt-1911-mag-7"
+        ],
+        "fireModes": [
+          "semi"
+        ],
+        "slots": [
+          "light",
+          "muzzle"
+        ],
         "rpm": 450,
-        "zeroingIron": { "min": 25, "max": 25 },
+        "zeroingIron": {
+          "min": 25,
+          "max": 25
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Engraved_Kolt_1911" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Engraved_Kolt_1911"
+        }
       ]
     },
     {
       "id": "sawed-off-magnum",
       "type": "weapon",
       "name": "Sawed-off Revolver",
-      "aliases": ["Snubnose", "обрез револьвера"],
+      "aliases": [
+        "Snubnose",
+        "обрез револьвера"
+      ],
       "code": "SNUB",
       "image": "media/sawed-off-magnum.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Укороченный Magnum (в игре — Snubnose): барабан на 6 патронов .357, в инвентаре 2x2 вместо 2x4.",
       "fields": {
         "class": "pistol",
-        "ammo": ["ammo-357"],
+        "ammo": [
+          "ammo-357"
+        ],
         "internalCapacity": 6,
-        "fireModes": ["semi"],
+        "fireModes": [
+          "semi"
+        ],
         "rpm": 280,
-        "zeroingIron": { "min": 25, "max": 25 },
+        "zeroingIron": {
+          "min": 25,
+          "max": 25
+        },
         "weight": 1
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sawed-off_Revolver" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sawed-off_Revolver"
+        }
       ]
     },
     {
       "id": "sawed-off-bk-12",
       "type": "weapon",
       "name": "Sawed-off BK-12",
-      "aliases": ["обрез БК-12", "обрез одностволки"],
+      "aliases": [
+        "обрез БК-12",
+        "обрез одностволки"
+      ],
       "code": "BK12S",
       "image": "media/sawed-off-bk-12.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Обрез одностволки BK-12: один патрон 12 калибра, в инвентаре 5x2 вместо 9x3.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
-        "slots": ["wrap"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "wrap"
+        ],
         "rpm": 17,
-        "zeroingIron": { "min": 25, "max": 25 },
+        "zeroingIron": {
+          "min": 25,
+          "max": 25
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sawed-off_BK-12" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sawed-off_BK-12"
+        }
+      ]
     },
     {
       "id": "sawed-off-bk-43",
       "type": "weapon",
       "name": "Sawed-off BK-43",
-      "aliases": ["обрез БК-43", "обрез двустволки"],
+      "aliases": [
+        "обрез БК-43",
+        "обрез двустволки"
+      ],
       "code": "BK43S",
       "image": "media/sawed-off-bk-43.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Обрез двустволки BK-43: два патрона 12 калибра, одиночный и дуплет, в инвентаре 5x2.",
       "fields": {
         "class": "shotgun",
-        "ammo": ["ammo-12ga-buckshot", "ammo-12ga-slug", "ammo-12ga-rubber"],
+        "ammo": [
+          "ammo-12ga-buckshot",
+          "ammo-12ga-slug",
+          "ammo-12ga-rubber"
+        ],
         "internalCapacity": 2,
-        "fireModes": ["single", "double"],
-        "slots": ["wrap"],
-        "zeroingIron": { "min": 25, "max": 25 },
+        "fireModes": [
+          "single",
+          "double"
+        ],
+        "slots": [
+          "wrap"
+        ],
+        "zeroingIron": {
+          "min": 25,
+          "max": 25
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sawed-off_BK-43" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sawed-off_BK-43"
+        }
+      ]
     },
     {
       "id": "scr-17",
       "type": "weapon",
       "name": "SCR 17",
-      "aliases": ["SCAR-H", "СКАР"],
+      "aliases": [
+        "SCAR-H",
+        "СКАР"
+      ],
       "code": "SCR17",
       "summary": "Винтовка под .308 WIN с магазинами LAR на 20 патронов. Одиночный и автоматический огонь, 600 выстр./мин.",
       "fields": {
         "class": "assault-rifle",
-        "ammo": ["ammo-308win"],
-        "magazines": ["lar-mag-20"],
-        "fireModes": ["semi", "auto"],
-        "slots": ["buttstock", "optic", "muzzle", "wrap"],
+        "ammo": [
+          "ammo-308win"
+        ],
+        "magazines": [
+          "lar-mag-20"
+        ],
+        "fireModes": [
+          "semi",
+          "auto"
+        ],
+        "slots": [
+          "buttstock",
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
         "rpm": 600,
-        "zeroingIron": { "min": 25, "max": 800 },
+        "zeroingIron": {
+          "min": 25,
+          "max": 800
+        },
         "weight": 4
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/SCR_17" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/SCR_17"
+        }
+      ]
     },
     {
       "id": "sawed-off-mosin",
       "type": "weapon",
       "name": "Sawed-off Mosin 91/30",
-      "aliases": ["обрез Мосина", "обрез"],
+      "aliases": [
+        "обрез Мосина",
+        "обрез"
+      ],
       "code": "MOSINS",
       "image": "media/sawed-off-mosin.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Обрез Mosin 91/30: 5 патронов 7.62x54mmR, ставится прицел PU.",
       "fields": {
         "class": "bolt-action-rifle",
-        "ammo": ["ammo-762x54r"],
+        "ammo": [
+          "ammo-762x54r"
+        ],
         "internalCapacity": 5,
-        "fireModes": ["single"],
-        "slots": ["optic", "muzzle", "wrap", "bayonet"]
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap",
+          "bayonet"
+        ]
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
       "sources": [
-        { "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sawed-off_Mosin_91/30" }
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sawed-off_Mosin_91/30"
+        }
       ]
     },
     {
       "id": "sawed-off-bk-18",
       "type": "weapon",
       "name": "Sawed-off BK-18",
-      "aliases": ["обрез БК-18"],
+      "aliases": [
+        "обрез БК-18"
+      ],
       "code": "BK18S",
       "image": "media/sawed-off-bk-18.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Обрез однозарядной винтовки BK-18 под 7.62x39mm, в инвентаре 5x2.",
       "fields": {
         "class": "break-action-rifle",
-        "ammo": ["ammo-762x39"],
+        "ammo": [
+          "ammo-762x39"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
-        "slots": ["wrap"],
+        "fireModes": [
+          "single"
+        ],
+        "slots": [
+          "wrap"
+        ],
         "rpm": 14,
-        "zeroingIron": { "min": 25, "max": 25 },
+        "zeroingIron": {
+          "min": 25,
+          "max": 25
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sawed-off_BK-18" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sawed-off_BK-18"
+        }
+      ]
     },
     {
       "id": "sawed-off-blaze",
       "type": "weapon",
       "name": "Sawed-off Blaze",
-      "aliases": ["обрез Блейз"],
+      "aliases": [
+        "обрез Блейз"
+      ],
       "code": "BLAZES",
       "image": "media/sawed-off-blaze.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Обрез двуствольной Blaze под .308 WIN, в инвентаре 5x2. Ставится коллиматор Sportpoint.",
       "fields": {
         "class": "break-action-rifle",
-        "ammo": ["ammo-308win"],
+        "ammo": [
+          "ammo-308win"
+        ],
         "internalCapacity": 2,
-        "fireModes": ["single", "double"],
-        "slots": ["optic", "wrap"],
-        "zeroingIron": { "min": 50, "max": 800 },
+        "fireModes": [
+          "single",
+          "double"
+        ],
+        "slots": [
+          "optic",
+          "wrap"
+        ],
+        "zeroingIron": {
+          "min": 50,
+          "max": 800
+        },
         "weight": 2
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/Sawed-off_Blaze" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/Sawed-off_Blaze"
+        }
+      ]
     },
     {
       "id": "m79",
       "type": "weapon",
       "name": "M79",
-      "aliases": ["Thumper", "гранатомёт", "М79"],
+      "aliases": [
+        "Thumper",
+        "гранатомёт",
+        "М79"
+      ],
       "code": "M79",
       "image": "media/m79.webp",
       "imageSource": "dayz-wiki-gg",
       "summary": "Однозарядный гранатомёт (Thumper): 40-мм осколочные, газовые PO-X и дымовые гранаты.",
       "fields": {
         "class": "launcher",
-        "ammo": ["ammo-40mm-he", "ammo-40mm-pox", "ammo-40mm-smoke"],
+        "ammo": [
+          "ammo-40mm-he",
+          "ammo-40mm-pox",
+          "ammo-40mm-smoke"
+        ],
         "internalCapacity": 1,
-        "fireModes": ["single"],
+        "fireModes": [
+          "single"
+        ],
         "rpm": 30,
-        "zeroingIron": { "min": 75, "max": 75 },
+        "zeroingIron": {
+          "min": 75,
+          "max": 75
+        },
         "weight": 3
       },
       "status": "draft",
       "gameVersion": "1.29",
       "checkedAt": "2026-12-07",
-      "sources": [{ "source": "dayz-wiki", "url": "https://dayz.fandom.com/wiki/M79" }]
+      "sources": [
+        {
+          "source": "dayz-wiki",
+          "url": "https://dayz.fandom.com/wiki/M79"
+        }
+      ]
+    },
+    {
+      "id": "awm",
+      "type": "weapon",
+      "name": "AWM",
+      "aliases": [
+        "L96A1",
+        "Arctic Warfare Magnum",
+        "АВМ",
+        "авм",
+        "АВП",
+        "AWP"
+      ],
+      "code": "AWM",
+      "image": "media/awm.webp",
+      "imageSource": "modded-dayz",
+      "summary": "Тяжёлая дальнобойная болтовая снайперская винтовка под .338 Lapua Magnum (модовые серверы Askold / SNAFU). Урон ~185, пуля 936 м/с, магазин на 5 патронов.",
+      "fields": {
+        "class": "bolt-action-rifle",
+        "ammo": [
+          "ammo-338-lm"
+        ],
+        "magazines": [
+          "awm-mag-5"
+        ],
+        "internalCapacity": null,
+        "fireModes": [
+          "bolt"
+        ],
+        "slots": [
+          "optic",
+          "muzzle",
+          "wrap"
+        ],
+        "rpm": 35,
+        "damage": 185,
+        "muzzleVelocity": 936,
+        "recoilVertical": 140,
+        "recoilHorizontal": 22,
+        "sway": 120,
+        "audibility": 3500,
+        "durability": {
+          "min": 250,
+          "max": 250
+        },
+        "zeroingIron": null,
+        "zeroingOpticMax": 1200,
+        "weight": 6.5
+      },
+      "fieldNotes": {
+        "damage": "Модовое оружие (Askold / SNAFU Weapons): точный урон и пробитие зависят от конфига конкретного сервера (обычно 160–200+ HP).",
+        "zeroingOpticMax": "Зависит от установленного прицела (Marksman Scope / ATOG 6x48 / Hunting Scope)."
+      },
+      "status": "draft",
+      "gameVersion": "1.30 (Mod)",
+      "checkedAt": "2026-12-17",
+      "sources": [
+        {
+          "source": "modded-dayz",
+          "note": "Модовое оружие (отсутствует в ванильном DayZ; характеристики для Askold / SNAFU)"
+        }
+      ]
     }
   ]
 }
